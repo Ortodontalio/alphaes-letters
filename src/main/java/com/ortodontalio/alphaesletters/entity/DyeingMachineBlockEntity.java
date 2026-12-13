@@ -6,6 +6,7 @@ import com.ortodontalio.alphaesletters.handlers.DyeingMachineScreenHandler;
 import com.ortodontalio.alphaesletters.inventory.ImplementedInventory;
 import com.ortodontalio.alphaesletters.recipe.DyeingMachineRecipe;
 import com.ortodontalio.alphaesletters.tech.DyeingMachine;
+import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -224,8 +225,16 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
             Optional<RecipeEntry<DyeingMachineRecipe>> match = entity.matchGetter
                     .getFirstMatch(new DyeingMachineRecipeInput(inventory.getStack(0), inventory.getStack(1),
                             inventory.getStack(2), inventory.getStack(3)), serverWorld);
-            return match.isPresent() && canInsertAmountIntoOutputSlot(inventory)
-                    && canInsertItemIntoOutputSlot(inventory, match.get().value().getResult());
+            if (match.isPresent()) {
+                return canInsertAmountIntoOutputSlot(inventory)
+                        && canInsertItemIntoOutputSlot(inventory, match.get().value().getResult());
+            }
+            if (inventory.getStack(2).isEmpty() && !inventory.getStack(1).isEmpty()) {
+                return AlphaesUtils.getResultWithoutDye(inventory.getStack(1))
+                        .filter(result -> canInsertAmountIntoOutputSlot(inventory)
+                                && canInsertItemIntoOutputSlot(inventory, result))
+                        .isPresent();
+            }
         }
         return false;
     }
@@ -245,6 +254,13 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
                 entity.setStack(3, new ItemStack(match.get().value().getResult().getItem(),
                         entity.getStack(3).getCount() + 1));
                 entity.resetProgress();
+            } else if (inventory.getStack(2).isEmpty()) {
+                AlphaesUtils.getResultWithoutDye(inventory.getStack(1)).ifPresent(result -> {
+                    entity.removeStack(1, 1);
+                    entity.setStack(3, new ItemStack(result.getItem(),
+                            entity.getStack(3).getCount() + 1));
+                    entity.resetProgress();
+                });
             }
         }
     }
