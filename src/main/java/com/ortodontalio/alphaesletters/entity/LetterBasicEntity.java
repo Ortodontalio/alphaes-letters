@@ -33,14 +33,14 @@ public class LetterBasicEntity extends BlockEntity {
     @Override
     protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         super.writeNbt(nbt, registries);
-        nbt.putString("CoverColor", coverColor.getName());
+        nbt.putString("CoverColor", coverColor.asString());
     }
 
     @Override
     protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         super.readNbt(nbt, registries);
         if (nbt.contains("CoverColor")) {
-            coverColor = DyeColor.byName(nbt.getString("CoverColor"), DyeColor.WHITE);
+            coverColor = DyeColor.byId(nbt.getString("CoverColor", "white"), DyeColor.WHITE);
         }
     }
 

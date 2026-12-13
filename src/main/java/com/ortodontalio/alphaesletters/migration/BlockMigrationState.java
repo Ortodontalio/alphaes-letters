@@ -1,22 +1,27 @@
 package com.ortodontalio.alphaesletters.migration;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.datafixer.DataFixTypes;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.PersistentState;
+import net.minecraft.world.PersistentStateType;
 
 public class BlockMigrationState extends PersistentState {
     private static final String NAME = "alphaesletters_migration";
     private int migrationVersion = 0;
 
-    public BlockMigrationState() {
-    }
+    public static final Codec<BlockMigrationState> CODEC = RecordCodecBuilder.create(instance ->
+            instance.group(
+                    Codec.INT.optionalFieldOf("migrationVersion", 0).forGetter(BlockMigrationState::getMigrationVersion)
+            ).apply(instance, version -> {
+                BlockMigrationState state = new BlockMigrationState();
+                state.migrationVersion = version;
+                return state;
+            })
+    );
 
-    @Override
-    public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        nbt.putInt("migrationVersion", migrationVersion);
-        return nbt;
+    public BlockMigrationState() {
     }
 
     public int getMigrationVersion() {
@@ -28,23 +33,15 @@ public class BlockMigrationState extends PersistentState {
         markDirty();
     }
 
-    public static BlockMigrationState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        BlockMigrationState state = new BlockMigrationState();
-        state.migrationVersion = nbt.getInt("migrationVersion");
-        return state;
-    }
-
     public static BlockMigrationState getOrCreate(ServerWorld world) {
-        return world.getPersistentStateManager().getOrCreate(
-                getType(),
-                NAME
-        );
+        return world.getPersistentStateManager().getOrCreate(getType());
     }
 
-    public static Type<BlockMigrationState> getType() {
-        return new Type<>(
+    public static PersistentStateType<BlockMigrationState> getType() {
+        return new PersistentStateType<BlockMigrationState>(
+                NAME,
                 BlockMigrationState::new,
-                BlockMigrationState::fromNbt,
+                CODEC,
                 DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES
         );
     }
