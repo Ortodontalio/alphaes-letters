@@ -1,11 +1,14 @@
 package com.ortodontalio.alphaesletters.generation;
 
+import com.ortodontalio.alphaesletters.recipe.CreateStrikethroughBlockRecipe;
+import com.ortodontalio.alphaesletters.recipe.DyeStrikethroughBlockRecipe;
 import com.ortodontalio.alphaesletters.recipe.DyeingMachineRecipeJsonBuilder;
 import com.ortodontalio.alphaesletters.tags.AlphaesTags;
 import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.data.recipe.ComplexRecipeJsonBuilder;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.item.BlockItem;
@@ -108,6 +111,11 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
                             .criterion(hasItem(Items.IRON_BARS), conditionsFromItem(Items.IRON_BARS))
                             .offerTo(exporter);
                 }
+                // Special recipes for strikethrough block
+                ComplexRecipeJsonBuilder.create(CreateStrikethroughBlockRecipe::new)
+                        .offerTo(exporter, "create_strikethrough_block");
+                ComplexRecipeJsonBuilder.create(DyeStrikethroughBlockRecipe::new)
+                        .offerTo(exporter, "dye_strikethrough_block");
                 // Recipe for dyeing machine
                 createShaped(RecipeCategory.DECORATIONS, TechBlockItems.DYEING_MACHINE)
                         .pattern("IRI")
