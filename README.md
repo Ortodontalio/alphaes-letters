@@ -33,13 +33,15 @@ The mod is perfect for:
 
 🌍 Multilingual projects (Latin & Cyrillic alphabets, diacritics, custom symbols)
 
+<img src="src/main/resources/readme/colorful.png" alt="Colormania!">
+
 <img src="src/main/resources/readme/all_blocks.png" alt="All Blocks">
 
 <img src="src/main/resources/readme/headers/capabilities.png" alt="Features" width="50%" height="auto">
 
 ##### 🔤 Full alphabet
 
-Latin & Cyrillic letters, numbers 0-9, symbols and some diacritics  
+Latin & Cyrillic letters, numbers 0-9, symbols and some diacritics, which are created from concrete using a stone cutter.
 
 ##### 🪨 New decorative blocks  
 
