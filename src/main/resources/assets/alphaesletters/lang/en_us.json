@@ -71,7 +71,7 @@
   "block.alphaesletters.letter_cyr_dzhi": "Cyrillic letter DHZI",
   "block.alphaesletters.letter_cyr_dzhe": "Cyrillic letter DZHE",
   "itemGroup.alphaesletters.letters": "OpenLetters (Basic)",
-  "itemGroup.alphaesletters.customletters": "OpenLetters (Addons)",
+  "itemGroup.alphaesletters.letters_addon": "OpenLetters (Addons)",
   "block.alphaesletters.letter_1": "Number 1",
   "block.alphaesletters.letter_2": "Number 2",
   "block.alphaesletters.letter_3": "Number 3",
