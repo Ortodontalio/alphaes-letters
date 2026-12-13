@@ -98,25 +98,25 @@ public final class BlockMigrationHandler {
      */
     @SuppressWarnings("unused")
     public static void migrateChunkNbt(NbtCompound chunkNbt) {
-        if (chunkNbt == null || !chunkNbt.contains("sections", NbtElement.LIST_TYPE)) {
+        if (chunkNbt == null || !chunkNbt.contains("sections")) {
             return;
         }
 
-        NbtList sections = chunkNbt.getList("sections", NbtElement.COMPOUND_TYPE);
+        NbtList sections = chunkNbt.getListOrEmpty("sections");
         boolean modified = false;
 
         for (int i = 0; i < sections.size(); i++) {
-            NbtCompound section = sections.getCompound(i);
-            NbtCompound blockStates = section.getCompound("block_states");
+            NbtCompound section = sections.getCompoundOrEmpty(i);
+            NbtCompound blockStates = section.getCompoundOrEmpty("block_states");
             if (blockStates == null || blockStates.isEmpty()) continue;
 
-            NbtList palette = blockStates.getList("palette", NbtElement.COMPOUND_TYPE);
+            NbtList palette = blockStates.getListOrEmpty("palette");
             boolean paletteModified = false;
 
             for (int j = 0; j < palette.size(); j++) {
-                NbtCompound entry = palette.getCompound(j);
-                if (entry.contains("Name", NbtElement.STRING_TYPE)) {
-                    String name = entry.getString("Name");
+                NbtCompound entry = palette.getCompoundOrEmpty(j);
+                if (entry.contains("Name")) {
+                    String name = entry.getString("Name", "");
                     if (OLD_BLOCK_ID.toString().equals(name)) {
                         entry.putString("Name", NEW_BLOCK_ID.toString());
                         paletteModified = true;

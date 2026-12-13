@@ -112,9 +112,9 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
     protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         super.readNbt(nbt, registries);
         Inventories.readNbt(nbt, getItems(), registries);
-        progress = nbt.getInt(PROGRESS_KEY);
-        fuelTime = nbt.getInt(FUEL_TIME_KEY);
-        maxFuelTime = nbt.getInt(MAX_FUEL_TIME_KEY);
+        progress = nbt.getInt(PROGRESS_KEY, 0);
+        fuelTime = nbt.getInt(FUEL_TIME_KEY, 0);
+        maxFuelTime = nbt.getInt(MAX_FUEL_TIME_KEY, 0);
     }
 
     public void fillWater(World world, BlockPos pos) {

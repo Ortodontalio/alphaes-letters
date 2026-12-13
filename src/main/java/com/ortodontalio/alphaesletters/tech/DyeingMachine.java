@@ -39,6 +39,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 
 public class DyeingMachine extends BlockWithEntity implements BlockEntityProvider {
@@ -75,15 +76,13 @@ public class DyeingMachine extends BlockWithEntity implements BlockEntityProvide
     }
 
     @Override
-    public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()) {
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof DyeingMachineBlockEntity dmEntity) {
-                ItemScatterer.spawn(world, pos, dmEntity);
-                world.updateComparators(pos, this);
-            }
-            super.onStateReplaced(state, world, pos, newState, moved);
+    protected void onStateReplaced(BlockState state, ServerWorld world, BlockPos pos, boolean moved) {
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+        if (blockEntity instanceof DyeingMachineBlockEntity dmEntity) {
+            ItemScatterer.spawn(world, pos, dmEntity);
+            world.updateComparators(pos, this);
         }
+        super.onStateReplaced(state, world, pos, moved);
     }
 
     @Override
@@ -131,7 +130,7 @@ public class DyeingMachine extends BlockWithEntity implements BlockEntityProvide
             double e = pos.getY();
             double f = pos.getZ() + 0.5;
             if (Math.abs(random.nextDouble() - 10e-2) < 10e-2) {
-                world.playSound(d, e, f, SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS, SoundCategory.BLOCKS, 0.4F, 0.5F, true);
+                world.playSoundClient(d, e, f, SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS, SoundCategory.BLOCKS, 0.4F, 0.5F, true);
             }
             Direction[] directions = Direction.values();
             for (Direction direction : directions) {
@@ -140,7 +139,7 @@ public class DyeingMachine extends BlockWithEntity implements BlockEntityProvide
                 e = axis == Direction.Axis.X ? 0.5 + d * direction.getOffsetX() : (double) random.nextFloat();
                 f = axis == Direction.Axis.Y ? 0.5 + d * direction.getOffsetY() : (double) random.nextFloat();
                 double g = axis == Direction.Axis.Z ? 0.5 + d * direction.getOffsetZ() : (double) random.nextFloat();
-                world.addParticle(ParticleTypes.SMOKE, pos.getX() + e, pos.getY() + f, pos.getZ() + g,
+                world.addParticleClient(ParticleTypes.SMOKE, pos.getX() + e, pos.getY() + f, pos.getZ() + g,
                         0.0, 0.0, 0.0);
             }
         }

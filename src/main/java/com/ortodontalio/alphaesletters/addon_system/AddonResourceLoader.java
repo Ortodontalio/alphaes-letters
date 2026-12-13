@@ -15,6 +15,7 @@ import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -27,6 +28,7 @@ import net.minecraft.util.Identifier;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.function.Consumer;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -202,15 +204,6 @@ public class AddonResourceLoader {
                 return Text.literal(addon.model().getName());
             }
 
-            @Override
-            public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip,
-                                      TooltipType options) {
-                tooltip.add(Text.literal(String.format(Text.translatable(AUTHOR_TOOLTIP).getString(),
-                        addon.model().getAuthor())).formatted(Formatting.ITALIC));
-                tooltip.add(Text.literal(String.format(Text.translatable(VERSION_TOOLTIP).getString(),
-                                addon.model().getVersion()))
-                        .formatted(Formatting.ITALIC));
-            }
         };
         Registry.register(Registries.BLOCK, RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID,
                 letterId)), newBlock);
@@ -219,6 +212,17 @@ public class AddonResourceLoader {
             @Override
             public Text getName(ItemStack stack) {
                 return Text.of(addon.model().getName());
+            }
+
+            @Override
+            public void appendTooltip(ItemStack stack, Item.TooltipContext context,
+                                      TooltipDisplayComponent tooltipDisplayComponent,
+                                      Consumer<Text> tooltip, TooltipType options) {
+                tooltip.accept(Text.literal(String.format(Text.translatable(AUTHOR_TOOLTIP).getString(),
+                        addon.model().getAuthor())).formatted(Formatting.ITALIC));
+                tooltip.accept(Text.literal(String.format(Text.translatable(VERSION_TOOLTIP).getString(),
+                                addon.model().getVersion()))
+                        .formatted(Formatting.ITALIC));
             }
         };
         Registry.register(Registries.ITEM, RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID,
