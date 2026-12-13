@@ -91,7 +91,9 @@ public class DyeingMachine extends BlockWithEntity implements BlockEntityProvide
             DyeingMachineBlockEntity currentEntity = (DyeingMachineBlockEntity) world.getBlockEntity(pos);
             if (itemInHand.getItem().equals(Items.WATER_BUCKET) && currentEntity != null) {
                 currentEntity.fillWater(world, pos);
-                player.setStackInHand(hand, Items.BUCKET.getDefaultStack());
+                if (!player.isInCreativeMode()) {
+                    player.setStackInHand(hand, Items.BUCKET.getDefaultStack());
+                }
                 currentEntity.markDirty();
             } else if (itemInHand.getItem().equals(Items.BUCKET) && currentEntity != null &&
                     DyeingMachineBlockEntity.isFullyWatered(currentEntity)) {

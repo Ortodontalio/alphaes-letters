@@ -10,7 +10,7 @@ import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
@@ -19,7 +19,7 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.block.Block;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.BlockRenderLayer;
 import net.minecraft.util.Identifier;
 
 import static com.ortodontalio.alphaesletters.common.HasColor.COLOR;
@@ -52,7 +52,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 state.get(COLOR).getSignColor(), STRIKETHROUGH_BLOCK);
         coloredBlocks.add(STRIKETHROUGH_BLOCK);
         TintRegistries.registerAll();
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), coloredBlocks.toArray(Block[]::new));
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT, coloredBlocks.toArray(Block[]::new));
 
         // Register Addon Virtual ResourcePack
         ModContainer modContainer = FabricLoader.getInstance()

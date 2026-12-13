@@ -83,7 +83,7 @@ public class DyeingMachineRecipeJsonBuilder implements CraftingRecipeJsonBuilder
         if (inputBlock != null) {
             ingredients.addFirst(Ingredient.ofItems(inputBlock));
         } else if (inputTag != null) {
-            ingredients.addFirst(Ingredient.fromTag(registryLookup.getOrThrow(inputTag)));
+            ingredients.addFirst(Ingredient.ofTag(registryLookup.getOrThrow(inputTag)));
         } else {
             throw new IllegalArgumentException(BLOCK_TAG_NULL_ERR);
         }

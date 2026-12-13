@@ -6,6 +6,7 @@ import com.ortodontalio.alphaesletters.handlers.DyeingMachineScreenHandler;
 import com.ortodontalio.alphaesletters.inventory.ImplementedInventory;
 import com.ortodontalio.alphaesletters.recipe.DyeingMachineRecipe;
 import com.ortodontalio.alphaesletters.tech.DyeingMachine;
+import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -100,21 +101,21 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
-        Inventories.writeNbt(nbt, getItems(), registries);
-        nbt.putInt(PROGRESS_KEY, progress);
-        nbt.putInt(FUEL_TIME_KEY, fuelTime);
-        nbt.putInt(MAX_FUEL_TIME_KEY, maxFuelTime);
+    protected void writeData(net.minecraft.storage.WriteView view) {
+        super.writeData(view);
+        Inventories.writeData(view, getItems());
+        view.putInt(PROGRESS_KEY, progress);
+        view.putInt(FUEL_TIME_KEY, fuelTime);
+        view.putInt(MAX_FUEL_TIME_KEY, maxFuelTime);
     }
 
     @Override
-    protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
-        Inventories.readNbt(nbt, getItems(), registries);
-        progress = nbt.getInt(PROGRESS_KEY, 0);
-        fuelTime = nbt.getInt(FUEL_TIME_KEY, 0);
-        maxFuelTime = nbt.getInt(MAX_FUEL_TIME_KEY, 0);
+    protected void readData(net.minecraft.storage.ReadView view) {
+        super.readData(view);
+        Inventories.readData(view, getItems());
+        progress = view.getInt(PROGRESS_KEY, 0);
+        fuelTime = view.getInt(FUEL_TIME_KEY, 0);
+        maxFuelTime = view.getInt(MAX_FUEL_TIME_KEY, 0);
     }
 
     public void fillWater(World world, BlockPos pos) {
@@ -224,8 +225,16 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
             Optional<RecipeEntry<DyeingMachineRecipe>> match = entity.matchGetter
                     .getFirstMatch(new DyeingMachineRecipeInput(inventory.getStack(0), inventory.getStack(1),
                             inventory.getStack(2), inventory.getStack(3)), serverWorld);
-            return match.isPresent() && canInsertAmountIntoOutputSlot(inventory)
-                    && canInsertItemIntoOutputSlot(inventory, match.get().value().getResult());
+            if (match.isPresent()) {
+                return canInsertAmountIntoOutputSlot(inventory)
+                        && canInsertItemIntoOutputSlot(inventory, match.get().value().getResult());
+            }
+            if (inventory.getStack(2).isEmpty() && !inventory.getStack(1).isEmpty()) {
+                return AlphaesUtils.getResultWithoutDye(inventory.getStack(1))
+                        .filter(result -> canInsertAmountIntoOutputSlot(inventory)
+                                && canInsertItemIntoOutputSlot(inventory, result))
+                        .isPresent();
+            }
         }
         return false;
     }
@@ -245,6 +254,13 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
                 entity.setStack(3, new ItemStack(match.get().value().getResult().getItem(),
                         entity.getStack(3).getCount() + 1));
                 entity.resetProgress();
+            } else if (inventory.getStack(2).isEmpty()) {
+                AlphaesUtils.getResultWithoutDye(inventory.getStack(1)).ifPresent(result -> {
+                    entity.removeStack(1, 1);
+                    entity.setStack(3, new ItemStack(result.getItem(),
+                            entity.getStack(3).getCount() + 1));
+                    entity.resetProgress();
+                });
             }
         }
     }

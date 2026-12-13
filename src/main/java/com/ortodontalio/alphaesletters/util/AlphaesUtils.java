@@ -448,6 +448,28 @@ public class AlphaesUtils {
         );
     }
 
+    public static Optional<ItemStack> getResultWithoutDye(ItemStack resource) {
+        if (resource.isEmpty()) {
+            return Optional.empty();
+        }
+        Item item = resource.getItem();
+        Item[] concretePowders = getAllConcretePowders();
+        Item[] concretes = getAllConcrete();
+        for (int i = 0; i < concretePowders.length; i++) {
+            if (concretePowders[i] == item) {
+                return Optional.of(new ItemStack(concretes[i]));
+            }
+        }
+        Item[] letterPowders = getAllLetterPowdersBlockItems();
+        Item[] concretesWithBars = getAllConcretesWithBarsBlockItems();
+        for (int i = 0; i < letterPowders.length; i++) {
+            if (letterPowders[i] == item) {
+                return Optional.of(new ItemStack(concretesWithBars[i]));
+            }
+        }
+        return Optional.empty();
+    }
+
     public static List<Block> getAllExfoliatedConcreteBlocks() {
         return List.of(
                 TechBlocks.WHITE_LETTER_EXFOLIATED_CONCRETE,
