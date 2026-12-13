@@ -139,7 +139,7 @@
   "block.alphaesletters.letter_mc_x": "Minecraft lettre X",
   "block.alphaesletters.letter_mc_y": "Minecraft lettre Y",
   "block.alphaesletters.letter_mc_z": "Minecraft lettre Z",
-  "itemGroup.alphaesletters.customletters": "OpenLetters (Addons)",
+  "itemGroup.alphaesletters.letters_addon": "OpenLetters (Addons)",
   "blockProperty.alphaesletters.author": "Auteur: %s",
   "blockProperty.alphaesletters.version": "Version: %s",
   "block.alphaesletters.white_letter_concrete": "Béton Armé Blanc Riche",

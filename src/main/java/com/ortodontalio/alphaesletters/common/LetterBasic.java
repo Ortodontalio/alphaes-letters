@@ -18,7 +18,6 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.BlockStateComponent;
 import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
@@ -121,7 +120,7 @@ public class LetterBasic extends BlockWithEntity implements Waterloggable, HasCo
         if (inHand.isIn(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.get(LIT))) {
             world.playSound(player, pos, SoundEvents.ITEM_AXE_SCRAPE, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, LivingEntity.getSlotForHand(hand));
+                inHand.damage(1, player, hand.getEquipmentSlot());
             }
             var newState = state.with(LIT, false);
             world.setBlockState(pos, newState);
@@ -131,7 +130,7 @@ public class LetterBasic extends BlockWithEntity implements Waterloggable, HasCo
         if (inHand.isIn(AlphaesTags.Items.HOES) && Boolean.TRUE.equals(state.get(HAS_COVER))) {
             world.playSound(player, pos, SoundEvents.ITEM_AXE_SCRAPE, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, LivingEntity.getSlotForHand(hand));
+                inHand.damage(1, player, hand.getEquipmentSlot());
             }
             var newState = state.with(HAS_COVER, false);
             world.setBlockState(pos, newState);

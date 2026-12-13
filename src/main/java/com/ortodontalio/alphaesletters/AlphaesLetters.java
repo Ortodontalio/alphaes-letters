@@ -54,6 +54,7 @@ public class AlphaesLetters implements ModInitializer {
         itemsToRegister.addAll(MiscLettersItemsRegistrator.registerAll());
         itemsToRegister.addAll(MinecraftLettersItemsRegistrator.registerAll());
         itemsToRegister.addAll(TechBlockItems.registerAll());
+
         GroupRegistrator.registerGroup("letters", itemsToRegister);
 
         AddonResourceLoader.checkAddonFolder();

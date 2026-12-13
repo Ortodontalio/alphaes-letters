@@ -25,7 +25,7 @@ public class LetterBasicEntity extends BlockEntity {
     public void setCoverColor(DyeColor color) {
         this.coverColor = color;
         markDirty();
-        if (world != null && !world.isClient) {
+        if (world != null && !world.isClient()) {
             world.updateListeners(pos, getCachedState(), getCachedState(), 3);
         }
     }

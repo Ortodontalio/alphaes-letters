@@ -1,8 +1,8 @@
 package com.ortodontalio.alphaesletters.mixin;
 
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.world.HeightLimitView;
+import net.minecraft.world.chunk.PalettesFactory;
 import net.minecraft.world.chunk.SerializedChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,7 +14,7 @@ public abstract class SerializedChunkMixin {
 
     @Inject(method = "fromNbt", at = @At("HEAD"))
     private static void onFromNbt(HeightLimitView world,
-                                  DynamicRegistryManager registryManager,
+                                  PalettesFactory palettesFactory,
                                   NbtCompound nbt,
                                   CallbackInfoReturnable<SerializedChunk> cir) {
         //BlockMigrationHandler.migrateChunkNbt(nbt);

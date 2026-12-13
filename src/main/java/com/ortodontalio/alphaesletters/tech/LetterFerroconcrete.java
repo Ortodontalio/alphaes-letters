@@ -13,7 +13,6 @@ import net.minecraft.block.Degradable;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -78,7 +77,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
         if (inHand.isIn(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.get(LIT))) {
             world.playSound(player, pos, SoundEvents.ITEM_AXE_SCRAPE, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, LivingEntity.getSlotForHand(hand));
+                inHand.damage(1, player, hand.getEquipmentSlot());
             }
             var newState = state.with(LIT, false);
             world.setBlockState(pos, newState);
@@ -92,7 +91,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
             }
             world.playSound(player, pos, SoundEvents.ITEM_DYE_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, LivingEntity.getSlotForHand(hand));
+                inHand.damage(1, player, hand.getEquipmentSlot());
             }
             world.syncWorldEvent(player, WorldEvents.BLOCK_SCRAPED, pos, 0);
             ExfoliatableRegistry.getDecreasedExfoliatedState(state)
@@ -105,7 +104,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
         if (inHand.isOf(Items.BRUSH)) {
             world.playSound(player, pos, SoundEvents.ITEM_BRUSH_BRUSHING_GENERIC, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(10, player, LivingEntity.getSlotForHand(hand));
+                inHand.damage(10, player, hand.getEquipmentSlot());
             }
             world.syncWorldEvent(player, WorldEvents.BLOCK_SCRAPED, pos, 0);
             ExfoliatableRegistry.getIncreasedExfoliatedState(state)

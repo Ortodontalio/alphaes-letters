@@ -45,7 +45,7 @@ public class AddonResourcePack implements ResourcePack {
     public @Nullable InputSupplier<InputStream> openRoot(String... segments) {
         String fileName = String.join("/", segments);
         if ("pack.mcmeta".equals(fileName)) {
-            String json = "{\"pack\":{\"pack_format\":61,\"description\":\"Discover your world of letters!\"}}";
+            String json = "{\"pack\":{\"pack_format\":69,\"description\":\"Discover your world of letters!\"}}";
             return () -> new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8));
         }
 

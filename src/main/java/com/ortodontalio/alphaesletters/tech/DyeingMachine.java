@@ -87,7 +87,7 @@ public class DyeingMachine extends BlockWithEntity implements BlockEntityProvide
 
     @Override
     protected ActionResult onUseWithItem(ItemStack itemInHand, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (!world.isClient) {
+        if (!world.isClient()) {
             DyeingMachineBlockEntity currentEntity = (DyeingMachineBlockEntity) world.getBlockEntity(pos);
             if (itemInHand.getItem().equals(Items.WATER_BUCKET) && currentEntity != null) {
                 currentEntity.fillWater(world, pos);

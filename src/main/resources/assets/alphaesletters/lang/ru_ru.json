@@ -139,7 +139,7 @@
   "block.alphaesletters.letter_mc_x": "Галактическая буква X",
   "block.alphaesletters.letter_mc_y": "Галактическая буква Y",
   "block.alphaesletters.letter_mc_z": "Галактическая буква Z",
-  "itemGroup.alphaesletters.customletters": "OpenLetters (Пользовательский)",
+  "itemGroup.alphaesletters.letters_addon": "OpenLetters (Пользовательский)",
   "blockProperty.alphaesletters.author": "Автор: %s",
   "blockProperty.alphaesletters.version": "Версия: %s",
   "block.alphaesletters.white_letter_concrete": "Белый насыщенный железобетон",
