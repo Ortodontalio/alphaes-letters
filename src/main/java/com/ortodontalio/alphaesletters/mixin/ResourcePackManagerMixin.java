@@ -2,11 +2,13 @@ package com.ortodontalio.alphaesletters.mixin;
 
 import com.ortodontalio.alphaesletters.addon_system.AddonResourceLoader;
 import com.ortodontalio.alphaesletters.addon_system.AddonResourcePack;
+import net.minecraft.resource.PackVersion;
 import net.minecraft.resource.ResourcePack;
 import net.minecraft.resource.ResourcePackInfo;
 import net.minecraft.resource.ResourcePackPosition;
 import net.minecraft.resource.ResourcePackProfile;
 import net.minecraft.resource.ResourcePackProvider;
+import net.minecraft.resource.ResourceType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -34,7 +36,7 @@ public abstract class ResourcePackManagerMixin {
                     return pack;
                 }
             };
-            ResourcePackProfile.Metadata metadata = ResourcePackProfile.loadMetadata(info, packFactory, 61);
+            ResourcePackProfile.Metadata metadata = ResourcePackProfile.loadMetadata(info, packFactory, PackVersion.of(69), ResourceType.CLIENT_RESOURCES);
             if (metadata == null) {
                 return;
             }

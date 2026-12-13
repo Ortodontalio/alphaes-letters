@@ -20,7 +20,7 @@ public class DyeingMachineScreenHandler extends ScreenHandler {
     private final PropertyDelegate propertyDelegate;
 
     public DyeingMachineScreenHandler(int syncId, PlayerInventory inventory, BlockPositionPayload payload) {
-        this(syncId, inventory, (DyeingMachineBlockEntity) inventory.player.getWorld().getBlockEntity(payload.pos()),
+        this(syncId, inventory, (DyeingMachineBlockEntity) inventory.player.getEntityWorld().getBlockEntity(payload.pos()),
                 new ArrayPropertyDelegate(4));
     }
 
