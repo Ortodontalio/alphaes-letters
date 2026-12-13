@@ -100,21 +100,21 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedScr
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
-        Inventories.writeNbt(nbt, getItems(), registries);
-        nbt.putInt(PROGRESS_KEY, progress);
-        nbt.putInt(FUEL_TIME_KEY, fuelTime);
-        nbt.putInt(MAX_FUEL_TIME_KEY, maxFuelTime);
+    protected void writeData(net.minecraft.storage.WriteView view) {
+        super.writeData(view);
+        Inventories.writeData(view, getItems());
+        view.putInt(PROGRESS_KEY, progress);
+        view.putInt(FUEL_TIME_KEY, fuelTime);
+        view.putInt(MAX_FUEL_TIME_KEY, maxFuelTime);
     }
 
     @Override
-    protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
-        Inventories.readNbt(nbt, getItems(), registries);
-        progress = nbt.getInt(PROGRESS_KEY, 0);
-        fuelTime = nbt.getInt(FUEL_TIME_KEY, 0);
-        maxFuelTime = nbt.getInt(MAX_FUEL_TIME_KEY, 0);
+    protected void readData(net.minecraft.storage.ReadView view) {
+        super.readData(view);
+        Inventories.readData(view, getItems());
+        progress = view.getInt(PROGRESS_KEY, 0);
+        fuelTime = view.getInt(FUEL_TIME_KEY, 0);
+        maxFuelTime = view.getInt(MAX_FUEL_TIME_KEY, 0);
     }
 
     public void fillWater(World world, BlockPos pos) {

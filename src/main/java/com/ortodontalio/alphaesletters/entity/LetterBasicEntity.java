@@ -31,17 +31,16 @@ public class LetterBasicEntity extends BlockEntity {
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
-        nbt.putString("CoverColor", coverColor.asString());
+    protected void writeData(net.minecraft.storage.WriteView view) {
+        super.writeData(view);
+        view.putString("CoverColor", coverColor.asString());
     }
 
     @Override
-    protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
-        if (nbt.contains("CoverColor")) {
-            coverColor = DyeColor.byId(nbt.getString("CoverColor", "white"), DyeColor.WHITE);
-        }
+    protected void readData(net.minecraft.storage.ReadView view) {
+        super.readData(view);
+        var colorOpt = view.getOptionalString("CoverColor");
+        colorOpt.ifPresent(s -> coverColor = DyeColor.byId(s, DyeColor.WHITE));
     }
 
     @Override

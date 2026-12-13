@@ -1,9 +1,8 @@
 package com.ortodontalio.alphaesletters.handlers;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.client.render.RenderLayer;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -28,16 +27,15 @@ public class DyeingMachineScreen extends HandledScreen<DyeingMachineScreenHandle
 
     @Override
     protected void drawBackground(DrawContext matrices, float delta, int mouseX, int mouseY) {
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         int x = (width - backgroundWidth) / 2;
         int y = (height - backgroundHeight) / 2;
-        matrices.drawTexture(RenderLayer::getGuiTextured, TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 256, 256);
+        matrices.drawTexture(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 256, 256);
         if (handler.isCrafting()) {
-            matrices.drawTexture(RenderLayer::getGuiTextured, TEXTURE, x + 103, y + 44, 176, 14, handler.getScaledProgress(), 10, 256, 256);
+            matrices.drawTexture(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 103, y + 44, 176, 14, handler.getScaledProgress(), 10, 256, 256);
         }
 
         if (handler.hasFuel()) {
-            matrices.drawTexture(RenderLayer::getGuiTextured, TEXTURE, x + 41, y + 42 + 14 - handler.getScaledFuelProgress(), 176,
+            matrices.drawTexture(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 41, y + 42 + 14 - handler.getScaledFuelProgress(), 176,
                     14 - handler.getScaledFuelProgress(), 18, handler.getScaledFuelProgress(), 256, 256);
         }
     }
