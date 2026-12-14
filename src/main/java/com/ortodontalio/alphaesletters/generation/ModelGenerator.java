@@ -27,7 +27,7 @@ import net.minecraft.client.render.model.json.MultipartModelConditionBuilder;
 import net.minecraft.client.render.model.json.WeightedVariant;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.collection.Pool;
+import net.minecraft.util.collection.WeightedPool;
 import net.minecraft.util.math.AxisRotation;
 import net.minecraft.util.math.Direction;
 
@@ -65,18 +65,18 @@ public class ModelGenerator extends FabricModelProvider {
     private void generateFenceBlockState(BlockStateModelGenerator stateGenerator, Block fence) {
         Identifier postModel = ModelIds.getBlockModelId(fence).withSuffixedPath("_post");
         Identifier sideModel = ModelIds.getBlockModelId(fence).withSuffixedPath("_side");
-        WeightedVariant postVariant = new WeightedVariant(Pool.of(new ModelVariant(postModel)));
+        WeightedVariant postVariant = new WeightedVariant(WeightedPool.of(new ModelVariant(postModel)));
 
         MultipartBlockModelDefinitionCreator supplier = MultipartBlockModelDefinitionCreator.create(fence);
         supplier.with(postVariant);
         supplier.with(new MultipartModelConditionBuilder().put(Properties.NORTH, true),
-                new WeightedVariant(Pool.of(new ModelVariant(sideModel))));
+                new WeightedVariant(WeightedPool.of(new ModelVariant(sideModel))));
         supplier.with(new MultipartModelConditionBuilder().put(Properties.EAST, true),
-                new WeightedVariant(Pool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R90)))));
+                new WeightedVariant(WeightedPool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R90)))));
         supplier.with(new MultipartModelConditionBuilder().put(Properties.SOUTH, true),
-                new WeightedVariant(Pool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R180)))));
+                new WeightedVariant(WeightedPool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R180)))));
         supplier.with(new MultipartModelConditionBuilder().put(Properties.WEST, true),
-                new WeightedVariant(Pool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R270)))));
+                new WeightedVariant(WeightedPool.of(new ModelVariant(sideModel).with(ModelVariantOperator.ROTATION_Y.withValue(AxisRotation.R270)))));
         stateGenerator.blockStateCollector.accept(supplier);
     }
 
@@ -87,7 +87,7 @@ public class ModelGenerator extends FabricModelProvider {
         Identifier wallOpenModelId = ModelIds.getBlockModelId(fenceGate).withSuffixedPath("_wall_open");
 
         Identifier baseModelId = wall ? wallModelId : modelId;
-        WeightedVariant baseVariant = new WeightedVariant(Pool.of(new ModelVariant(baseModelId)));
+        WeightedVariant baseVariant = new WeightedVariant(WeightedPool.of(new ModelVariant(baseModelId)));
 
         var openMap = BlockStateVariantMap.operations(Properties.OPEN)
                 .register(false, BlockStateModelGenerator.NO_OP)
@@ -143,7 +143,7 @@ public class ModelGenerator extends FabricModelProvider {
                         .register(Direction.WEST, BlockStateModelGenerator.ROTATE_Y_270)
                         .register(Direction.EAST, BlockStateModelGenerator.ROTATE_Y_90);
 
-        WeightedVariant dyeingMachineBase = new WeightedVariant(Pool.of(new ModelVariant(ModelIds.getBlockModelId(TechBlocks.DYEING_MACHINE))));
+        WeightedVariant dyeingMachineBase = new WeightedVariant(WeightedPool.of(new ModelVariant(ModelIds.getBlockModelId(TechBlocks.DYEING_MACHINE))));
         VariantsBlockModelDefinitionCreator creator = VariantsBlockModelDefinitionCreator
                 .of(TechBlocks.DYEING_MACHINE, dyeingMachineBase)
                 .apply(wateredMap)
@@ -193,7 +193,7 @@ public class ModelGenerator extends FabricModelProvider {
                 .register(net.minecraft.util.math.Direction.Axis.Z, ModelVariantOperator.MODEL.withValue(horizId).then(BlockStateModelGenerator.ROTATE_X_90))
                 .register(net.minecraft.util.math.Direction.Axis.X, ModelVariantOperator.MODEL.withValue(horizId).then(BlockStateModelGenerator.ROTATE_X_90).then(BlockStateModelGenerator.ROTATE_Y_90));
 
-        WeightedVariant concreteBase = new WeightedVariant(Pool.of(new ModelVariant(basicId)));
+        WeightedVariant concreteBase = new WeightedVariant(WeightedPool.of(new ModelVariant(basicId)));
         VariantsBlockModelDefinitionCreator creator = VariantsBlockModelDefinitionCreator
                 .of(letterPowder, concreteBase)
                 .apply(axisMap);
@@ -224,8 +224,8 @@ public class ModelGenerator extends FabricModelProvider {
                 "block/strikethrough_block"
         );
 
-        WeightedVariant letterVariant = new WeightedVariant(Pool.of(new ModelVariant(letterModel)));
-        WeightedVariant frameVariant = new WeightedVariant(Pool.of(new ModelVariant(frameModel)));
+        WeightedVariant letterVariant = new WeightedVariant(WeightedPool.of(new ModelVariant(letterModel)));
+        WeightedVariant frameVariant = new WeightedVariant(WeightedPool.of(new ModelVariant(frameModel)));
 
         MultipartBlockModelDefinitionCreator supplier = MultipartBlockModelDefinitionCreator.create(letter);
 

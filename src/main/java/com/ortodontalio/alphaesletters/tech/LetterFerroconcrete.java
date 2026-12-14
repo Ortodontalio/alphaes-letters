@@ -119,7 +119,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
 
     @Override
     protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (world.getGameRules().getBoolean(EXFOLIATION_GR)) {
+        if (world.getGameRules().getValue(EXFOLIATION_GR)) {
             this.tickDegradation(state, world, pos, random);
         }
     }

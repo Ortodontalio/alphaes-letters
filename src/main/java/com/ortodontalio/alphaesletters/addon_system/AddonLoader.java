@@ -1,21 +1,21 @@
 package com.ortodontalio.alphaesletters.addon_system;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
 import com.ortodontalio.alphaesletters.AlphaesLetters;
-import com.ortodontalio.alphaesletters.codegen.GroupRegistrator;
-import com.ortodontalio.alphaesletters.common.LetterBasic;
 import com.ortodontalio.alphaesletters.addon_system.models.Addon;
 import com.ortodontalio.alphaesletters.addon_system.models.MinecraftModel;
 import com.ortodontalio.alphaesletters.addon_system.models.TagModel;
+import com.ortodontalio.alphaesletters.codegen.GroupRegistrator;
+import com.ortodontalio.alphaesletters.common.LetterBasic;
 import net.minecraft.block.Block;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -25,11 +25,11 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Direction;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Consumer;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -42,6 +42,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -69,20 +70,31 @@ public class AddonLoader {
     private static final String VERSION_TOOLTIP = "blockProperty.alphaesletters.version";
     private static final List<Block> ADDONS = new ArrayList<>();
 
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapter(Direction.class, new TypeAdapter<Direction>() {
+                @Override
+                public void write(JsonWriter out, Direction value) throws IOException {
+                    out.value(value.asString());
+                }
+
+                @Override
+                public Direction read(JsonReader in) throws IOException {
+                    String name = in.nextString();
+                    return Direction.byId(name);
+                }
+            })
+            .create();
+
     public static void checkAddonFolder() {
         var addonsPath = new File("./mods/openletters");
         addonsPath.mkdir();
         try (Stream<Path> addons = Files.walk(Paths.get(addonsPath.getPath()))) {
-            ObjectMapper mapper = JsonMapper.builder()
-                    .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                    .enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
-                    .build();
             var addonsBlocks = addons
                     .filter(addon -> addon.getFileName().toString().endsWith(".json"))
-                    .map(addon -> extractModelFromJson(mapper, addon))
+                    .map(AddonLoader::extractModelFromJson)
                     .filter(Objects::nonNull)
                     .map(addon -> {
-                        if (generateBlockJsonFromModel(mapper, addon) &&
+                        if (generateBlockJsonFromModel(addon) &&
                                 generateItemJson(addon) &&
                                 generateBlockStateJson(addon) &&
                                 generateLootTableJson(addon) &&
@@ -99,8 +111,6 @@ public class AddonLoader {
                     .toList());
             ADDONS.clear();
             ADDONS.addAll(addonsBlocks);
-            //appendBlocksToTagFromJson(mapper, "/data/minecraft/tags/block/mineable/pickaxe.json", ADDONS);
-            //appendBlocksToTagFromJson(mapper, "/data/minecraft/tags/block/needs_iron_tool.json", ADDONS);
         } catch (IOException ignored) {
         }
     }
@@ -109,44 +119,37 @@ public class AddonLoader {
         return new ArrayList<>(ADDONS);
     }
 
-    private static Addon extractModelFromJson(ObjectMapper mapper, Path file) {
+    private static Addon extractModelFromJson(Path file) {
         try {
             var addon = new Addon("custom_" + file.getFileName().toString(),
-                    mapper.readValue(Files.readString(file), MinecraftModel.class));
+                    GSON.fromJson(Files.readString(file), MinecraftModel.class));
             if (StringUtils.isEmpty(addon.model().getName())) {
                 addon.model().setName(getAddonNameWithoutExtension(addon));
             }
             return addon;
         } catch (IOException ignored) {
-            // Skip broken addon.
             return null;
         }
     }
 
-    private static boolean appendBlocksToTagFromJson(ObjectMapper mapper, String path, List<Block> addons) {
+    private static boolean appendBlocksToTagFromJson(String path, List<Block> addons) {
         try {
             var resources = AddonLoader.class.getResource(path).toURI();
             var file = Path.of(resources);
-            var tagInfo = mapper.readValue(Files.readString(file), TagModel.class);
+            var tagInfo = GSON.fromJson(Files.readString(file), TagModel.class);
             tagInfo.addValues(addons.stream()
                     .map(ad -> Registries.BLOCK.getId(ad).toString())
                     .collect(Collectors.toSet()));
-            Files.writeString(file, mapper.writeValueAsString(tagInfo), StandardOpenOption.TRUNCATE_EXISTING);
+            Files.writeString(file, GSON.toJson(tagInfo), StandardOpenOption.TRUNCATE_EXISTING);
             return true;
         } catch (IOException | URISyntaxException ignored) {
-            // Skip broken addons.
             return false;
         }
     }
 
-    private static boolean generateBlockJsonFromModel(ObjectMapper mapper, Addon addon) {
-        try {
-            return generateJson(addon, "/assets/alphaesletters/models/block",
-                    mapper.writeValueAsString(addon.model()).toLowerCase());
-        } catch (IOException ignored) {
-            // Skip broken addon.
-            return false;
-        }
+    private static boolean generateBlockJsonFromModel(Addon addon) {
+        return generateJson(addon, "/assets/alphaesletters/models/block",
+                GSON.toJson(addon.model()).toLowerCase());
     }
 
     private static boolean generateItemJson(Addon addon) {
@@ -185,7 +188,6 @@ public class AddonLoader {
             return IOUtils.toString(Objects.requireNonNull(inputStream), StandardCharsets.UTF_8);
         } catch (Exception e) {
         }
-        // Impossible to reach null
         return null;
     }
 
@@ -197,7 +199,6 @@ public class AddonLoader {
             Files.writeString(outputFile.toPath(), content, StandardOpenOption.TRUNCATE_EXISTING);
             return true;
         } catch (IOException | URISyntaxException ignored) {
-            // Skip broken addon.
             return false;
         }
     }

@@ -3,6 +3,7 @@ package com.ortodontalio.alphaesletters.addon_system.models;
 import java.util.List;
 
 public class MinecraftModel {
+    private String parent = "alphaesletters:block/letter_template";
     private String name;
     private String author = "Anonymous";
     private String version = "1.0";
@@ -16,7 +17,11 @@ public class MinecraftModel {
     }
 
     public String getParent() {
-        return "alphaesletters:block/letter_template";
+        return parent;
+    }
+
+    public void setParent(String parent) {
+        this.parent = parent;
     }
 
     public String getName() {

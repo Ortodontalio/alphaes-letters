@@ -2,6 +2,8 @@ package com.ortodontalio.alphaesletters.addon_system.models;
 
 public class MinecraftModelElementFace {
     private int[] uv;
+    private int tintindex = 0;
+    private String texture = "#2";
 
     public MinecraftModelElementFace() {
     }
@@ -19,10 +21,18 @@ public class MinecraftModelElementFace {
     }
 
     public int getTintindex() {
-        return 0;
+        return tintindex;
+    }
+
+    public void setTintindex(int tintindex) {
+        this.tintindex = tintindex;
     }
 
     public String getTexture() {
-        return "#2";
+        return texture;
+    }
+
+    public void setTexture(String texture) {
+        this.texture = texture;
     }
 }
