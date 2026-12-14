@@ -19,7 +19,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.Registries;
 import net.minecraft.server.world.ServerWorld;
@@ -234,7 +233,7 @@ public final class BlockMigrationHandler {
         // Letter set to +1
         BlockPos letterPos = pos.offset(direction);
         world.setBlockState(letterPos, newState, NOTIFY_ALL);
-        var blockEntity = world.getBlockEntity(pos);
+        var blockEntity = world.getBlockEntity(letterPos);
         if (blockEntity instanceof LetterBasicEntity letterEntity) {
             letterEntity.setCoverColor(strikeColor);
         }

@@ -8,10 +8,8 @@ import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.FenceGateBlock;
-import net.minecraft.block.enums.RailShape;
 import net.minecraft.client.data.BlockStateModelGenerator;
 import net.minecraft.client.data.BlockStateVariantMap;
 import net.minecraft.client.data.ItemModelGenerator;
@@ -111,9 +109,9 @@ public class ModelGenerator extends FabricModelProvider {
 
         VariantsBlockModelDefinitionCreator creator = VariantsBlockModelDefinitionCreator
                 .of(fenceGate, baseVariant)
-                .coordinate(openMap)
-                .coordinate(facingMap)
-                .coordinate(inWallMap);
+                .apply(openMap)
+                .apply(facingMap)
+                .apply(inWallMap);
         stateGenerator.blockStateCollector.accept(creator);
     }
 
@@ -132,11 +130,11 @@ public class ModelGenerator extends FabricModelProvider {
         registerDyeingMachineTexture(stateGenerator, "_top_water", "_watered_full");
 
         var wateredMap = BlockStateVariantMap.operations(DyeingMachine.WATERED)
-                        .register(0, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockModelId(TechBlocks.DYEING_MACHINE)))
-                        .register(1, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half_down")))
-                        .register(2, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half")))
-                        .register(3, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half_up")))
-                        .register(4, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_full")));
+                .register(0, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockModelId(TechBlocks.DYEING_MACHINE)))
+                .register(1, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half_down")))
+                .register(2, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half")))
+                .register(3, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_half_up")))
+                .register(4, ModelVariantOperator.MODEL.withValue(ModelIds.getBlockSubModelId(TechBlocks.DYEING_MACHINE, "_watered_full")));
 
         BlockStateVariantMap<ModelVariantOperator> rotationMap =
                 BlockStateVariantMap.operations(Properties.HORIZONTAL_FACING)
@@ -148,8 +146,8 @@ public class ModelGenerator extends FabricModelProvider {
         WeightedVariant dyeingMachineBase = new WeightedVariant(Pool.of(new ModelVariant(ModelIds.getBlockModelId(TechBlocks.DYEING_MACHINE))));
         VariantsBlockModelDefinitionCreator creator = VariantsBlockModelDefinitionCreator
                 .of(TechBlocks.DYEING_MACHINE, dyeingMachineBase)
-                .coordinate(wateredMap)
-                .coordinate(rotationMap);
+                .apply(wateredMap)
+                .apply(rotationMap);
         stateGenerator.blockStateCollector.accept(creator);
     }
 
@@ -198,7 +196,7 @@ public class ModelGenerator extends FabricModelProvider {
         WeightedVariant concreteBase = new WeightedVariant(Pool.of(new ModelVariant(basicId)));
         VariantsBlockModelDefinitionCreator creator = VariantsBlockModelDefinitionCreator
                 .of(letterPowder, concreteBase)
-                .coordinate(axisMap);
+                .apply(axisMap);
         stateGenerator.blockStateCollector.accept(creator);
     }
 
