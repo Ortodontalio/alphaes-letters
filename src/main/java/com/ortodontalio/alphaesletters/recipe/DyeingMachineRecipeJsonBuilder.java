@@ -11,6 +11,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -71,7 +72,7 @@ public class DyeingMachineRecipeJsonBuilder implements RecipeBuilder {
 
     @Override
     public ResourceKey<Recipe<?>> defaultId() {
-        return RecipeBuilder.getDefaultRecipeId(output.getDefaultInstance());
+        return RecipeBuilder.getDefaultRecipeId(new ItemStackTemplate(output));
     }
 
     @Override
@@ -91,7 +92,7 @@ public class DyeingMachineRecipeJsonBuilder implements RecipeBuilder {
         } else {
             throw new IllegalArgumentException(BLOCK_TAG_NULL_ERR);
         }
-        DyeingMachineRecipe dyeingMachineRecipe = new DyeingMachineRecipe(ingredients, output.getDefaultInstance());
+        DyeingMachineRecipe dyeingMachineRecipe = new DyeingMachineRecipe(ingredients, new ItemStackTemplate(output));
         exporter.accept(recipeId, dyeingMachineRecipe, builder.build(recipeId.identifier()));
     }
 }

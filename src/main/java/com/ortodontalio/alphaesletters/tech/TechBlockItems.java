@@ -8,8 +8,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
@@ -174,11 +172,11 @@ public class TechBlockItems {
                 .setId(registryPath)));
     }
 
-    public static List<ItemStack> registerAll() {
+    public static List<Item> registerAll() {
         return Stream.of(TechBlockItems.class.getDeclaredFields())
                 .map(field -> {
                     try {
-                        return new ItemStack((ItemLike) field.get(null));
+                        return (Item) field.get(null);
                     } catch (IllegalAccessException e) {
                         throw new RuntimeException(e);
                     }

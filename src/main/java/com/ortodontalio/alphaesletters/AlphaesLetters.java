@@ -18,7 +18,7 @@ import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
 import com.ortodontalio.alphaesletters.util.ExfoliatableRegistry;
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 
 import java.util.ArrayList;
 import java.util.logging.Logger;
@@ -48,7 +48,7 @@ public class AlphaesLetters implements ModInitializer {
         AlphaesScreenHandlers.registerAll();
         ExfoliatableRegistry.init();
 
-        ArrayList<ItemStack> itemsToRegister = new ArrayList<>();
+        ArrayList<Item> itemsToRegister = new ArrayList<>();
         itemsToRegister.addAll(LatinLettersItemsRegistrator.registerAll());
         itemsToRegister.addAll(CyrillicLettersItemsRegistrator.registerAll());
         itemsToRegister.addAll(MiscLettersItemsRegistrator.registerAll());

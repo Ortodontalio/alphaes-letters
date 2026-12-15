@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
@@ -21,10 +22,10 @@ import java.util.List;
 import java.util.Optional;
 
 public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.DyeingMachineRecipeInput> {
-    private final ItemStack output;
+    private final ItemStackTemplate output;
     private final List<Ingredient> ingredients;
 
-    public DyeingMachineRecipe(List<Ingredient> ingredients, ItemStack output) {
+    public DyeingMachineRecipe(List<Ingredient> ingredients, ItemStackTemplate output) {
         this.output = output;
         this.ingredients = ingredients;
     }
@@ -40,10 +41,14 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
 
     @Override
     public ItemStack assemble(DyeingMachineBlockEntity.DyeingMachineRecipeInput input) {
-        return output.copy();
+        return output.create();
     }
 
     public ItemStack getResult() {
+        return output.create();
+    }
+
+    public ItemStackTemplate getOutputTemplate() {
         return output;
     }
 
@@ -77,7 +82,7 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     public NonNullList<Ingredient> getIngredients() {
-        NonNullList<Ingredient> allIngredients = NonNullList.withSize(ingredients.size(), Ingredient.of());
+        NonNullList<Ingredient> allIngredients = NonNullList.create();
         allIngredients.addAll(ingredients);
         return allIngredients;
     }
@@ -95,14 +100,14 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     public static final MapCodec<DyeingMachineRecipe> RECIPE_CODEC = RecordCodecBuilder
             .mapCodec(in -> in.group(
                     Ingredient.CODEC.listOf(1, 9).fieldOf(INGREDIENTS_FIELD).forGetter(DyeingMachineRecipe::getIngredients),
-                    ItemStack.CODEC.fieldOf(OUTPUT_FIELD).forGetter(DyeingMachineRecipe::getResult)
+                    ItemStackTemplate.CODEC.fieldOf(OUTPUT_FIELD).forGetter(DyeingMachineRecipe::getOutputTemplate)
             ).apply(in, DyeingMachineRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DyeingMachineRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.fromCodecWithRegistriesTrusted(Ingredient.CODEC.listOf(1, 9)),
             DyeingMachineRecipe::getIngredients,
-            ItemStack.STREAM_CODEC,
-            DyeingMachineRecipe::getResult,
+            ItemStackTemplate.STREAM_CODEC,
+            DyeingMachineRecipe::getOutputTemplate,
             DyeingMachineRecipe::new
     );
 

@@ -107,7 +107,7 @@ public class AddonLoader {
                     .filter(Objects::nonNull)
                     .toList();
             GroupRegistrator.registerGroup("letters_addon", addonsBlocks.stream()
-                    .map(ItemStack::new)
+                    .map(Block::asItem)
                     .toList());
             ADDONS.clear();
             ADDONS.addAll(addonsBlocks);

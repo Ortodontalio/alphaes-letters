@@ -75,6 +75,7 @@ public class MainProcessor extends AbstractProcessor {
         ClassName itemGroupClass = ClassName.get(MC_ITEM_PACKAGE, "CreativeModeTab");
         ClassName itemGroupRowClass = ClassName.get(MC_ITEM_PACKAGE, "CreativeModeTab", "Row");
         ClassName itemStackClass = ClassName.get(MC_ITEM_PACKAGE, "ItemStack");
+        ClassName itemClass = ClassName.get(MC_ITEM_PACKAGE, "Item");
         ClassName textClass = ClassName.get("net.minecraft.network.chat", "Component");
 
         TypeSpec groupClass = TypeSpec
@@ -86,10 +87,12 @@ public class MainProcessor extends AbstractProcessor {
                         .addParameter(List.class, "blocks")
                         .addStatement("String key = String.format(\"itemGroup.alphaesletters.%s\", className)")
                         .addStatement("$T group = $T.builder($T.TOP, 0)" +
-                                ".icon(() -> ($T) blocks.get(0))" +
+                                ".icon(() -> new $T(($T) blocks.get(0)))" +
                                 ".title($T.translatable(key))" +
-                                ".displayItems((context, entries) -> entries.acceptAll(blocks))" +
-                                ".build()", itemGroupClass, itemGroupClass, itemGroupRowClass, itemStackClass, textClass)
+                                ".displayItems((context, entries) -> {" +
+                                "    for (Object item : blocks) entries.accept(($T) item);" +
+                                "})" +
+                                ".build()", itemGroupClass, itemGroupClass, itemGroupRowClass, itemStackClass, itemClass, textClass, itemClass)
                         .addStatement("$T.register($T.CREATIVE_MODE_TAB, $T.create($T.CREATIVE_MODE_TAB, $T.fromNamespaceAndPath(\"alphaesletters\", className)), group)",
                                 REGISTRY_CLASS, REGISTRIES_CLASS, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS)
                         .build())
@@ -120,7 +123,7 @@ public class MainProcessor extends AbstractProcessor {
         MethodSpec.Builder registerItemsMethodBuilder = MethodSpec.methodBuilder("registerAll")
                 .addModifiers(Modifier.PUBLIC, Modifier.FINAL, Modifier.STATIC)
                 .returns(ArrayList.class)
-                .addStatement("$T<$T> allBlocks = new ArrayList<>()", ArrayList.class, itemStackClass);
+                .addStatement("$T<$T> allBlocks = new ArrayList<>()", ArrayList.class, itemClass);
 
         annotatedClass.getEnclosedElements().stream()
                 .filter(innerElements -> innerElements.getKind().isField()
@@ -133,8 +136,9 @@ public class MainProcessor extends AbstractProcessor {
                             .build();
                     FieldSpec genBlockItemField = FieldSpec.builder(BLOCK_ITEM_CLASS, field.getSimpleName().toString().toUpperCase())
                             .addModifiers(Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
-                            .initializer("new $T($N.$N, new $T.Properties().useBlockDescriptionPrefix())",
-                                    BLOCK_ITEM_CLASS, registratorClassName, genBlockField, itemClass)
+                            .initializer("new $T($N.$N, new $T.Properties().useBlockDescriptionPrefix().setId($T.create($T.ITEM, $T.fromNamespaceAndPath(\"alphaesletters\", $S))))",
+                                    BLOCK_ITEM_CLASS, registratorClassName, genBlockField, itemClass, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS,
+                                    field.getSimpleName().toString().toLowerCase())
                             .build();
                     registratorClass.addField(genBlockField);
                     registratorItemClass.addField(genBlockItemField);
@@ -146,7 +150,7 @@ public class MainProcessor extends AbstractProcessor {
                     registerItemsMethodBuilder.addStatement("$T.register($T.ITEM, $T.create($T.ITEM, $T.fromNamespaceAndPath(\"alphaesletters\", $S)), $N)",
                                     REGISTRY_CLASS, REGISTRIES_CLASS, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS,
                                     field.getSimpleName().toString().toLowerCase(), genBlockItemField)
-                            .addStatement("allBlocks.add(new $T($N))", itemStackClass, genBlockItemField);
+                            .addStatement("allBlocks.add($N)", genBlockItemField);
                 });
         //registerMethodBuilder.addStatement("$T.BLOCK.register((state, view, pos, tintIndex) -> state.get($T.COLOR).getMapColor().color," +
         //        "allBlocks.toArray(LetterBasic[]::new))", colorProviderClass, letterBasicClass);
