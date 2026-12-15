@@ -210,5 +210,5 @@
   "blockProperty.alphaesletters.version": "Version: %s",
   "tooltip.alphaesletters.color": "Color: %s",
   "title.alphaesletters.addons_counter": "Loaded %s OpenLetters addons",
-  "gamerule.exfoliationEnabled": "Ferroconcrete Exfoliation"
+  "gamerule.alphaesletters.exfoliation_enabled": "Ferroconcrete Exfoliation"
 }

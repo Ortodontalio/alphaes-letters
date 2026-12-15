@@ -40,10 +40,9 @@ public class DyeingMachineScreen extends AbstractContainerScreen<DyeingMachineSc
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor matrices, int mouseX, int mouseY, float delta) {
-        extractBackground(matrices, mouseX, mouseY, delta);
-        super.extractRenderState(matrices, mouseX, mouseY, delta);
-        extractTooltip(matrices, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor matrices, int mouseX, int mouseY) {
+        matrices.text(font, title, titleLabelX + leftPos, titleLabelY + topPos, 0xFF404040);
+        matrices.text(font, playerInventoryTitle, inventoryLabelX + leftPos, inventoryLabelY + topPos, 0xFF404040);
     }
 
 }

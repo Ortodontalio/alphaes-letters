@@ -32,8 +32,9 @@ public final class LetterItemDefinitionProvider implements DataProvider {
             if (!(block instanceof LetterBasic)) continue;
             Identifier id = BuiltInRegistries.BLOCK.getKey(block);
             JsonObject json = getItemsJson(id);
-            Path path = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve("items")
-                    .resolve(id.getNamespace()).resolve(id.getPath() + ".json");
+            Path path = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+                    .resolve(id.getNamespace()).resolve("items")
+                    .resolve(id.getPath() + ".json");
             futures.add(DataProvider.saveStable(writer, json, path));
         }
 

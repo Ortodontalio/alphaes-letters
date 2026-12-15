@@ -206,7 +206,7 @@
   "blockProperty.alphaesletters.version": "Versiune: %s",
   "tooltip.alphaesletters.color": "Culoare: %s",
   "title.alphaesletters.addons_counter": "%s suplimente OpenLetters încărcate",
-  "gamerule.exfoliationEnabled": "Exfoliere beton armat",
+  "gamerule.alphaesletters.exfoliation_enabled": "Exfoliere beton armat",
   "block.alphaesletters.letter_a_circumflex": "Litera A cu accent circumflex",
   "block.alphaesletters.letter_c_caron": "Litera C cu caron",
   "block.alphaesletters.letter_s_cedilla": "Litera S cu sedilă",

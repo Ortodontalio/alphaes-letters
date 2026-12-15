@@ -206,7 +206,7 @@
   "block.alphaesletters.black_letter_exfoliated_concrete": "Отшелушённый черный ферроцемент",
   "tooltip.alphaesletters.color": "Цвет: %s",
   "title.alphaesletters.addons_counter": "Загружено %s OpenLetters дополнений",
-  "gamerule.exfoliationEnabled": "Отшелушивание железобетона",
+  "gamerule.alphaesletters.exfoliation_enabled": "Отшелушивание железобетона",
   "block.alphaesletters.letter_a_circumflex": "Буква A с циркумфлексом",
   "block.alphaesletters.letter_c_caron": "Буква C с гачеком",
   "block.alphaesletters.letter_s_cedilla": "Буква S с седилью",

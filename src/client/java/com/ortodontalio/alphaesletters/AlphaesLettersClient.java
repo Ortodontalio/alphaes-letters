@@ -58,6 +58,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 }
         ), coloredBlocks.toArray(Block[]::new));
         BlockColorRegistry.register(List.of(
+                (BlockTintSource) (state) -> -1,
                 (BlockTintSource) (state) -> state.getValue(COLOR).getTextColor()
         ), STRIKETHROUGH_BLOCK);
         coloredBlocks.add(STRIKETHROUGH_BLOCK);

@@ -206,7 +206,7 @@
   "blockProperty.alphaesletters.version": "Версія: %s",
   "tooltip.alphaesletters.color": "Колер: %s",
   "title.alphaesletters.addons_counter": "Загружана %s дапаўненняў OpenLetters",
-  "gamerule.exfoliationEnabled": "Аблупленне жалезабетону",
+  "gamerule.alphaesletters.exfoliation_enabled": "Аблупленне жалезабетону",
   "block.alphaesletters.letter_a_circumflex": "Літара A з цыркумфлексам",
   "block.alphaesletters.letter_c_caron": "Літара C з гачкам",
   "block.alphaesletters.letter_s_cedilla": "Літара S з седзілляй",

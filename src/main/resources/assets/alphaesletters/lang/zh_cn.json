@@ -206,7 +206,7 @@
   "blockProperty.alphaesletters.version": "版本：%s",
   "tooltip.alphaesletters.color": "颜色：%s",
   "title.alphaesletters.addons_counter": "已加载 %s 个 OpenLetters 附加组件",
-  "gamerule.exfoliationEnabled": "钢筋混凝土剥落",
+  "gamerule.alphaesletters.exfoliation_enabled": "钢筋混凝土剥落",
   "block.alphaesletters.letter_a_circumflex": "带扬抑符的字母 A",
   "block.alphaesletters.letter_c_caron": "带倒v的字母 C",
   "block.alphaesletters.letter_s_cedilla": "带软音符号的字母 S",
