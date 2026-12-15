@@ -1,21 +1,16 @@
 package com.ortodontalio.alphaesletters.tech;
 
 import com.ortodontalio.alphaesletters.AlphaesLetters;
-import net.minecraft.block.Block;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.BlockStateComponent;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemConvertible;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.tooltip.TooltipType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.text.Text;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -91,7 +86,7 @@ public class TechBlockItems {
     //    public static final BlockItem CROPPED_LETTER_CONCRETE = new BlockItem(TechBlocks.CROPPED_LETTER_CONCRETE, new Item
 //            .Settings()
 //            .useBlockPrefixedTranslationKey()
-//            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID, "cropped_letter_concrete"))));
+//            .registryKey(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, "cropped_letter_concrete"))));
     public static final BlockItem DYEING_MACHINE = getBlockItem(TechBlocks.DYEING_MACHINE, "dyeing_machine");
 
     public static final BlockItem LETTER_POWDER = getBlockItem(TechBlocks.LETTER_POWDER, "letter_powder");
@@ -164,26 +159,26 @@ public class TechBlockItems {
     public static final BlockItem IRON_FENCE_GATE = getBlockItem(TechBlocks.IRON_FENCE_GATE, "iron_fence_gate");
 
     private static BlockItem getBlockItem(Block concrete, String path) {
-        var registryPath = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID, path));
-        return Registry.register(Registries.ITEM, registryPath, new BlockItem(concrete, new Item
-                .Settings()
-                .useBlockPrefixedTranslationKey()
-                .registryKey(registryPath)));
+        var registryPath = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, path));
+        return Registry.register(BuiltInRegistries.ITEM, registryPath, new BlockItem(concrete, new Item
+                .Properties()
+                .useBlockDescriptionPrefix()
+                .setId(registryPath)));
     }
 
     private static BlockItem getStrikethroughBlockItem() {
-        var registryPath = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID, StrikethroughBlock.ID));
-        return Registry.register(Registries.ITEM, registryPath, new BlockItem(TechBlocks.STRIKETHROUGH_BLOCK, new Item
-                .Settings()
-                .useBlockPrefixedTranslationKey()
-                .registryKey(registryPath)));
+        var registryPath = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, StrikethroughBlock.ID));
+        return Registry.register(BuiltInRegistries.ITEM, registryPath, new BlockItem(TechBlocks.STRIKETHROUGH_BLOCK, new Item
+                .Properties()
+                .useBlockDescriptionPrefix()
+                .setId(registryPath)));
     }
 
     public static List<ItemStack> registerAll() {
         return Stream.of(TechBlockItems.class.getDeclaredFields())
                 .map(field -> {
                     try {
-                        return new ItemStack((ItemConvertible) field.get(null));
+                        return new ItemStack((ItemLike) field.get(null));
                     } catch (IllegalAccessException e) {
                         throw new RuntimeException(e);
                     }

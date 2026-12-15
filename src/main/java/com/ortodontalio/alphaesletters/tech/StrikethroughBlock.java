@@ -2,123 +2,131 @@ package com.ortodontalio.alphaesletters.tech;
 
 import com.ortodontalio.alphaesletters.AlphaesLetters;
 import com.ortodontalio.alphaesletters.common.HasColor;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.HorizontalFacingBlock;
-import net.minecraft.block.MapColor;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.block.Waterloggable;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.BlockStateComponent;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.item.DyeItem;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.EnumProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.text.Text;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.Hand;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.tick.ScheduledTickView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-import static net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags.DYES;
+import static net.minecraft.tags.ItemTags.DYES;
 
-public class StrikethroughBlock extends Block implements Waterloggable, HasColor {
+public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock, HasColor {
 
-    public static final EnumProperty<Direction> FACING = HorizontalFacingBlock.FACING;
-    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final String ID = "strikethrough_block";
 
     public StrikethroughBlock() {
-        super(Settings
-                .create()
-                .mapColor(MapColor.RED)
+        super(Properties
+                .of()
+                .mapColor(MapColor.COLOR_RED)
                 .strength(1.0f, 1.0f)
-                .sounds(BlockSoundGroup.WOOD)
-                .nonOpaque()
-                .registryKey(RegistryKey.of(RegistryKeys.BLOCK,
-                        Identifier.of(AlphaesLetters.MOD_ID, ID))));
-        setDefaultState(stateManager.getDefaultState()
-                .with(WATERLOGGED, false)
-                .with(COLOR, DyeColor.WHITE));
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+                .setId(ResourceKey.create(Registries.BLOCK,
+                        Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, ID))));
+        registerDefaultState(defaultBlockState()
+                .setValue(WATERLOGGED, false)
+                .setValue(COLOR, DyeColor.WHITE));
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return switch (state.get(FACING)) {
-            case SOUTH -> Block.createCuboidShape(0, 0, 0, 16, 16, 1);
-            case WEST -> Block.createCuboidShape(15, 0, 0, 16, 16, 16);
-            case EAST -> Block.createCuboidShape(0, 0, 0, 1, 16, 16);
-            default -> Block.createCuboidShape(0, 0, 15, 16, 16, 16);
+    protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(FACING)) {
+            case SOUTH -> Block.box(0, 0, 0, 16, 16, 1);
+            case WEST -> Block.box(15, 0, 0, 16, 16, 16);
+            case EAST -> Block.box(0, 0, 0, 1, 16, 16);
+            default -> Block.box(0, 0, 15, 16, 16, 16);
         };
     }
 
     @Override
-    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
+    protected ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
         ItemStack copied = new ItemStack(state.getBlock(), 64);
-        copied.set(DataComponentTypes.BLOCK_STATE, BlockStateComponent.DEFAULT.with(COLOR, state.get(COLOR)));
+        copied.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(COLOR, state.getValue(COLOR)));
         return copied;
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, WATERLOGGED, COLOR);
     }
 
     @Override
-    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
-                                         PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (stack.isIn(DYES) && !state.get(COLOR).equals(((DyeItem) stack.getItem()).getColor())) {
-            world.playSound(player, pos, SoundEvents.ITEM_DYE_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
-            world.setBlockState(pos, state.with(COLOR, ((DyeItem) stack.getItem()).getColor()));
-            if (!player.isCreative()) {
-                stack.decrement(1);
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+                                          Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.is(DYES)) {
+            DyeItem dyeItem = (DyeItem) stack.getItem();
+            DyeColor dyeColor = getDyeColorFromItem(dyeItem);
+            if (dyeColor != null && !state.getValue(COLOR).equals(dyeColor)) {
+                world.playSound(player, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                world.setBlock(pos, state.setValue(COLOR, dyeColor), 3);
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                return InteractionResult.SUCCESS;
             }
-            return ActionResult.SUCCESS;
         }
-        return ActionResult.PASS;
+        return InteractionResult.PASS;
+    }
+
+    private static DyeColor getDyeColorFromItem(DyeItem item) {
+        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
+        String colorName = path.replace("_dye", "");
+        return DyeColor.byName(colorName, null);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return Boolean.TRUE.equals(state.get(WATERLOGGED))
-                ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+        return Boolean.TRUE.equals(state.getValue(WATERLOGGED))
+                ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    protected BlockState getStateForNeighborUpdate(BlockState state, WorldView world, ScheduledTickView tickView,
+    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView,
                                                    BlockPos pos, Direction direction, BlockPos neighborPos,
-                                                   BlockState neighborState, Random random) {
-        if (Boolean.TRUE.equals(state.get(WATERLOGGED))) {
-            tickView.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+                                     BlockState neighborState, RandomSource random) {
+        if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
+            tickView.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
-        return super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState,
-                random);
+        return super.updateShape(state, world, tickView, pos, direction, neighborPos, neighborState, random);
     }
 
     @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        return this.getDefaultState()
-                .with(FACING, ctx.getHorizontalPlayerFacing().getOpposite())
-                .with(WATERLOGGED, ctx.getWorld().getFluidState(ctx.getBlockPos()).getFluid() == Fluids.WATER);
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return this.defaultBlockState()
+                .setValue(FACING, ctx.getHorizontalDirection().getOpposite())
+                .setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).is(Fluids.WATER));
     }
 }

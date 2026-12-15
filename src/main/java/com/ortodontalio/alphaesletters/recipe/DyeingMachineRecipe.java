@@ -3,21 +3,19 @@ package com.ortodontalio.alphaesletters.recipe;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.ortodontalio.alphaesletters.entity.DyeingMachineBlockEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.recipe.Ingredient;
-import net.minecraft.recipe.IngredientPlacement;
-import net.minecraft.recipe.Recipe;
-import net.minecraft.recipe.RecipeSerializer;
-import net.minecraft.recipe.RecipeType;
-import net.minecraft.recipe.book.RecipeBookCategories;
-import net.minecraft.recipe.book.RecipeBookCategory;
-import net.minecraft.recipe.input.RecipeInput;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.util.collection.DefaultedList;
-import net.minecraft.world.World;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategories;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,16 +30,16 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     @Override
-    public boolean matches(DyeingMachineBlockEntity.DyeingMachineRecipeInput inventory, World world) {
-        if (world.isClient()) {
+    public boolean matches(DyeingMachineBlockEntity.DyeingMachineRecipeInput inventory, Level world) {
+        if (world.isClientSide()) {
             return false;
         }
-        return ingredients.get(0).test(inventory.getStackInSlot(1)) &&
-                ingredients.get(1).test(inventory.getStackInSlot(2));
+        return ingredients.get(0).test(inventory.getItem(1)) &&
+                ingredients.get(1).test(inventory.getItem(2));
     }
 
     @Override
-    public ItemStack craft(DyeingMachineBlockEntity.DyeingMachineRecipeInput input, RegistryWrapper.WrapperLookup registries) {
+    public ItemStack assemble(DyeingMachineBlockEntity.DyeingMachineRecipeInput input) {
         return output.copy();
     }
 
@@ -49,9 +47,8 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
         return output;
     }
 
-    @Override
     public RecipeSerializer<DyeingMachineRecipe> getSerializer() {
-        return Serializer.INSTANCE;
+        return SERIALIZER;
     }
 
     @Override
@@ -60,17 +57,27 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     @Override
-    public IngredientPlacement getIngredientPlacement() {
-        return IngredientPlacement.forMultipleSlots(ingredients.stream().map(Optional::of).toList());
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.createFromOptionals(ingredients.stream().map(Optional::of).toList());
     }
 
     @Override
-    public RecipeBookCategory getRecipeBookCategory() {
+    public String group() {
+        return "";
+    }
+
+    @Override
+    public boolean showNotification() {
+        return true;
+    }
+
+    @Override
+    public RecipeBookCategory recipeBookCategory() {
         return RecipeBookCategories.CRAFTING_MISC;
     }
 
-    public DefaultedList<Ingredient> getIngredients() {
-        DefaultedList<Ingredient> allIngredients = DefaultedList.ofSize(ingredients.size());
+    public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> allIngredients = NonNullList.withSize(ingredients.size(), Ingredient.of());
         allIngredients.addAll(ingredients);
         return allIngredients;
     }
@@ -83,32 +90,21 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
         public static final String ID = "dyeing_machine";
     }
 
-    public static class Serializer implements RecipeSerializer<DyeingMachineRecipe> {
-        public static final Serializer INSTANCE = new Serializer();
-        private static final String INGREDIENTS_FIELD = "ingredients";
-        private static final String OUTPUT_FIELD = "output";
-        public static final MapCodec<DyeingMachineRecipe> RECIPE_CODEC = RecordCodecBuilder
-                .mapCodec(in -> in.group(
-                        Ingredient.CODEC.listOf(1, 9).fieldOf(INGREDIENTS_FIELD).forGetter(DyeingMachineRecipe::getIngredients),
-                        ItemStack.VALIDATED_CODEC.fieldOf(OUTPUT_FIELD).forGetter(DyeingMachineRecipe::getResult)
-                ).apply(in, DyeingMachineRecipe::new));
+    private static final String INGREDIENTS_FIELD = "ingredients";
+    private static final String OUTPUT_FIELD = "output";
+    public static final MapCodec<DyeingMachineRecipe> RECIPE_CODEC = RecordCodecBuilder
+            .mapCodec(in -> in.group(
+                    Ingredient.CODEC.listOf(1, 9).fieldOf(INGREDIENTS_FIELD).forGetter(DyeingMachineRecipe::getIngredients),
+                    ItemStack.CODEC.fieldOf(OUTPUT_FIELD).forGetter(DyeingMachineRecipe::getResult)
+            ).apply(in, DyeingMachineRecipe::new));
 
-        public static final PacketCodec<RegistryByteBuf, DyeingMachineRecipe> PACKET_CODEC = PacketCodec.tuple(
-                Ingredient.PACKET_CODEC.collect(PacketCodecs.toList()),
-                DyeingMachineRecipe::getIngredients,
-                ItemStack.PACKET_CODEC,
-                DyeingMachineRecipe::getResult,
-                DyeingMachineRecipe::new
-        );
+    public static final StreamCodec<RegistryFriendlyByteBuf, DyeingMachineRecipe> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.fromCodecWithRegistriesTrusted(Ingredient.CODEC.listOf(1, 9)),
+            DyeingMachineRecipe::getIngredients,
+            ItemStack.STREAM_CODEC,
+            DyeingMachineRecipe::getResult,
+            DyeingMachineRecipe::new
+    );
 
-        @Override
-        public MapCodec<DyeingMachineRecipe> codec() {
-            return RECIPE_CODEC;
-        }
-
-        @Override
-        public PacketCodec<RegistryByteBuf, DyeingMachineRecipe> packetCodec() {
-            return PACKET_CODEC;
-        }
-    }
+    public static final RecipeSerializer<DyeingMachineRecipe> SERIALIZER = new RecipeSerializer<>(RECIPE_CODEC, STREAM_CODEC);
 }

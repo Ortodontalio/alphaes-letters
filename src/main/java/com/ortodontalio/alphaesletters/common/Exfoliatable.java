@@ -2,31 +2,35 @@ package com.ortodontalio.alphaesletters.common;
 
 import com.mojang.serialization.Codec;
 import com.ortodontalio.alphaesletters.util.ExfoliatableRegistry;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Degradable;
-import net.minecraft.util.StringIdentifiable;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
-public interface Exfoliatable extends Degradable<Exfoliatable.ExfoliatedLevel> {
+public interface Exfoliatable extends WeatheringCopper {
 
     @Override
-    default Optional<BlockState> getDegradationResult(BlockState state) {
+    default Optional<BlockState> getNext(BlockState state) {
         return ExfoliatableRegistry.getIncreasedExfoliationBlock(state.getBlock())
-                .map(block -> block.getStateWithProperties(state));
+                .map(block -> block.getStateDefinition().any().setValue(
+                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                        state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)));
     }
 
+    ExfoliatedLevel getDegradationLevel();
+
     @Override
-    default float getDegradationChanceMultiplier() {
+    default float getChanceModifier() {
         return this.getDegradationLevel() == ExfoliatedLevel.UNAFFECTED ? 1.5F : 2;
     }
 
-    enum ExfoliatedLevel implements StringIdentifiable {
+    enum ExfoliatedLevel implements StringRepresentable {
         UNAFFECTED("unaffected"),
         EXFOLIATED("exfoliated"),
         TURNED("turned");
 
-        public static final Codec<ExfoliatedLevel> CODEC = StringIdentifiable.createCodec(ExfoliatedLevel::values);
+        public static final Codec<ExfoliatedLevel> CODEC = StringRepresentable.fromValues(ExfoliatedLevel::values);
         private final String id;
 
         private ExfoliatedLevel(final String id) {
@@ -34,7 +38,7 @@ public interface Exfoliatable extends Degradable<Exfoliatable.ExfoliatedLevel> {
         }
 
         @Override
-        public String asString() {
+        public String getSerializedName() {
             return this.id;
         }
     }

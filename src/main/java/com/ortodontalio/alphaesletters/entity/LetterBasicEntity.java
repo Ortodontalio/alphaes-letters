@@ -1,14 +1,16 @@
 package com.ortodontalio.alphaesletters.entity;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 public class LetterBasicEntity extends BlockEntity {
@@ -24,32 +26,34 @@ public class LetterBasicEntity extends BlockEntity {
 
     public void setCoverColor(DyeColor color) {
         this.coverColor = color;
-        markDirty();
-        if (world != null && !world.isClient()) {
-            world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
         }
     }
 
     @Override
-    protected void writeData(net.minecraft.storage.WriteView view) {
-        super.writeData(view);
-        view.putString("CoverColor", coverColor.asString());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putString("CoverColor", coverColor.getSerializedName());
     }
 
     @Override
-    protected void readData(net.minecraft.storage.ReadView view) {
-        super.readData(view);
-        var colorOpt = view.getOptionalString("CoverColor");
-        colorOpt.ifPresent(s -> coverColor = DyeColor.byId(s, DyeColor.WHITE));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        String colorName = input.getStringOr("CoverColor", "");
+        if (!colorName.isEmpty()) {
+            coverColor = DyeColor.byName(colorName, DyeColor.WHITE);
+        }
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registries) {
-        return createNbt(registries);
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override
-    public @Nullable Packet<ClientPlayPacketListener> toUpdatePacket() {
-        return BlockEntityUpdateS2CPacket.create(this);
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

@@ -5,34 +5,35 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.ortodontalio.alphaesletters.common.Exfoliatable;
 import com.ortodontalio.alphaesletters.tags.AlphaesTags;
 import com.ortodontalio.alphaesletters.util.ExfoliatableRegistry;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.Degradable;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentHelper;
-import net.minecraft.enchantment.Enchantments;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldEvents;
-import net.minecraft.world.event.GameEvent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.BlockHitResult;
 
 import static com.ortodontalio.alphaesletters.AlphaesGameRules.EXFOLIATION_GR;
 
@@ -40,92 +41,92 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     public static final MapCodec<LetterFerroconcrete> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                             Exfoliatable.ExfoliatedLevel.CODEC.fieldOf("exfoliation_state")
-                                    .forGetter(Degradable::getDegradationLevel), createSettingsCodec())
-                    .apply(instance, LetterFerroconcrete::new)
+                                    .forGetter(LetterFerroconcrete::getDegradationLevel))
+                    .apply(instance, exfoliatedLevel -> new LetterFerroconcrete(exfoliatedLevel, BlockBehaviour.Properties.of()))
     );
-    public static final BooleanProperty LIT = Properties.LIT;
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private final Exfoliatable.ExfoliatedLevel exfoliatedLevel;
 
-    public LetterFerroconcrete(Exfoliatable.ExfoliatedLevel exfoliatedLevel, AbstractBlock.Settings settings) {
+    public LetterFerroconcrete(Exfoliatable.ExfoliatedLevel exfoliatedLevel, BlockBehaviour.Properties settings) {
         super(settings);
-        this.setDefaultState(getDefaultState()
-                .with(LIT, false));
+        this.registerDefaultState(this.defaultBlockState()
+                .setValue(LIT, false));
         this.exfoliatedLevel = exfoliatedLevel;
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LIT);
     }
 
     @Override
-    public MapCodec<LetterFerroconcrete> getCodec() {
+    public MapCodec<LetterFerroconcrete> codec() {
         return CODEC;
     }
 
     @Override
-    protected ActionResult onUseWithItem(ItemStack inHand, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (inHand.isOf(Items.GLOWSTONE_DUST) && Boolean.FALSE.equals(state.get(LIT))) {
+    protected InteractionResult useItemOn(ItemStack inHand, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (inHand.is(Items.GLOWSTONE_DUST) && Boolean.FALSE.equals(state.getValue(LIT))) {
             if (!player.isCreative()) {
-                inHand.decrement(1);
+                inHand.shrink(1);
             }
-            var newState = state.with(LIT, true);
-            world.setBlockState(pos, newState);
-            world.emitGameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Emitter.of(player, newState));
-            return ActionResult.SUCCESS;
+            var newState = state.setValue(LIT, true);
+            world.setBlock(pos, newState, 3);
+            world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
+            return InteractionResult.SUCCESS;
         }
-        if (inHand.isIn(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.get(LIT))) {
-            world.playSound(player, pos, SoundEvents.ITEM_AXE_SCRAPE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        if (inHand.is(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.getValue(LIT))) {
+            world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, hand.getEquipmentSlot());
+                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
-            var newState = state.with(LIT, false);
-            world.setBlockState(pos, newState);
-            world.emitGameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Emitter.of(player, newState));
-            return ActionResult.SUCCESS;
+            var newState = state.setValue(LIT, false);
+            world.setBlock(pos, newState, 3);
+            world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
+            return InteractionResult.SUCCESS;
         }
-        if (inHand.isIn(AlphaesTags.Items.FARBA_ITEMS) && exfoliatedLevel == ExfoliatedLevel.EXFOLIATED) {
+        if (inHand.is(AlphaesTags.Items.FARBA_ITEMS) && exfoliatedLevel == ExfoliatedLevel.EXFOLIATED) {
             var correspondingDye = ExfoliatableRegistry.getCorrespondingDye(state.getBlock());
-            if (correspondingDye.isEmpty() || !inHand.isOf(correspondingDye.get())) {
-                return ActionResult.PASS;
+            if (correspondingDye.isEmpty() || !inHand.is(correspondingDye.get())) {
+                return InteractionResult.PASS;
             }
-            world.playSound(player, pos, SoundEvents.ITEM_DYE_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+            world.playSound(player, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(1, player, hand.getEquipmentSlot());
+                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
-            world.syncWorldEvent(player, WorldEvents.BLOCK_SCRAPED, pos, 0);
+            world.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0);
             ExfoliatableRegistry.getDecreasedExfoliatedState(state)
                     .ifPresent(decreasedState -> {
-                        world.setBlockState(pos, decreasedState, Block.NOTIFY_ALL_AND_REDRAW);
-                        world.emitGameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Emitter.of(player, decreasedState));
+                        world.setBlock(pos, decreasedState, Block.UPDATE_ALL);
+                        world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, decreasedState));
                     });
-            return ActionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
-        if (inHand.isOf(Items.BRUSH)) {
-            world.playSound(player, pos, SoundEvents.ITEM_BRUSH_BRUSHING_GENERIC, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        if (inHand.is(Items.BRUSH)) {
+            world.playSound(player, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.damage(10, player, hand.getEquipmentSlot());
+                inHand.hurtAndBreak(10, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
-            world.syncWorldEvent(player, WorldEvents.BLOCK_SCRAPED, pos, 0);
+            world.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0);
             ExfoliatableRegistry.getIncreasedExfoliatedState(state)
-                    .ifPresent(decreasedState -> {
-                        world.setBlockState(pos, decreasedState, Block.NOTIFY_ALL_AND_REDRAW);
-                        world.emitGameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Emitter.of(player, decreasedState));
+                    .ifPresent(increasedState -> {
+                        world.setBlock(pos, increasedState, Block.UPDATE_ALL);
+                        world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, increasedState));
                     });
-            return ActionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
-        return ActionResult.PASS;
+        return InteractionResult.PASS;
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (world.getGameRules().getValue(EXFOLIATION_GR)) {
-            this.tickDegradation(state, world, pos, random);
+    protected void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        if (world.getGameRules().get(EXFOLIATION_GR)) {
+            this.changeOverTime(state, world, pos, random);
         }
     }
 
     @Override
-    protected boolean hasRandomTicks(BlockState state) {
+    protected boolean isRandomlyTicking(BlockState state) {
         return true;
     }
 
@@ -134,17 +135,27 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    protected void onStacksDropped(BlockState state, ServerWorld world, BlockPos pos, ItemStack tool,
-                                   boolean dropExperience) {
-        RegistryWrapper.WrapperLookup wrapperLookup = world.getRegistryManager();
+    public WeatheringCopper.WeatherState getAge() {
+        return switch (this.exfoliatedLevel) {
+            case UNAFFECTED -> WeatheringCopper.WeatherState.UNAFFECTED;
+            case EXFOLIATED -> WeatheringCopper.WeatherState.EXPOSED;
+            case TURNED -> WeatheringCopper.WeatherState.WEATHERED;
+        };
+    }
 
-        RegistryEntry<Enchantment> silkTouch = wrapperLookup
-                .getOrThrow(RegistryKeys.ENCHANTMENT)
+    @Override
+    protected void spawnAfterBreak(BlockState state, ServerLevel world, BlockPos pos, ItemStack tool,
+                                   boolean dropExperience) {
+        super.spawnAfterBreak(state, world, pos, tool, dropExperience);
+        HolderLookup.Provider lookup = world.registryAccess();
+
+        Holder<Enchantment> silkTouch = lookup
+                .lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.SILK_TOUCH);
-        boolean hasSilkTouch = EnchantmentHelper.getLevel(silkTouch, tool) > 0;
+        boolean hasSilkTouch = EnchantmentHelper.getItemEnchantmentLevel(silkTouch, tool) > 0;
         if (!hasSilkTouch) {
-            BlockState bars = Blocks.IRON_BARS.getDefaultState();
-            world.setBlockState(pos, bars);
+            BlockState bars = Blocks.IRON_BARS.defaultBlockState();
+            world.setBlock(pos, bars, 3);
         }
     }
 }

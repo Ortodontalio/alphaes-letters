@@ -17,12 +17,12 @@ import com.ortodontalio.alphaesletters.letters.MinecraftLetters;
 import com.ortodontalio.alphaesletters.letters.MiscLetters;
 import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -86,7 +86,7 @@ public class AlphaesUtils {
     }
 
     public static List<String> getAllLettersNames() {
-        return getAllLetters().stream().map(LetterSpec::asString).toList();
+        return getAllLetters().stream().map(LetterSpec::getSerializedName).toList();
     }
 
     /**

@@ -3,7 +3,7 @@ package com.ortodontalio.alphaesletters.letters;
 import com.ortodontalio.alphaesletters.codegen.LatinLettersRegistrator;
 import com.ortodontalio.alphaesletters.common.LetterSpec;
 import com.ortodontalio.annotations.LettersDefinition;
-import net.minecraft.block.Block;
+import net.minecraft.world.level.block.Block;
 
 @LettersDefinition
 public enum LatinLetters implements LetterSpec {

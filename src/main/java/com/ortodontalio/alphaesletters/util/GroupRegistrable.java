@@ -1,16 +1,15 @@
 package com.ortodontalio.alphaesletters.util;
 
 import com.ortodontalio.alphaesletters.AlphaesLetters;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -28,21 +27,21 @@ public interface GroupRegistrable {
         String groupName = getClass().getSimpleName().toLowerCase(Locale.ROOT);
         String key = String.format(GROUP_REGISTER_PATTERN, groupName);
         List<Field> fields = List.of(this.getClass().getDeclaredFields());
-        ItemGroup groupToRegister = FabricItemGroup.builder()
+        CreativeModeTab groupToRegister = new CreativeModeTab.Builder(CreativeModeTab.Row.TOP, 0)
                 .icon(() -> new ItemStack(iconBlock))
-                .displayName(Text.translatable(key))
-                .entries((context, entries) -> {
+                .displayItems((context, entries) -> {
                     for (Field field : fields) {
                         try {
                             BlockItem block = (BlockItem) field.get(null);
-                            entries.add(block);
+                            entries.accept(block);
                         } catch (Exception e) {
                             LOGGER.log(Level.SEVERE, String.format(ADD_TO_GROUP_ERR, groupName, e.getMessage()));
                         }
                     }
                 })
+                .title(Component.translatable(key))
                 .build();
-        Registry.register(Registries.ITEM_GROUP, RegistryKey.of(RegistryKeys.ITEM_GROUP, Identifier.of(AlphaesLetters.MOD_ID, groupName)),
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, groupName)),
                 groupToRegister);
     }
 }

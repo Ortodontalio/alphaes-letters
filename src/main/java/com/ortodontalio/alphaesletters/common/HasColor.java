@@ -1,13 +1,13 @@
 package com.ortodontalio.alphaesletters.common;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.state.property.EnumProperty;
-import net.minecraft.util.DyeColor;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public interface HasColor {
-    EnumProperty<DyeColor> COLOR = EnumProperty.of("color", DyeColor.class, DyeColor.values());
+    EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class, DyeColor.values());
 
     default int getColor(BlockState state) {
-        return state.get(COLOR).getMapColor().color;
+        return state.getValue(COLOR).getMapColor().col;
     }
 }

@@ -1,8 +1,8 @@
 package com.ortodontalio.alphaesletters;
 
 import com.ortodontalio.alphaesletters.generation.BlockTagGenerator;
-import com.ortodontalio.alphaesletters.generation.ItemTagGenerator;
 import com.ortodontalio.alphaesletters.generation.CustomRecipeGenerator;
+import com.ortodontalio.alphaesletters.generation.ItemTagGenerator;
 import com.ortodontalio.alphaesletters.generation.LetterItemDefinitionProvider;
 import com.ortodontalio.alphaesletters.generation.LootTableGenerator;
 import com.ortodontalio.alphaesletters.generation.ModelGenerator;

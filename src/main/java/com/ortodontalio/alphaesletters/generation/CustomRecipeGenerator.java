@@ -6,41 +6,43 @@ import com.ortodontalio.alphaesletters.recipe.DyeingMachineRecipeJsonBuilder;
 import com.ortodontalio.alphaesletters.tags.AlphaesTags;
 import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.util.AlphaesUtils;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.data.recipe.ComplexRecipeJsonBuilder;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.recipe.book.RecipeCategory;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.ItemTags;
-import net.minecraft.registry.tag.TagKey;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
 public class CustomRecipeGenerator extends FabricRecipeProvider {
 
-    public CustomRecipeGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+    public CustomRecipeGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
-    private void offerDyeingMachineRecipe(RegistryWrapper.WrapperLookup wrapperLookup, RecipeExporter exporter, TagKey<Item> inputTag, Item inputDye, Item output) {
-        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.getOrThrow(RegistryKeys.ITEM), output, inputDye, inputTag).offerTo(exporter);
+    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, TagKey<Item> inputTag, Item inputDye, Item output) {
+        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputTag).save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
     }
 
-    private void offerDyeingMachineRecipe(RegistryWrapper.WrapperLookup wrapperLookup, RecipeExporter exporter, Item inputBlock, Item inputDye, Item output) {
-        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.getOrThrow(RegistryKeys.ITEM), output, inputDye, inputBlock).offerTo(exporter);
+    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, Item inputBlock, Item inputDye, Item output) {
+        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputBlock).save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
     }
 
     @Override
-    protected RecipeGenerator getRecipeGenerator(RegistryWrapper.WrapperLookup wrapperLookup, RecipeExporter exporter) {
-        return new RecipeGenerator(wrapperLookup, exporter) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider wrapperLookup, RecipeOutput exporter) {
+        return new RecipeProvider(wrapperLookup, exporter) {
             @Override
-            public void generate() {
+            public void buildRecipes() {
                 // Recipes for concrete powders in dyeing machine
                 for (int i = 0; i < AlphaesUtils.getAllDyes().length; i++) {
                     offerDyeingMachineRecipe(wrapperLookup, exporter, AlphaesTags.Items.CONCRETE_POWDER_BLOCKS,
@@ -56,82 +58,82 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
                     var output = AlphaesUtils.getAllLetterConcretesBlockItems()[i];
                     var inputFarba = AlphaesUtils.getAllDyes()[i];
                     var inputConcrete = AlphaesUtils.getAllConcretesWithBarsBlockItems()[i];
-                    createShapeless(RecipeCategory.DECORATIONS, output)
-                            .input(inputFarba)
-                            .input(inputConcrete)
-                            .criterion(hasItem(inputFarba), conditionsFromItem(inputFarba))
-                            .criterion(hasItem(inputConcrete), conditionsFromItem(inputConcrete))
-                            .offerTo(exporter);
+                    shapeless(RecipeCategory.DECORATIONS, output)
+                            .requires(inputFarba)
+                            .requires(inputConcrete)
+                            .unlockedBy(getHasName(inputFarba), has(inputFarba))
+                            .unlockedBy(getHasName(inputConcrete), has(inputConcrete))
+                            .save(exporter);
                 }
                 // Recipes for letters blocks
                 for (BlockItem letterBlock : AlphaesUtils.getAllLetterBlockItems()) {
-                    offerStonecuttingRecipe(RecipeCategory.DECORATIONS, letterBlock, Items.WHITE_CONCRETE);
+                    stonecutterResultFromBase(RecipeCategory.DECORATIONS, letterBlock, Items.WHITE_CONCRETE);
                 }
                 // Recipe for iron fence
-                createShaped(RecipeCategory.DECORATIONS, TechBlockItems.IRON_FENCE, 2)
+                shaped(RecipeCategory.DECORATIONS, TechBlockItems.IRON_FENCE, 2)
                         .pattern("IBI")
                         .pattern("IBI")
-                        .input('I', Items.IRON_INGOT)
-                        .input('B', Items.IRON_BARS)
-                        .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                        .criterion(hasItem(Items.IRON_BARS), conditionsFromItem(Items.IRON_BARS))
-                        .offerTo(exporter);
+                        .define('I', Items.IRON_INGOT)
+                        .define('B', Items.IRON_BARS)
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .unlockedBy(getHasName(Items.IRON_BARS), has(Items.IRON_BARS))
+                        .save(exporter);
                 // Recipe for iron fence gate
-                createShaped(RecipeCategory.DECORATIONS, TechBlockItems.IRON_FENCE_GATE, 2)
+                shaped(RecipeCategory.DECORATIONS, TechBlockItems.IRON_FENCE_GATE, 2)
                         .pattern("IBI")
                         .pattern("I I")
-                        .input('I', Items.IRON_INGOT)
-                        .input('B', Items.IRON_BLOCK)
-                        .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                        .criterion(hasItem(Items.IRON_BLOCK), conditionsFromItem(Items.IRON_BLOCK))
-                        .offerTo(exporter);
+                        .define('I', Items.IRON_INGOT)
+                        .define('B', Items.IRON_BLOCK)
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .unlockedBy(getHasName(Items.IRON_BLOCK), has(Items.IRON_BLOCK))
+                        .save(exporter);
                 // Recipes from strikethrough block
-                createShapeless(RecipeCategory.DECORATIONS, Items.ITEM_FRAME)
-                        .input(TechBlockItems.STRIKETHROUGH_BLOCK)
-                        .input(Items.LEATHER)
-                        .criterion(hasItem(TechBlockItems.STRIKETHROUGH_BLOCK),
-                                conditionsFromItem(TechBlockItems.STRIKETHROUGH_BLOCK))
-                        .criterion(hasItem(Items.LEATHER), conditionsFromItem(Items.LEATHER))
-                        .offerTo(exporter);
-                createShapeless(RecipeCategory.DECORATIONS, Items.PAINTING)
-                        .input(TechBlockItems.STRIKETHROUGH_BLOCK)
-                        .input(ItemTags.WOOL)
-                        .criterion(hasItem(TechBlockItems.STRIKETHROUGH_BLOCK),
-                                conditionsFromItem(TechBlockItems.STRIKETHROUGH_BLOCK))
-                        .criterion(hasItem(Items.LEATHER), conditionsFromItem(Items.LEATHER))
-                        .offerTo(exporter);
+                shapeless(RecipeCategory.DECORATIONS, Items.ITEM_FRAME)
+                        .requires(TechBlockItems.STRIKETHROUGH_BLOCK)
+                        .requires(Items.LEATHER)
+                        .unlockedBy(getHasName(TechBlockItems.STRIKETHROUGH_BLOCK),
+                                has(TechBlockItems.STRIKETHROUGH_BLOCK))
+                        .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                        .save(exporter);
+                shapeless(RecipeCategory.DECORATIONS, Items.PAINTING)
+                        .requires(TechBlockItems.STRIKETHROUGH_BLOCK)
+                        .requires(ItemTags.WOOL)
+                        .unlockedBy(getHasName(TechBlockItems.STRIKETHROUGH_BLOCK),
+                                has(TechBlockItems.STRIKETHROUGH_BLOCK))
+                        .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+                        .save(exporter);
                 // Recipe for letter powders
                 for (int i = 0; i < AlphaesUtils.getAllDyes().length; i++) {
                     var output = AlphaesUtils.getAllLetterPowdersBlockItems()[i];
                     var input = AlphaesUtils.getAllConcretePowders()[i];
-                    createShapeless(RecipeCategory.DECORATIONS, output)
-                            .input(input)
-                            .input(Items.IRON_BARS)
-                            .criterion(hasItem(input), conditionsFromItem(input))
-                            .criterion(hasItem(Items.IRON_BARS), conditionsFromItem(Items.IRON_BARS))
-                            .offerTo(exporter);
+                    shapeless(RecipeCategory.DECORATIONS, output)
+                            .requires(input)
+                            .requires(Items.IRON_BARS)
+                            .unlockedBy(getHasName(input), has(input))
+                            .unlockedBy(getHasName(Items.IRON_BARS), has(Items.IRON_BARS))
+                            .save(exporter);
                 }
                 // Special recipes for strikethrough block
-                ComplexRecipeJsonBuilder.create(CreateStrikethroughBlockRecipe::new)
-                        .offerTo(exporter, "create_strikethrough_block");
-                ComplexRecipeJsonBuilder.create(DyeStrikethroughBlockRecipe::new)
-                        .offerTo(exporter, "dye_strikethrough_block");
+                SpecialRecipeBuilder.special(CreateStrikethroughBlockRecipe::new)
+                        .save(exporter, "create_strikethrough_block");
+                SpecialRecipeBuilder.special(DyeStrikethroughBlockRecipe::new)
+                        .save(exporter, "dye_strikethrough_block");
                 // Recipe for dyeing machine
-                createShaped(RecipeCategory.DECORATIONS, TechBlockItems.DYEING_MACHINE)
+                shaped(RecipeCategory.DECORATIONS, TechBlockItems.DYEING_MACHINE)
                         .pattern("IRI")
                         .pattern("GWB")
                         .pattern("IRI")
-                        .input('W', Items.BUCKET)
-                        .input('I', Items.IRON_INGOT)
-                        .input('R', Items.REDSTONE_BLOCK)
-                        .input('B', Items.BARREL)
-                        .input('G', Items.GLASS)
-                        .criterion(hasItem(Items.BUCKET), conditionsFromItem(Items.BUCKET))
-                        .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                        .criterion(hasItem(Items.REDSTONE_BLOCK), conditionsFromItem(Items.REDSTONE_BLOCK))
-                        .criterion(hasItem(Items.BARREL), conditionsFromItem(Items.BARREL))
-                        .criterion(hasItem(Items.GLASS), conditionsFromItem(Items.GLASS))
-                        .offerTo(exporter);
+                        .define('W', Items.BUCKET)
+                        .define('I', Items.IRON_INGOT)
+                        .define('R', Items.REDSTONE_BLOCK)
+                        .define('B', Items.BARREL)
+                        .define('G', Items.GLASS)
+                        .unlockedBy(getHasName(Items.BUCKET), has(Items.BUCKET))
+                        .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                        .unlockedBy(getHasName(Items.REDSTONE_BLOCK), has(Items.REDSTONE_BLOCK))
+                        .unlockedBy(getHasName(Items.BARREL), has(Items.BARREL))
+                        .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+                        .save(exporter);
             }
         };
     }

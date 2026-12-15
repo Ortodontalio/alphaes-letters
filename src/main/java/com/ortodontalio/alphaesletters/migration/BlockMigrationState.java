@@ -2,13 +2,14 @@ package com.ortodontalio.alphaesletters.migration;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.datafixer.DataFixTypes;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.world.PersistentState;
-import net.minecraft.world.PersistentStateType;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
-public class BlockMigrationState extends PersistentState {
-    private static final String NAME = "alphaesletters_migration";
+public class BlockMigrationState extends SavedData {
+    private static final Identifier NAME = Identifier.fromNamespaceAndPath("alphaesletters", "migration");
     private int migrationVersion = 0;
 
     public static final Codec<BlockMigrationState> CODEC = RecordCodecBuilder.create(instance ->
@@ -30,15 +31,15 @@ public class BlockMigrationState extends PersistentState {
 
     public void setMigrationVersion(int version) {
         this.migrationVersion = version;
-        markDirty();
+        setDirty();
     }
 
-    public static BlockMigrationState getOrCreate(ServerWorld world) {
-        return world.getPersistentStateManager().getOrCreate(getType());
+    public static BlockMigrationState getOrCreate(ServerLevel world) {
+        return world.getDataStorage().computeIfAbsent(getType());
     }
 
-    public static PersistentStateType<BlockMigrationState> getType() {
-        return new PersistentStateType<BlockMigrationState>(
+    public static SavedDataType<BlockMigrationState> getType() {
+        return new SavedDataType<>(
                 NAME,
                 BlockMigrationState::new,
                 CODEC,
@@ -46,4 +47,3 @@ public class BlockMigrationState extends PersistentState {
         );
     }
 }
-

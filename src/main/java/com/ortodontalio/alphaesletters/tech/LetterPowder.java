@@ -1,60 +1,61 @@
 package com.ortodontalio.alphaesletters.tech;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.PillarBlock;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.tag.FluidTags;
-import net.minecraft.stat.Stats;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.tick.ScheduledTickView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 
-public class LetterPowder extends PillarBlock {
+public class LetterPowder extends RotatedPillarBlock {
     private final BlockState hardenedState, relatedVanillaPowder;
 
-    public LetterPowder(Settings settings, Block relatedConcrete, Block relatedVanillaPowder) {
+    public LetterPowder(BlockBehaviour.Properties settings, Block relatedConcrete, Block relatedVanillaPowder) {
         super(settings);
-        this.hardenedState = relatedConcrete.getDefaultState();
-        this.relatedVanillaPowder = relatedVanillaPowder.getDefaultState();
+        this.hardenedState = relatedConcrete.defaultBlockState();
+        this.relatedVanillaPowder = relatedVanillaPowder.defaultBlockState();
     }
 
     @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        BlockView blockView = ctx.getWorld();
-        BlockPos blockPos = ctx.getBlockPos();
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        BlockGetter blockView = ctx.getLevel();
+        BlockPos blockPos = ctx.getClickedPos();
         BlockState blockState = blockView.getBlockState(blockPos);
         return shouldHarden(blockView, blockPos, blockState)
                 ? hardenedState
-                : super.getPlacementState(ctx);
+                : super.getStateForPlacement(ctx);
     }
 
     @Override
-    protected BlockState getStateForNeighborUpdate(BlockState state, WorldView world, ScheduledTickView tickView,
+    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView,
                                                    BlockPos pos, Direction direction, BlockPos neighborPos,
-                                                   BlockState neighborState, Random random) {
-        return hardensOnAnySide(world, pos) ? this.hardenedState : super.getStateForNeighborUpdate(state, world,
+                                     BlockState neighborState, RandomSource random) {
+        return hardensOnAnySide(world, pos) ? this.hardenedState : super.updateShape(state, world,
                 tickView, pos, direction, neighborPos, neighborState, random);
     }
 
-    private static boolean hardensOnAnySide(BlockView world, BlockPos pos) {
+    private static boolean hardensOnAnySide(BlockGetter world, BlockPos pos) {
         boolean bl = false;
-        BlockPos.Mutable mutable = pos.mutableCopy();
+        BlockPos.MutableBlockPos mutable = pos.mutable();
         Direction[] var4 = Direction.values();
         for (Direction direction : var4) {
             BlockState blockState = world.getBlockState(mutable);
             if (direction != Direction.DOWN || hardensIn(blockState)) {
-                mutable.set(pos, direction);
+                mutable.set(pos.relative(direction));
                 blockState = world.getBlockState(mutable);
-                if (hardensIn(blockState) && !blockState.isSideSolidFullSquare(world, pos, direction.getOpposite())) {
+                if (hardensIn(blockState) && !blockState.isFaceSturdy(world, pos, direction.getOpposite())) {
                     bl = true;
                     break;
                 }
@@ -63,24 +64,24 @@ public class LetterPowder extends PillarBlock {
         return bl;
     }
 
-    private static boolean shouldHarden(BlockView world, BlockPos pos, BlockState state) {
+    private static boolean shouldHarden(BlockGetter world, BlockPos pos, BlockState state) {
         return hardensIn(state) || hardensOnAnySide(world, pos);
     }
 
     private static boolean hardensIn(BlockState state) {
-        return state.getFluidState().isIn(FluidTags.WATER);
+        return state.getFluidState().is(FluidTags.WATER);
     }
 
     @Override
-    public void afterBreak(World world, PlayerEntity player,
+    public void playerDestroy(Level world, Player player,
                            BlockPos pos, BlockState state,
                            BlockEntity blockEntity,
                            ItemStack stack) {
         ItemStack simplePowder = new ItemStack(relatedVanillaPowder.getBlock());
-        player.incrementStat(Stats.MINED.getOrCreateStat(this));
-        player.addExhaustion(0.005F);
-        dropStacks(relatedVanillaPowder, world, pos, blockEntity, player, simplePowder);
-        BlockState bars = Blocks.IRON_BARS.getDefaultState();
-        world.setBlockState(pos, bars);
+        player.awardStat(Stats.BLOCK_MINED.get(this));
+        player.causeFoodExhaustion(0.005F);
+        dropResources(relatedVanillaPowder, world, pos, blockEntity, player, simplePowder);
+        BlockState bars = Blocks.IRON_BARS.defaultBlockState();
+        world.setBlock(pos, bars, 3);
     }
 }

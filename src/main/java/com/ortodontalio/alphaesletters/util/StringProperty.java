@@ -1,6 +1,6 @@
 package com.ortodontalio.alphaesletters.util;
 
-import net.minecraft.state.property.Property;
+import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,22 +19,22 @@ public class StringProperty extends Property<String> {
     }
 
     @Override
-    public List<String> getValues() {
+    public List<String> getPossibleValues() {
         return values;
     }
 
     @Override
-    public String name(String value) {
+    public String getName(String value) {
         return value;
     }
 
     @Override
-    public Optional<String> parse(String name) {
+    public Optional<String> getValue(String name) {
         return values.stream().filter(val -> val.equals(name)).findFirst();
     }
 
     @Override
-    public int ordinal(String value) {
+    public int getInternalIndex(String value) {
         return values.indexOf(value);
     }
 }

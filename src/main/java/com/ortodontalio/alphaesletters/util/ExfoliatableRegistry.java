@@ -4,10 +4,10 @@ import com.google.common.base.Suppliers;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -87,11 +87,11 @@ public final class ExfoliatableRegistry {
     }
 
     public static Optional<BlockState> getDecreasedExfoliatedState(BlockState state) {
-        return getDecreasedExfoliatedBlock(state.getBlock()).map(block -> block.getStateWithProperties(state));
+        return getDecreasedExfoliatedBlock(state.getBlock()).map(block -> block.withPropertiesOf(state));
     }
 
     public static Optional<BlockState> getIncreasedExfoliatedState(BlockState state) {
-        return getIncreasedExfoliationBlock(state.getBlock()).map(block -> block.getStateWithProperties(state));
+        return getIncreasedExfoliationBlock(state.getBlock()).map(block -> block.withPropertiesOf(state));
     }
 
     public static Block getUnaffectedExfoliatedBlock(Block block) {
@@ -108,6 +108,6 @@ public final class ExfoliatableRegistry {
     }
 
     public static BlockState getUnaffectedExfoliationState(BlockState state) {
-        return getUnaffectedExfoliatedBlock(state.getBlock()).getStateWithProperties(state);
+        return getUnaffectedExfoliatedBlock(state.getBlock()).withPropertiesOf(state);
     }
 }

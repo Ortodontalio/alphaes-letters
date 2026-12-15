@@ -27,14 +27,14 @@ import java.util.Set;
 @SupportedAnnotationTypes({"com.ortodontalio.annotations.*"})
 @SupportedSourceVersion(SourceVersion.RELEASE_21)
 public class MainProcessor extends AbstractProcessor {
-    private static final String MC_ITEM_PACKAGE = "net.minecraft.item";
+    private static final String MC_ITEM_PACKAGE = "net.minecraft.world.item";
     private static final ClassName BLOCK_ITEM_CLASS = ClassName.get(MC_ITEM_PACKAGE, "BlockItem");
-    private static final ClassName IDENTIFIER_CLASS = ClassName.get("net.minecraft.util", "Identifier");
+    private static final ClassName IDENTIFIER_CLASS = ClassName.get("net.minecraft.resources", "Identifier");
     private static final Set<String> EXCLUDED_FIELDS = Set.of("NONE", "block");
-    private static final String MC_REGISTRY_PACKAGE = "net.minecraft.registry";
-    private static final ClassName REGISTRY_KEYS_CLASS = ClassName.get(MC_REGISTRY_PACKAGE, "RegistryKeys");
-    private static final ClassName REGISTRY_KEY_CLASS = ClassName.get(MC_REGISTRY_PACKAGE, "RegistryKey");
-    private static final ClassName REGISTRIES_CLASS = ClassName.get(MC_REGISTRY_PACKAGE, "Registries");
+    private static final String MC_REGISTRY_PACKAGE = "net.minecraft.core";
+    private static final ClassName REGISTRY_KEYS_CLASS = ClassName.get("net.minecraft.core.registries", "Registries");
+    private static final ClassName REGISTRY_KEY_CLASS = ClassName.get("net.minecraft.resources", "ResourceKey");
+    private static final ClassName REGISTRIES_CLASS = ClassName.get("net.minecraft.core.registries", "BuiltInRegistries");
     private static final ClassName REGISTRY_CLASS = ClassName.get(MC_REGISTRY_PACKAGE, "Registry");
     private static final String OUTPUT_PACKAGE = "com.ortodontalio.alphaesletters.codegen";
     private static final String GROUP_REGISTRATOR_CLASS = "GroupRegistrator";
@@ -72,10 +72,10 @@ public class MainProcessor extends AbstractProcessor {
     }
 
     private void generateGroupRegisterClass() throws IOException {
-        ClassName itemGroupClass = ClassName.get(MC_ITEM_PACKAGE, "ItemGroup");
-        ClassName fabricGroupClass = ClassName.get("net.fabricmc.fabric.api.itemgroup.v1", "FabricItemGroup");
+        ClassName itemGroupClass = ClassName.get(MC_ITEM_PACKAGE, "CreativeModeTab");
+        ClassName itemGroupRowClass = ClassName.get(MC_ITEM_PACKAGE, "CreativeModeTab", "Row");
         ClassName itemStackClass = ClassName.get(MC_ITEM_PACKAGE, "ItemStack");
-        ClassName textClass = ClassName.get("net.minecraft.text", "Text");
+        ClassName textClass = ClassName.get("net.minecraft.network.chat", "Component");
 
         TypeSpec groupClass = TypeSpec
                 .classBuilder(GROUP_REGISTRATOR_CLASS)
@@ -85,12 +85,12 @@ public class MainProcessor extends AbstractProcessor {
                         .addParameter(String.class, "className")
                         .addParameter(List.class, "blocks")
                         .addStatement("String key = String.format(\"itemGroup.alphaesletters.%s\", className)")
-                        .addStatement("$T group = $T.builder()" +
+                        .addStatement("$T group = $T.builder($T.TOP, 0)" +
                                 ".icon(() -> ($T) blocks.get(0))" +
-                                ".displayName($T.translatable(key))" +
-                                ".entries((context, entries) -> entries.addAll(blocks))" +
-                                ".build()", itemGroupClass, fabricGroupClass, itemStackClass, textClass)
-                        .addStatement("$T.register($T.ITEM_GROUP, $T.of($T.ITEM_GROUP, $T.of(\"alphaesletters\", className)), group)",
+                                ".title($T.translatable(key))" +
+                                ".displayItems((context, entries) -> entries.acceptAll(blocks))" +
+                                ".build()", itemGroupClass, itemGroupClass, itemGroupRowClass, itemStackClass, textClass)
+                        .addStatement("$T.register($T.CREATIVE_MODE_TAB, $T.create($T.CREATIVE_MODE_TAB, $T.fromNamespaceAndPath(\"alphaesletters\", className)), group)",
                                 REGISTRY_CLASS, REGISTRIES_CLASS, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS)
                         .build())
                 .build();
@@ -99,7 +99,7 @@ public class MainProcessor extends AbstractProcessor {
 
     private void generateRegistratorsAndWrite(Element annotatedClass) throws IOException {
         ClassName letterBasicClass = ClassName.get("com.ortodontalio.alphaesletters.common", "LetterBasic");
-        ClassName blockClass = ClassName.get("net.minecraft.block", "Block");
+        ClassName blockClass = ClassName.get("net.minecraft.world.level.block", "Block");
         ClassName itemClass = ClassName.get(MC_ITEM_PACKAGE, "Item");
         ClassName itemStackClass = ClassName.get(MC_ITEM_PACKAGE, "ItemStack");
         ClassName colorProviderClass = ClassName.get("net.fabricmc.fabric.api.client.rendering.v1", "ColorProviderRegistry");
@@ -133,18 +133,17 @@ public class MainProcessor extends AbstractProcessor {
                             .build();
                     FieldSpec genBlockItemField = FieldSpec.builder(BLOCK_ITEM_CLASS, field.getSimpleName().toString().toUpperCase())
                             .addModifiers(Modifier.PUBLIC, Modifier.STATIC, Modifier.FINAL)
-                            .initializer("new $T($N.$N, new $T.Settings().useBlockPrefixedTranslationKey().registryKey($T.of($T.ITEM, $T.of(\"alphaesletters\", $S))))",
-                                    BLOCK_ITEM_CLASS, registratorClassName, genBlockField, itemClass, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS,
-                                    field.getSimpleName().toString().toLowerCase())
+                            .initializer("new $T($N.$N, new $T.Properties().useBlockDescriptionPrefix())",
+                                    BLOCK_ITEM_CLASS, registratorClassName, genBlockField, itemClass)
                             .build();
                     registratorClass.addField(genBlockField);
                     registratorItemClass.addField(genBlockItemField);
 
-                    registerMethodBuilder.addStatement("$T.register($T.BLOCK, $T.of($T.BLOCK, $T.of(\"alphaesletters\", $S)), $N)",
+                    registerMethodBuilder.addStatement("$T.register($T.BLOCK, $T.create($T.BLOCK, $T.fromNamespaceAndPath(\"alphaesletters\", $S)), $N)",
                                     REGISTRY_CLASS, REGISTRIES_CLASS, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS,
                                     field.getSimpleName().toString().toLowerCase(), genBlockField)
                             .addStatement("allBlocks.add($N)", genBlockField);
-                    registerItemsMethodBuilder.addStatement("$T.register($T.ITEM, $T.of($T.ITEM, $T.of(\"alphaesletters\", $S)), $N)",
+                    registerItemsMethodBuilder.addStatement("$T.register($T.ITEM, $T.create($T.ITEM, $T.fromNamespaceAndPath(\"alphaesletters\", $S)), $N)",
                                     REGISTRY_CLASS, REGISTRIES_CLASS, REGISTRY_KEY_CLASS, REGISTRY_KEYS_CLASS, IDENTIFIER_CLASS,
                                     field.getSimpleName().toString().toLowerCase(), genBlockItemField)
                             .addStatement("allBlocks.add(new $T($N))", itemStackClass, genBlockItemField);
