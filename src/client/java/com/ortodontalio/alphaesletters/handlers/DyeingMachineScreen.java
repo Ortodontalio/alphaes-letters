@@ -25,7 +25,8 @@ public class DyeingMachineScreen extends AbstractContainerScreen<DyeingMachineSc
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor matrices, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor matrices, int mouseX, int mouseY, float delta) {
+        super.extractBackground(matrices, mouseX, mouseY, delta);
         int x = leftPos;
         int y = topPos;
         matrices.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
@@ -41,8 +42,8 @@ public class DyeingMachineScreen extends AbstractContainerScreen<DyeingMachineSc
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor matrices, int mouseX, int mouseY) {
-        matrices.text(font, title, titleLabelX + leftPos, titleLabelY + topPos, 0xFF404040);
-        matrices.text(font, playerInventoryTitle, inventoryLabelX + leftPos, inventoryLabelY + topPos, 0xFF404040);
+        matrices.text(font, title, titleLabelX, titleLabelY, 0xFF404040, false);
+        matrices.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFF404040, false);
     }
 
 }

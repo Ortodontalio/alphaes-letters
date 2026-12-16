@@ -13,9 +13,16 @@ public interface Exfoliatable extends WeatheringCopper {
     @Override
     default Optional<BlockState> getNext(BlockState state) {
         return ExfoliatableRegistry.getIncreasedExfoliationBlock(state.getBlock())
-                .map(block -> block.getStateDefinition().any().setValue(
-                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
-                        state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)));
+                .map(block -> {
+                    BlockState nextState = block.getStateDefinition().any();
+                    if (nextState.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+                            && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
+                        nextState = nextState.setValue(
+                                net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                                state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING));
+                    }
+                    return nextState;
+                });
     }
 
     ExfoliatedLevel getDegradationLevel();

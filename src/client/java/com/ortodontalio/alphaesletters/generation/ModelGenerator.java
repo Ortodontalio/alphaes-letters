@@ -229,7 +229,7 @@ public class ModelGenerator extends FabricModelProvider {
         );
         Identifier frameModel = Identifier.fromNamespaceAndPath(
                 AlphaesLetters.MOD_ID,
-                "block/strikethrough_block"
+                "block/strikethrough_cover"
         );
 
         MultiVariant letterVariant = BlockModelGenerators.variant(new Variant(letterModel));

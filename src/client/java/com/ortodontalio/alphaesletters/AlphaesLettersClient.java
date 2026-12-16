@@ -34,7 +34,27 @@ public class AlphaesLettersClient implements ClientModInitializer {
 
         var coloredBlocks = AlphaesUtils.getAllLetterBlocks();
         BlockColorRegistry.register(List.of(
-                (state) -> state.getValue(COLOR).getTextColor(),
+                new BlockTintSource() {
+                    @Override
+                    public int color(net.minecraft.world.level.block.state.BlockState state) {
+                        return state.getValue(COLOR).getTextColor();
+                    }
+
+                    @Override
+                    public int colorAsTerrainParticle(net.minecraft.world.level.block.state.BlockState state,
+                                                      net.minecraft.client.renderer.block.BlockAndTintGetter view,
+                                                      net.minecraft.core.BlockPos pos) {
+                        if (view != null && pos != null) {
+                            BlockEntity be = view.getBlockEntity(pos);
+                            if (be instanceof LetterBasicEntity letterBE) {
+                                if (state.getValue(LetterBasic.HAS_COVER)) {
+                                    return letterBE.getCoverColor().getTextColor();
+                                }
+                            }
+                        }
+                        return color(state);
+                    }
+                },
                 new BlockTintSource() {
                     @Override
                     public int color(net.minecraft.world.level.block.state.BlockState state) {
@@ -58,8 +78,19 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 }
         ), coloredBlocks.toArray(Block[]::new));
         BlockColorRegistry.register(List.of(
-                (BlockTintSource) (state) -> -1,
-                (BlockTintSource) (state) -> state.getValue(COLOR).getTextColor()
+                new BlockTintSource() {
+                    @Override
+                    public int color(net.minecraft.world.level.block.state.BlockState state) {
+                        return state.getValue(COLOR).getTextColor();
+                    }
+
+                    @Override
+                    public int colorAsTerrainParticle(net.minecraft.world.level.block.state.BlockState state,
+                                                      net.minecraft.client.renderer.block.BlockAndTintGetter view,
+                                                      net.minecraft.core.BlockPos pos) {
+                        return color(state);
+                    }
+                }
         ), STRIKETHROUGH_BLOCK);
         coloredBlocks.add(STRIKETHROUGH_BLOCK);
         TintRegistries.registerAll();

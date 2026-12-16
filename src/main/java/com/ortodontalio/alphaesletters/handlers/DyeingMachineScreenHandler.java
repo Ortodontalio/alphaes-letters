@@ -1,11 +1,11 @@
 package com.ortodontalio.alphaesletters.handlers;
 
-import com.ortodontalio.alphaesletters.entity.DyeingMachineBlockEntity;
 import com.ortodontalio.alphaesletters.handlers.slots.DMFarbaSlot;
 import com.ortodontalio.alphaesletters.handlers.slots.DMFuelSlot;
 import com.ortodontalio.alphaesletters.handlers.slots.DMResourceSlot;
 import com.ortodontalio.alphaesletters.handlers.slots.DMResultSlot;
 import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -19,9 +19,16 @@ public class DyeingMachineScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
     private final ContainerData propertyDelegate;
 
-    public DyeingMachineScreenHandler(int containerId, Inventory inventory, BlockPositionPayload payload) {
-        this(containerId, inventory, (DyeingMachineBlockEntity) inventory.player.level().getBlockEntity(payload.pos()),
-                new SimpleContainerData(4));
+    public DyeingMachineScreenHandler(int containerId, Inventory playerInventory, BlockPositionPayload payload) {
+        this(containerId, playerInventory, createClientInventory(playerInventory, payload), new SimpleContainerData(4));
+    }
+
+    private static Container createClientInventory(Inventory playerInventory, BlockPositionPayload payload) {
+        if (payload == null || payload.pos() == null) {
+            return new SimpleContainer(4);
+        }
+        var be = playerInventory.player.level().getBlockEntity(payload.pos());
+        return be instanceof Container c ? c : new SimpleContainer(4);
     }
 
     public DyeingMachineScreenHandler(int containerId, Inventory playerInventory, Container inventory,
