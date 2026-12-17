@@ -28,7 +28,9 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -70,12 +72,12 @@ public class AddonResourceLoader {
             .create();
 
     public static void checkAddonFolder() {
-        var addonsPath = new java.io.File("./mods/openletters");
+        var addonsPath = new File("./mods/openletters");
         addonsPath.mkdir();
         try (Stream<Path> addons = Files.walk(Paths.get(addonsPath.getPath()))) {
             var addonsBlocks = addons
                     .filter(addon -> addon.getFileName().toString().endsWith(".json"))
-                    .map(addon -> extractModelFromJson(addon))
+                    .map(AddonResourceLoader::extractModelFromJson)
                     .filter(Objects::nonNull)
                     .map(addon -> {
                         String addonName = getAddonNameWithoutExtension(addon);
@@ -104,16 +106,14 @@ public class AddonResourceLoader {
         }
     }
 
-    private static boolean appendBlocksToTagFromJson(String path) {
+    private static void appendBlocksToTagFromJson(String path) {
         try {
             TagModel tagModel = new TagModel();
             tagModel.setValues(ADDONS.stream()
                     .map(ad -> BuiltInRegistries.BLOCK.getKey(ad).toString())
                     .collect(Collectors.toSet()));
             registerJson(path, GSON.toJson(tagModel));
-            return true;
         } catch (Exception ignored) {
-            return false;
         }
     }
 
@@ -209,7 +209,7 @@ public class AddonResourceLoader {
         String letterId = getAddonNameWithoutExtension(addon);
         var newBlock = new LetterBasic(letterId) {
             @Override
-            public MutableComponent getName() {
+            public @NonNull MutableComponent getName() {
                 return Component.literal(addon.model().getName());
             }
 
@@ -219,14 +219,15 @@ public class AddonResourceLoader {
         var newItem = new BlockItem(newBlock, new Item.Properties()
                 .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, letterId)))) {
             @Override
-            public Component getName(ItemStack stack) {
+            public @NonNull Component getName(@NonNull ItemStack stack) {
                 return Component.literal(addon.model().getName());
             }
 
+            @SuppressWarnings("deprecation")
             @Override
-            public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                        TooltipDisplay tooltipDisplay,
-                                        Consumer<Component> tooltip, TooltipFlag options) {
+            public void appendHoverText(@NonNull ItemStack stack, Item.@NonNull TooltipContext context,
+                                        @NonNull TooltipDisplay tooltipDisplay,
+                                        Consumer<Component> tooltip, @NonNull TooltipFlag options) {
                 tooltip.accept(Component.literal(String.format(Component.translatable(AUTHOR_TOOLTIP).getString(),
                         addon.model().getAuthor())).withStyle(ChatFormatting.ITALIC));
                 tooltip.accept(Component.literal(String.format(Component.translatable(VERSION_TOOLTIP).getString(),

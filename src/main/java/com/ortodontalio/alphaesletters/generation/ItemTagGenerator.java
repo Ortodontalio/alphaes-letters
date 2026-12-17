@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -16,7 +17,7 @@ public class ItemTagGenerator extends FabricTagsProvider.ItemTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider arg) {
+    protected void addTags(HolderLookup.@NonNull Provider arg) {
         valueLookupBuilder(AlphaesTags.Items.CONCRETE_POWDER_BLOCKS)
                 .add(AlphaesUtils.getAllConcretePowders());
         valueLookupBuilder(AlphaesTags.Items.LETTER_POWDER_BLOCKS)

@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 import java.io.IOException;
@@ -186,7 +187,7 @@ public class AddonLoader {
                 .getClassLoader()
                 .getResourceAsStream(fileName)) {
             return IOUtils.toString(Objects.requireNonNull(inputStream), StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (Exception _) {
         }
         return null;
     }
@@ -207,7 +208,7 @@ public class AddonLoader {
         String letterId = getAddonNameWithoutExtension(addon);
         var newBlock = new LetterBasic(letterId) {
             @Override
-            public MutableComponent getName() {
+            public @NonNull MutableComponent getName() {
                 return Component.literal(addon.model().getName());
             }
 
@@ -217,14 +218,15 @@ public class AddonLoader {
         var newItem = new BlockItem(newBlock, new Item.Properties()
                 .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, letterId)))) {
             @Override
-            public Component getName(ItemStack stack) {
+            public @NonNull Component getName(@NonNull ItemStack stack) {
                 return Component.literal(addon.model().getName());
             }
 
+            @SuppressWarnings("deprecation")
             @Override
-            public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                        TooltipDisplay tooltipDisplay,
-                                        Consumer<Component> tooltip, TooltipFlag options) {
+            public void appendHoverText(@NonNull ItemStack stack, Item.@NonNull TooltipContext context,
+                                        @NonNull TooltipDisplay tooltipDisplay,
+                                        Consumer<Component> tooltip, @NonNull TooltipFlag options) {
                 tooltip.accept(Component.literal(String.format(Component.translatable(AUTHOR_TOOLTIP).getString(),
                         addon.model().getAuthor())).withStyle(ChatFormatting.ITALIC));
                 tooltip.accept(Component.literal(String.format(Component.translatable(VERSION_TOOLTIP).getString(),

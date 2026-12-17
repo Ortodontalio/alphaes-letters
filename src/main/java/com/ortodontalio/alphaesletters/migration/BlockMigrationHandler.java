@@ -23,6 +23,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
@@ -59,7 +60,7 @@ public final class BlockMigrationHandler {
     }
 
     public static void register() {
-        // 1. NBT migration via mixin вЂ“ change ID in the palette
+        // 1. NBT migration via mixin change ID in the palette
         // 2. Chunks processing in the queue
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk, isNew) -> {
             if (world.isClientSide()) return;
@@ -107,7 +108,7 @@ public final class BlockMigrationHandler {
         for (int i = 0; i < sections.size(); i++) {
             CompoundTag section = sections.getCompoundOrEmpty(i);
             CompoundTag blockStates = section.getCompoundOrEmpty("block_states");
-            if (blockStates == null || blockStates.isEmpty()) continue;
+            if (blockStates.isEmpty()) continue;
 
             ListTag palette = blockStates.getListOrEmpty("palette");
             boolean paletteModified = false;
@@ -148,7 +149,7 @@ public final class BlockMigrationHandler {
         if (isChunkMigrated(ChunkAccess)) return false;
         Block oldBlock = BuiltInRegistries.BLOCK.get(OLD_BLOCK_ID).orElseThrow().value();
         for (LevelChunkSection section : ChunkAccess.getSections()) {
-            if (section != null && section.maybeHas(state -> state.getBlock().equals(oldBlock))) {
+            if (section.maybeHas(state -> state.getBlock().equals(oldBlock))) {
                 return true;
             }
         }
@@ -188,11 +189,10 @@ public final class BlockMigrationHandler {
 
                     if (!state.getBlock().equals(sourceBlock)) continue;
 
-                    String letterName = state.getValue(CroppedFerroconcrete.LETTER);
-                    if (letterName == null) continue;
+                    String letterName = state.getValueOrElse(CroppedFerroconcrete.LETTER, "");
+                    if (StringUtil.isBlank(letterName)) continue;
 
-                    Direction facing = state.getValue(CroppedFerroconcrete.FACING);
-                    if (facing == null) continue;
+                    Direction facing = state.getValueOrElse(CroppedFerroconcrete.FACING, Direction.NORTH);
 
                     boolean lit = state.getValue(CroppedFerroconcrete.LIT);
                     LetterSpec spec = AlphaesUtils.findLetterByName(letterName);
@@ -225,8 +225,7 @@ public final class BlockMigrationHandler {
         BlockState strikeState = world.getBlockState(pos.offset(direction.getUnitVec3i()));
         DyeColor strikeColor = DyeColor.RED;
         if (strikeState.is(TechBlocks.STRIKETHROUGH_BLOCK)) {
-            strikeColor = Optional.ofNullable(strikeState.getValue(StrikethroughBlock.COLOR))
-                    .orElse(DyeColor.RED);
+            strikeColor = strikeState.getValueOrElse(StrikethroughBlock.COLOR, DyeColor.RED);
             newState = newState.setValue(LetterBasic.HAS_COVER, true);
         }
 

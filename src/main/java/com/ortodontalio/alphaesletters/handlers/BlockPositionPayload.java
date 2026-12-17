@@ -5,6 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 import static com.ortodontalio.alphaesletters.AlphaesLetters.MOD_ID;
 
@@ -15,7 +16,7 @@ public record BlockPositionPayload(BlockPos pos) implements CustomPacketPayload 
     public static final Type<BlockPositionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "block_pos"));
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {
+    public @NonNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 }

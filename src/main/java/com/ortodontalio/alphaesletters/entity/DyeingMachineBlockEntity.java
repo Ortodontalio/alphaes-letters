@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -51,7 +52,7 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
     private final RecipeManager.CachedCheck<DyeingMachineRecipeInput, DyeingMachineRecipe> matchGetter;
     protected final SimpleContainerData propertyDelegate;
     private int progress = 0;
-    private int maxProgress = 360;
+    private final int maxProgress = 360;
     private int fuelTime = 0;
     private int maxFuelTime = 0;
 
@@ -67,17 +68,17 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NonNull Component getDisplayName() {
         return Component.translatable(String.format("block.%s.%s", AlphaesLetters.MOD_ID, DyeingMachine.ID));
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int syncId, Inventory inv, Player player) {
+    public AbstractContainerMenu createMenu(int syncId, @NonNull Inventory inv, @NonNull Player player) {
         return new DyeingMachineScreenHandler(syncId, inv, this, propertyDelegate);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, getItems());
         output.putInt(PROGRESS_KEY, progress);
@@ -86,7 +87,7 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
+    protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, getItems());
         progress = input.getIntOr(PROGRESS_KEY, 0);
@@ -258,14 +259,14 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
     }
 
     @Override
-    public BlockPositionPayload getScreenOpeningData(ServerPlayer serverPlayerEntity) {
+    public @NonNull BlockPositionPayload getScreenOpeningData(@NonNull ServerPlayer serverPlayerEntity) {
         return new BlockPositionPayload(worldPosition);
     }
 
     public record DyeingMachineRecipeInput(ItemStack fuel, ItemStack resource, ItemStack farba,
                                            ItemStack result) implements RecipeInput {
         @Override
-        public ItemStack getItem(int slot) {
+        public @NonNull ItemStack getItem(int slot) {
             return switch (slot) {
                 case 0 -> fuel;
                 case 1 -> resource;

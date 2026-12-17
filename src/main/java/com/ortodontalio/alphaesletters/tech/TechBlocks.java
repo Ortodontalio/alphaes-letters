@@ -209,7 +209,7 @@ public class TechBlocks {
                         .mapColor(mapColor)
                         .strength(5.0f, 10.0f)
                         .sound(SoundType.STONE)
-                        .lightLevel(state -> Boolean.TRUE.equals(state.getValue(LIT)) ? 10 : 0)
+                        .lightLevel(state -> state.getValue(LIT) ? 10 : 0)
                         .randomTicks()
                         .requiresCorrectToolForDrops());
     }

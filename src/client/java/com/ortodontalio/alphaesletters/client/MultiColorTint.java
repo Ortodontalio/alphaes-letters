@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import static com.ortodontalio.alphaesletters.common.HasColor.COLOR;
 
@@ -24,7 +25,7 @@ public record MultiColorTint() implements ItemTintSource {
     }
 
     @Override
-    public MapCodec<? extends ItemTintSource> type() {
+    public @NonNull MapCodec<? extends ItemTintSource> type() {
         return CODEC;
     }
 }

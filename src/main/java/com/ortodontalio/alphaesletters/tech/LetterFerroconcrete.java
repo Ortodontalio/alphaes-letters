@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
 
 import static com.ortodontalio.alphaesletters.AlphaesGameRules.EXFOLIATION_GR;
 
@@ -60,13 +61,15 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    public MapCodec<LetterFerroconcrete> codec() {
+    public @NonNull MapCodec<LetterFerroconcrete> codec() {
         return CODEC;
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack inHand, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (inHand.is(Items.GLOWSTONE_DUST) && Boolean.FALSE.equals(state.getValue(LIT))) {
+    protected @NonNull InteractionResult useItemOn(ItemStack inHand, @NonNull BlockState state, @NonNull Level world,
+                                                   @NonNull BlockPos pos, @NonNull Player player,
+                                                   @NonNull InteractionHand hand, @NonNull BlockHitResult hit) {
+        if (inHand.is(Items.GLOWSTONE_DUST) && !state.getValue(LIT)) {
             if (!player.isCreative()) {
                 inHand.shrink(1);
             }
@@ -75,7 +78,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
             world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
             return InteractionResult.SUCCESS;
         }
-        if (inHand.is(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.getValue(LIT))) {
+        if (inHand.is(AlphaesTags.Items.AXES) && state.getValue(LIT)) {
             world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
                 inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -105,7 +108,8 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
         if (inHand.is(Items.BRUSH)) {
             world.playSound(player, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.hurtAndBreak(10, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                inHand.hurtAndBreak(10, player, hand == InteractionHand.MAIN_HAND
+                        ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
             world.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0);
             ExfoliatableRegistry.getIncreasedExfoliatedState(state)
@@ -119,14 +123,14 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+    protected void randomTick(@NonNull BlockState state, ServerLevel world, @NonNull BlockPos pos, @NonNull RandomSource random) {
         if (world.getGameRules().get(EXFOLIATION_GR)) {
             this.changeOverTime(state, world, pos, random);
         }
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    protected boolean isRandomlyTicking(@NonNull BlockState state) {
         return true;
     }
 
@@ -135,7 +139,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    public WeatheringCopper.WeatherState getAge() {
+    public WeatheringCopper.@NonNull WeatherState getAge() {
         return switch (this.exfoliatedLevel) {
             case UNAFFECTED -> WeatheringCopper.WeatherState.UNAFFECTED;
             case EXFOLIATED -> WeatheringCopper.WeatherState.EXPOSED;
@@ -144,7 +148,8 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel world, BlockPos pos, ItemStack tool,
+    protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel world,
+                                   @NonNull BlockPos pos, @NonNull ItemStack tool,
                                    boolean dropExperience) {
         super.spawnAfterBreak(state, world, pos, tool, dropExperience);
         HolderLookup.Provider lookup = world.registryAccess();

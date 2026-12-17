@@ -2,6 +2,7 @@ package com.ortodontalio.alphaesletters.migration;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.ortodontalio.alphaesletters.AlphaesLetters;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.datafix.DataFixTypes;
@@ -9,7 +10,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 public class BlockMigrationState extends SavedData {
-    private static final Identifier NAME = Identifier.fromNamespaceAndPath("alphaesletters", "migration");
+    private static final Identifier NAME = Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, "migration");
     private int migrationVersion = 0;
 
     public static final Codec<BlockMigrationState> CODEC = RecordCodecBuilder.create(instance ->

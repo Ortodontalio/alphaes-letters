@@ -17,6 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -47,6 +48,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.NonNull;
 
 import static net.minecraft.tags.ItemTags.DYES;
 
@@ -63,7 +65,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
                 .mapColor(MapColor.SNOW)
                 .strength(4.0f, 10.0f)
                 .sound(SoundType.STONE)
-                .lightLevel(state -> Boolean.TRUE.equals(state.getValue(LIT)) ? 10 : 0)
+                .lightLevel(state -> state.getValue(LIT) ? 10 : 0)
                 .noOcclusion()
                 .requiresCorrectToolForDrops()
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, name))));
@@ -85,7 +87,8 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NonNull VoxelShape getShape(BlockState state, @NonNull BlockGetter world, @NonNull BlockPos pos,
+                                        @NonNull CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case SOUTH -> Block.box(0, 0, 0, 16, 16, 2);
             case WEST -> Block.box(14, 0, 0, 16, 16, 16);
@@ -95,7 +98,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
+    protected @NonNull ItemStack getCloneItemStack(@NonNull LevelReader world, @NonNull BlockPos pos, BlockState state, boolean includeData) {
         ItemStack copied = new ItemStack(state.getBlock(), 64);
         copied.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY
                 .with(COLOR, state.getValue(COLOR))
@@ -104,9 +107,9 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack inHand, BlockState state, Level world, BlockPos pos,
-                                          Player player, InteractionHand hand, BlockHitResult hit) {
-        if (inHand.is(Items.GLOWSTONE_DUST) && Boolean.FALSE.equals(state.getValue(LIT))) {
+    protected @NonNull InteractionResult useItemOn(ItemStack inHand, @NonNull BlockState state, @NonNull Level world, @NonNull BlockPos pos,
+                                                   @NonNull Player player, @NonNull InteractionHand hand, @NonNull BlockHitResult hit) {
+        if (inHand.is(Items.GLOWSTONE_DUST) && !state.getValue(LIT)) {
             world.playSound(player, pos, SoundEvents.GLOW_ITEM_FRAME_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
                 inHand.shrink(1);
@@ -116,20 +119,21 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
             world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
             return InteractionResult.SUCCESS;
         }
-        if (inHand.is(AlphaesTags.Items.AXES) && Boolean.TRUE.equals(state.getValue(LIT))) {
+        if (inHand.is(AlphaesTags.Items.AXES) && state.getValue(LIT)) {
             world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND
+                        ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
             var newState = state.setValue(LIT, false);
             world.setBlock(pos, newState, 3);
             world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
             return InteractionResult.SUCCESS;
         }
-        if (inHand.is(AlphaesTags.Items.HOES) && Boolean.TRUE.equals(state.getValue(HAS_COVER))) {
+        if (inHand.is(AlphaesTags.Items.HOES) && state.getValue(HAS_COVER)) {
             world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
-                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+                inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
             var newState = state.setValue(HAS_COVER, false);
             world.setBlock(pos, newState, 3);
@@ -175,7 +179,8 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
+    public @NonNull BlockState playerWillDestroy(Level world, @NonNull BlockPos pos, @NonNull BlockState state,
+                                                 @NonNull Player player) {
         BlockEntity be = world.getBlockEntity(pos);
         if (be instanceof LetterBasicEntity) {
             world.removeBlockEntity(pos);
@@ -187,7 +192,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
         return new LetterBasicEntity(pos, state);
     }
 
@@ -199,16 +204,18 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    public FluidState getFluidState(BlockState state) {
-        return Boolean.TRUE.equals(state.getValue(WATERLOGGED))
+    public @NonNull FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED)
                 ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView,
-                                                   BlockPos pos, Direction direction, BlockPos neighborPos,
-                                     BlockState neighborState, RandomSource random) {
-        if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
+    protected @NonNull BlockState updateShape(BlockState state, @NonNull LevelReader world,
+                                              @NonNull ScheduledTickAccess tickView,
+                                              @NonNull BlockPos pos, @NonNull Direction direction,
+                                              @NonNull BlockPos neighborPos,
+                                              @NonNull BlockState neighborState, @NonNull RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
             tickView.scheduleTick(pos, Fluids.WATER, 5);
         }
         return super.updateShape(state, world, tickView, pos, direction, neighborPos, neighborState, random);
@@ -235,7 +242,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(sets -> new LetterBasic(name));
     }
 }

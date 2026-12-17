@@ -38,6 +38,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.NonNull;
 
 import static net.minecraft.tags.ItemTags.DYES;
 
@@ -62,7 +63,8 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    protected @NonNull VoxelShape getShape(BlockState state, @NonNull BlockGetter world,
+                                           @NonNull BlockPos pos, @NonNull CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case SOUTH -> Block.box(0, 0, 0, 16, 16, 1);
             case WEST -> Block.box(15, 0, 0, 16, 16, 16);
@@ -72,7 +74,8 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
+    protected @NonNull ItemStack getCloneItemStack(@NonNull LevelReader world, @NonNull BlockPos pos,
+                                                   BlockState state, boolean includeData) {
         ItemStack copied = new ItemStack(state.getBlock(), 64);
         copied.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(COLOR, state.getValue(COLOR)));
         return copied;
@@ -84,8 +87,10 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
-                                          Player player, InteractionHand hand, BlockHitResult hit) {
+    protected @NonNull InteractionResult useItemOn(ItemStack stack, @NonNull BlockState state,
+                                                   @NonNull Level world, @NonNull BlockPos pos,
+                                                   @NonNull Player player, @NonNull InteractionHand hand,
+                                                   @NonNull BlockHitResult hit) {
         if (stack.is(DYES)) {
             DyeItem dyeItem = (DyeItem) stack.getItem();
             DyeColor dyeColor = getDyeColorFromItem(dyeItem);
@@ -108,16 +113,18 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    public FluidState getFluidState(BlockState state) {
-        return Boolean.TRUE.equals(state.getValue(WATERLOGGED))
+    public @NonNull FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED)
                 ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView,
-                                                   BlockPos pos, Direction direction, BlockPos neighborPos,
-                                     BlockState neighborState, RandomSource random) {
-        if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
+    protected @NonNull BlockState updateShape(BlockState state, @NonNull LevelReader world,
+                                              @NonNull ScheduledTickAccess tickView,
+                                              @NonNull BlockPos pos, @NonNull Direction direction,
+                                              @NonNull BlockPos neighborPos,
+                                              @NonNull BlockState neighborState, @NonNull RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
             tickView.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         return super.updateShape(state, world, tickView, pos, direction, neighborPos, neighborState, random);

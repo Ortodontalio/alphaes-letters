@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 public class ConcreteWithBars extends RotatedPillarBlock {
     public ConcreteWithBars(BlockBehaviour.Properties settings) {
@@ -20,7 +21,8 @@ public class ConcreteWithBars extends RotatedPillarBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel world, BlockPos pos, ItemStack tool,
+    protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel world,
+                                   @NonNull BlockPos pos, @NonNull ItemStack tool,
                                    boolean dropExperience) {
         super.spawnAfterBreak(state, world, pos, tool, dropExperience);
         HolderLookup.Provider wrapperLookup = world.registryAccess();

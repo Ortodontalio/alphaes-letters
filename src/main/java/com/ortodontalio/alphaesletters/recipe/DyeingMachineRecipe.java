@@ -17,6 +17,7 @@ import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,7 +32,7 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     @Override
-    public boolean matches(DyeingMachineBlockEntity.DyeingMachineRecipeInput inventory, Level world) {
+    public boolean matches(DyeingMachineBlockEntity.@NonNull DyeingMachineRecipeInput inventory, Level world) {
         if (world.isClientSide()) {
             return false;
         }
@@ -40,7 +41,7 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     @Override
-    public ItemStack assemble(DyeingMachineBlockEntity.DyeingMachineRecipeInput input) {
+    public @NonNull ItemStack assemble(DyeingMachineBlockEntity.@NonNull DyeingMachineRecipeInput input) {
         return output.create();
     }
 
@@ -52,22 +53,22 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
         return output;
     }
 
-    public RecipeSerializer<DyeingMachineRecipe> getSerializer() {
+    public @NonNull RecipeSerializer<DyeingMachineRecipe> getSerializer() {
         return SERIALIZER;
     }
 
     @Override
-    public RecipeType<DyeingMachineRecipe> getType() {
+    public @NonNull RecipeType<DyeingMachineRecipe> getType() {
         return Type.INSTANCE;
     }
 
     @Override
-    public PlacementInfo placementInfo() {
+    public @NonNull PlacementInfo placementInfo() {
         return PlacementInfo.createFromOptionals(ingredients.stream().map(Optional::of).toList());
     }
 
     @Override
-    public String group() {
+    public @NonNull String group() {
         return "";
     }
 
@@ -77,7 +78,7 @@ public class DyeingMachineRecipe implements Recipe<DyeingMachineBlockEntity.Dyei
     }
 
     @Override
-    public RecipeBookCategory recipeBookCategory() {
+    public @NonNull RecipeBookCategory recipeBookCategory() {
         return RecipeBookCategories.CRAFTING_MISC;
     }
 

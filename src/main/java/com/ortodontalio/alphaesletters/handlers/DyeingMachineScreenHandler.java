@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.NonNull;
 
 public class DyeingMachineScreenHandler extends AbstractContainerMenu {
 
@@ -72,8 +73,8 @@ public class DyeingMachineScreenHandler extends AbstractContainerMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int invSlot) {
-        ItemStack newStack = ItemStack.EMPTY;
+    public @NonNull ItemStack quickMoveStack(@NonNull Player player, int invSlot) {
+        ItemStack newStack;
         Slot slot = this.slots.get(invSlot);
         ItemStack originalStack = slot.getItem();
         newStack = originalStack.copy();
@@ -95,7 +96,7 @@ public class DyeingMachineScreenHandler extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NonNull Player player) {
         return this.inventory.stillValid(player);
     }
 

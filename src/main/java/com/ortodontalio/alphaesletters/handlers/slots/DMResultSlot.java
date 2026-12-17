@@ -3,6 +3,7 @@ package com.ortodontalio.alphaesletters.handlers.slots;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.NonNull;
 
 public class DMResultSlot extends Slot {
 
@@ -11,7 +12,7 @@ public class DMResultSlot extends Slot {
     }
 
     @Override
-    public boolean mayPlace(ItemStack stack) {
+    public boolean mayPlace(@NonNull ItemStack stack) {
         return false;
     }
 }

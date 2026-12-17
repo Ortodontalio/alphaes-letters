@@ -5,21 +5,23 @@ import com.ortodontalio.alphaesletters.util.ExfoliatableRegistry;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
 public interface Exfoliatable extends WeatheringCopper {
 
     @Override
-    default Optional<BlockState> getNext(BlockState state) {
+    default @NonNull Optional<BlockState> getNext(BlockState state) {
         return ExfoliatableRegistry.getIncreasedExfoliationBlock(state.getBlock())
                 .map(block -> {
                     BlockState nextState = block.getStateDefinition().any();
-                    if (nextState.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
-                            && state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)) {
+                    if (nextState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                            && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                         nextState = nextState.setValue(
-                                net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
-                                state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING));
+                                BlockStateProperties.HORIZONTAL_FACING,
+                                state.getValue(BlockStateProperties.HORIZONTAL_FACING));
                     }
                     return nextState;
                 });
@@ -40,12 +42,12 @@ public interface Exfoliatable extends WeatheringCopper {
         public static final Codec<ExfoliatedLevel> CODEC = StringRepresentable.fromValues(ExfoliatedLevel::values);
         private final String id;
 
-        private ExfoliatedLevel(final String id) {
+        ExfoliatedLevel(final String id) {
             this.id = id;
         }
 
         @Override
-        public String getSerializedName() {
+        public @NonNull String getSerializedName() {
             return this.id;
         }
     }

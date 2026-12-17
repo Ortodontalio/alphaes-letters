@@ -21,6 +21,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -30,16 +31,21 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
         super(output, registriesFuture);
     }
 
-    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, TagKey<Item> inputTag, Item inputDye, Item output) {
-        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputTag).save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
+    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, TagKey<Item> inputTag,
+                                          Item inputDye, Item output) {
+        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputTag)
+                .save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
     }
 
-    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, Item inputBlock, Item inputDye, Item output) {
-        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputBlock).save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
+    private void offerDyeingMachineRecipe(HolderLookup.Provider wrapperLookup, RecipeOutput exporter, Item inputBlock,
+                                          Item inputDye, Item output) {
+        DyeingMachineRecipeJsonBuilder.create(wrapperLookup.lookupOrThrow(Registries.ITEM), output, inputDye, inputBlock)
+                .save(exporter, ResourceKey.create(Registries.RECIPE, BuiltInRegistries.ITEM.getKey(output)));
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider wrapperLookup, RecipeOutput exporter) {
+    protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider wrapperLookup,
+                                                           @NonNull RecipeOutput exporter) {
         return new RecipeProvider(wrapperLookup, exporter) {
             @Override
             public void buildRecipes() {
@@ -139,7 +145,7 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "OpenLetters Recipes";
     }
 }

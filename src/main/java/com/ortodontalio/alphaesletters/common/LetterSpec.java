@@ -2,6 +2,7 @@ package com.ortodontalio.alphaesletters.common;
 
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Locale;
 
@@ -11,7 +12,7 @@ public interface LetterSpec extends StringRepresentable {
     Block getBlock();
 
     @Override
-    default String getSerializedName() {
+    default @NonNull String getSerializedName() {
         return this.name().toLowerCase(Locale.ROOT);
     }
 }

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 public class LetterPowder extends RotatedPillarBlock {
     private final BlockState hardenedState, relatedVanillaPowder;
@@ -29,7 +30,7 @@ public class LetterPowder extends RotatedPillarBlock {
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+    public @NonNull BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockGetter blockView = ctx.getLevel();
         BlockPos blockPos = ctx.getClickedPos();
         BlockState blockState = blockView.getBlockState(blockPos);
@@ -39,9 +40,11 @@ public class LetterPowder extends RotatedPillarBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView,
-                                                   BlockPos pos, Direction direction, BlockPos neighborPos,
-                                     BlockState neighborState, RandomSource random) {
+    protected @NonNull BlockState updateShape(@NonNull BlockState state, @NonNull LevelReader world,
+                                              @NonNull ScheduledTickAccess tickView,
+                                              @NonNull BlockPos pos, @NonNull Direction direction,
+                                              @NonNull BlockPos neighborPos,
+                                              @NonNull BlockState neighborState, @NonNull RandomSource random) {
         return hardensOnAnySide(world, pos) ? this.hardenedState : super.updateShape(state, world,
                 tickView, pos, direction, neighborPos, neighborState, random);
     }
@@ -73,10 +76,10 @@ public class LetterPowder extends RotatedPillarBlock {
     }
 
     @Override
-    public void playerDestroy(Level world, Player player,
-                           BlockPos pos, BlockState state,
-                           BlockEntity blockEntity,
-                           ItemStack stack) {
+    public void playerDestroy(@NonNull Level world, Player player,
+                              @NonNull BlockPos pos, @NonNull BlockState state,
+                              BlockEntity blockEntity,
+                              @NonNull ItemStack stack) {
         ItemStack simplePowder = new ItemStack(relatedVanillaPowder.getBlock());
         player.awardStat(Stats.BLOCK_MINED.get(this));
         player.causeFoodExhaustion(0.005F);

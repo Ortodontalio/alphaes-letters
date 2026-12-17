@@ -16,9 +16,13 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -28,6 +32,7 @@ import static com.ortodontalio.alphaesletters.tech.TechBlocks.STRIKETHROUGH_BLOC
 @Environment(EnvType.CLIENT)
 public class AlphaesLettersClient implements ClientModInitializer {
 
+    @SuppressWarnings("deprecation")
     @Override
     public void onInitializeClient() {
         MenuScreens.register(AlphaesScreenHandlers.DYEING_MACHINE_SCREEN_HANDLER, DyeingMachineScreen::new);
@@ -41,15 +46,13 @@ public class AlphaesLettersClient implements ClientModInitializer {
                     }
 
                     @Override
-                    public int colorAsTerrainParticle(net.minecraft.world.level.block.state.BlockState state,
-                                                      net.minecraft.client.renderer.block.BlockAndTintGetter view,
-                                                      net.minecraft.core.BlockPos pos) {
-                        if (view != null && pos != null) {
-                            BlockEntity be = view.getBlockEntity(pos);
-                            if (be instanceof LetterBasicEntity letterBE) {
-                                if (state.getValue(LetterBasic.HAS_COVER)) {
-                                    return letterBE.getCoverColor().getTextColor();
-                                }
+                    public int colorAsTerrainParticle(@NonNull BlockState state,
+                                                      @NonNull BlockAndTintGetter view,
+                                                      @NonNull BlockPos pos) {
+                        BlockEntity be = view.getBlockEntity(pos);
+                        if (be instanceof LetterBasicEntity letterBE) {
+                            if (state.getValue(LetterBasic.HAS_COVER)) {
+                                return letterBE.getCoverColor().getTextColor();
                             }
                         }
                         return color(state);
@@ -57,20 +60,18 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 },
                 new BlockTintSource() {
                     @Override
-                    public int color(net.minecraft.world.level.block.state.BlockState state) {
+                    public int color(@NonNull BlockState state) {
                         return -1;
                     }
 
                     @Override
-                    public int colorInWorld(net.minecraft.world.level.block.state.BlockState state,
-                                            net.minecraft.client.renderer.block.BlockAndTintGetter view,
-                                            net.minecraft.core.BlockPos pos) {
-                        if (view != null && pos != null) {
-                            BlockEntity be = view.getBlockEntity(pos);
-                            if (be instanceof LetterBasicEntity letterBE) {
-                                if (state.getValue(LetterBasic.HAS_COVER)) {
-                                    return letterBE.getCoverColor().getTextColor();
-                                }
+                    public int colorInWorld(@NonNull BlockState state,
+                                            @NonNull BlockAndTintGetter view,
+                                            @NonNull BlockPos pos) {
+                        BlockEntity be = view.getBlockEntity(pos);
+                        if (be instanceof LetterBasicEntity letterBE) {
+                            if (state.getValue(LetterBasic.HAS_COVER)) {
+                                return letterBE.getCoverColor().getTextColor();
                             }
                         }
                         return -1;
@@ -80,14 +81,14 @@ public class AlphaesLettersClient implements ClientModInitializer {
         BlockColorRegistry.register(List.of(
                 new BlockTintSource() {
                     @Override
-                    public int color(net.minecraft.world.level.block.state.BlockState state) {
+                    public int color(BlockState state) {
                         return state.getValue(COLOR).getTextColor();
                     }
 
                     @Override
-                    public int colorAsTerrainParticle(net.minecraft.world.level.block.state.BlockState state,
-                                                      net.minecraft.client.renderer.block.BlockAndTintGetter view,
-                                                      net.minecraft.core.BlockPos pos) {
+                    public int colorAsTerrainParticle(@NonNull BlockState state,
+                                                      @NonNull BlockAndTintGetter view,
+                                                      @NonNull BlockPos pos) {
                         return color(state);
                     }
                 }

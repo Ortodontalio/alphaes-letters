@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -40,7 +41,7 @@ public class ModelGenerator extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(BlockModelGenerators stateGenerator) {
+    public void generateBlockStateModels(@NonNull BlockModelGenerators stateGenerator) {
         generateFenceBlockState(stateGenerator, TechBlocks.IRON_FENCE);
         generateFenceGateBlockState(stateGenerator, TechBlocks.IRON_FENCE_GATE, false);
         generateDyeingMachineBlockstate(stateGenerator);
@@ -257,6 +258,6 @@ public class ModelGenerator extends FabricModelProvider {
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerators itemModelGenerator) {
+    public void generateItemModels(@NonNull ItemModelGenerators itemModelGenerator) {
     }
 }

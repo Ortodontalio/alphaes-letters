@@ -1,6 +1,5 @@
 package com.ortodontalio.alphaesletters.tech;
 
-
 import com.mojang.serialization.MapCodec;
 import com.ortodontalio.alphaesletters.AlphaesLetters;
 import com.ortodontalio.alphaesletters.entity.AlphaesBlockEntities;
@@ -41,6 +40,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
 
 public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
 
@@ -66,17 +66,18 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
+    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel world, BlockPos pos, boolean moved) {
+    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, ServerLevel world,
+                                               @NonNull BlockPos pos, boolean moved) {
         BlockEntity blockEntity = world.getBlockEntity(pos);
         if (blockEntity instanceof DyeingMachineBlockEntity dmEntity) {
             Containers.dropContents(world, pos, dmEntity);
@@ -86,7 +87,9 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack itemInHand, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected @NonNull InteractionResult useItemOn(@NonNull ItemStack itemInHand, @NonNull BlockState state,
+                                                   Level world, @NonNull BlockPos pos, @NonNull Player player,
+                                                   @NonNull InteractionHand hand, @NonNull BlockHitResult hit) {
         if (!world.isClientSide()) {
             DyeingMachineBlockEntity currentEntity = (DyeingMachineBlockEntity) world.getBlockEntity(pos);
             if (itemInHand.getItem().equals(Items.WATER_BUCKET) && currentEntity != null) {
@@ -111,12 +114,13 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
         return new DyeingMachineBlockEntity(pos, state);
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level world, @NonNull BlockState state,
+                                                                  @NonNull BlockEntityType<T> type) {
         return createTickerHelper(type, AlphaesBlockEntities.dyeingMachineEntity, DyeingMachineBlockEntity::tick);
     }
 
@@ -126,7 +130,7 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
+    public void animateTick(BlockState state, @NonNull Level world, @NonNull BlockPos pos, @NonNull RandomSource random) {
         if (state.getValue(LIT)) {
             double d = pos.getX() + 0.5;
             double e = pos.getY();

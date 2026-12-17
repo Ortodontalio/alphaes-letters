@@ -12,6 +12,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.NonNull;
 
 public class DyeStrikethroughBlockRecipe extends CustomRecipe {
 
@@ -20,11 +21,10 @@ public class DyeStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean matches(CraftingInput input, Level world) {
+    public boolean matches(CraftingInput input, @NonNull Level world) {
         if (input.size() < 2) {
             return false;
         }
-        ItemStack frame = ItemStack.EMPTY;
         boolean foundFrame = false;
         boolean foundDye = false;
         for (int i = 0; i < input.size(); i++) {
@@ -47,12 +47,12 @@ public class DyeStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input) {
+    public @NonNull ItemStack assemble(CraftingInput input) {
         ItemStack frame = ItemStack.EMPTY;
         DyeColor color = DyeColor.WHITE;
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
-            if (stack.getItem() instanceof DyeItem dye) {
+            if (stack.getItem() instanceof DyeItem) {
                 color = getDyeColorFromItem(stack.getItem());
             } else if (stack.is(TechBlockItems.STRIKETHROUGH_BLOCK)) {
                 frame = stack.copyWithCount(1);
@@ -68,7 +68,7 @@ public class DyeStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
+    public @NonNull RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return AlphaesRecipes.FRAME_DYE_RECIPE;
     }
 

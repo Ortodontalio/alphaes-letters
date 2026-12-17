@@ -13,6 +13,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.NonNull;
 
 public class CreateStrikethroughBlockRecipe extends CustomRecipe {
 
@@ -21,7 +22,7 @@ public class CreateStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean matches(CraftingInput input, Level world) {
+    public boolean matches(CraftingInput input, @NonNull Level world) {
         if (input.size() != 9) {
             return false;
         }
@@ -43,7 +44,7 @@ public class CreateStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input) {
+    public @NonNull ItemStack assemble(CraftingInput input) {
         DyeColor color = getDyeColorFromItem(input.getItem(4).getItem());
         ItemStack result = new ItemStack(TechBlockItems.STRIKETHROUGH_BLOCK, 2);
         BlockItemStateProperties component = BlockItemStateProperties.EMPTY
@@ -53,7 +54,7 @@ public class CreateStrikethroughBlockRecipe extends CustomRecipe {
     }
 
     @Override
-    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
+    public @NonNull RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return AlphaesRecipes.CREATE_FRAME_RECIPE;
     }
 

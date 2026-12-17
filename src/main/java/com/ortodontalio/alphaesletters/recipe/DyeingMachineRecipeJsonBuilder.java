@@ -12,9 +12,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,7 +24,6 @@ import java.util.Objects;
 
 public class DyeingMachineRecipeJsonBuilder implements RecipeBuilder {
 
-    private static final String RECIPE_PATH = String.format("recipes/%s/", CraftingBookCategory.MISC.getSerializedName());
     private static final String BLOCK_TAG_NULL_ERR = "Both the input block and the tag are null";
     private final HolderLookup<Item> registryLookup;
     private final Item output;
@@ -56,13 +55,13 @@ public class DyeingMachineRecipeJsonBuilder implements RecipeBuilder {
     }
 
     @Override
-    public DyeingMachineRecipeJsonBuilder unlockedBy(String name, Criterion<?> criterion) {
+    public @NonNull DyeingMachineRecipeJsonBuilder unlockedBy(@NonNull String name, @NonNull Criterion<?> criterion) {
         this.criteria.put(name, criterion);
         return this;
     }
 
     @Override
-    public DyeingMachineRecipeJsonBuilder group(String group) {
+    public @NonNull DyeingMachineRecipeJsonBuilder group(String group) {
         return this;
     }
 
@@ -71,7 +70,7 @@ public class DyeingMachineRecipeJsonBuilder implements RecipeBuilder {
     }
 
     @Override
-    public ResourceKey<Recipe<?>> defaultId() {
+    public @NonNull ResourceKey<Recipe<?>> defaultId() {
         return RecipeBuilder.getDefaultRecipeId(new ItemStackTemplate(output));
     }
 
