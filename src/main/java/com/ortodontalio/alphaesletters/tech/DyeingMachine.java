@@ -44,7 +44,7 @@ import org.jspecify.annotations.NonNull;
 
 public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
 
-    public static final IntegerProperty WATERED = IntegerProperty.create("watered", 0, 4);
+    public static final IntegerProperty WATERED = IntegerProperty.create("watered", 0, 3);
     public static final MapCodec<DyeingMachine> CODEC = simpleCodec(sets -> new DyeingMachine());
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;

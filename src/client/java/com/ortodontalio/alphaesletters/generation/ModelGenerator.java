@@ -134,15 +134,13 @@ public class ModelGenerator extends FabricModelProvider {
         registerDyeingMachineTexture(stateGenerator, "_top_empty", null);
         registerDyeingMachineTexture(stateGenerator, "_top_water_half_down", "_watered_half_down");
         registerDyeingMachineTexture(stateGenerator, "_top_water_half", "_watered_half");
-        registerDyeingMachineTexture(stateGenerator, "_top_water_half_up", "_watered_half_up");
         registerDyeingMachineTexture(stateGenerator, "_top_water", "_watered_full");
 
         var wateredMap = PropertyDispatch.modify(DyeingMachine.WATERED)
                 .select(0, BlockModelGenerators.NOP)
                 .select(1, VariantMutator.MODEL.withValue(ModelLocationUtils.getModelLocation(TechBlocks.DYEING_MACHINE, "_watered_half_down")))
                 .select(2, VariantMutator.MODEL.withValue(ModelLocationUtils.getModelLocation(TechBlocks.DYEING_MACHINE, "_watered_half")))
-                .select(3, VariantMutator.MODEL.withValue(ModelLocationUtils.getModelLocation(TechBlocks.DYEING_MACHINE, "_watered_half_up")))
-                .select(4, VariantMutator.MODEL.withValue(ModelLocationUtils.getModelLocation(TechBlocks.DYEING_MACHINE, "_watered_full")));
+                .select(3, VariantMutator.MODEL.withValue(ModelLocationUtils.getModelLocation(TechBlocks.DYEING_MACHINE, "_watered_full")));
 
         PropertyDispatch<VariantMutator> rotationMap =
                 PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
@@ -160,24 +158,32 @@ public class ModelGenerator extends FabricModelProvider {
 
     private void registerDyeingMachineTexture(BlockModelGenerators stateGenerator, String frontTextureSuffix,
                                               String suffix) {
-        Material top = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_up");
-        Material side = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_top");
-        Material bottom = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_bottom");
-        Material front = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, frontTextureSuffix);
+        Material up = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_up");
+        Material down = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_bottom");
+        Material north = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, frontTextureSuffix);
+        Material south = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_back");
+        Material east = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_east");
+        Material west = TextureMapping.getBlockTexture(TechBlocks.DYEING_MACHINE, "_west");
         Material particle = TextureMapping.getBlockTexture(Blocks.IRON_BLOCK);
         var texturedModel = TexturedModel.createDefault(block -> new TextureMapping()
                                 .put(TextureSlot.PARTICLE, particle)
-                                .put(TextureSlot.FRONT, front)
-                                .put(TextureSlot.SIDE, side)
-                                .put(TextureSlot.TOP, top),
-                        new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("block/orientable")), Optional.empty(),
-                                TextureSlot.PARTICLE, TextureSlot.FRONT, TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.BOTTOM))
+                                .put(TextureSlot.UP, up)
+                                .put(TextureSlot.DOWN, down)
+                                .put(TextureSlot.NORTH, north)
+                                .put(TextureSlot.SOUTH, south)
+                                .put(TextureSlot.EAST, east)
+                                .put(TextureSlot.WEST, west),
+                        new ModelTemplate(Optional.of(Identifier.withDefaultNamespace("block/cube")), Optional.empty(),
+                                TextureSlot.PARTICLE, TextureSlot.UP, TextureSlot.DOWN,
+                                TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST))
                 .get(TechBlocks.DYEING_MACHINE)
                 .updateTextures(textures -> textures
-                        .put(TextureSlot.FRONT, front)
-                        .put(TextureSlot.TOP, top)
-                        .put(TextureSlot.SIDE, side)
-                        .put(TextureSlot.BOTTOM, bottom)
+                        .put(TextureSlot.UP, up)
+                        .put(TextureSlot.DOWN, down)
+                        .put(TextureSlot.NORTH, north)
+                        .put(TextureSlot.SOUTH, south)
+                        .put(TextureSlot.EAST, east)
+                        .put(TextureSlot.WEST, west)
                         .put(TextureSlot.PARTICLE, particle));
         if (suffix != null && !suffix.isEmpty()) {
             texturedModel.createWithSuffix(TechBlocks.DYEING_MACHINE, suffix, stateGenerator.modelOutput);

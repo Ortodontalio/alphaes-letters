@@ -46,8 +46,7 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
     public static final int NO_WATERED = 0;
     public static final int HALF_DOWN_WATERED = 1;
     public static final int HALF_WATERED = 2;
-    public static final int HALF_UP_WATERED = 3;
-    public static final int FULL_WATERED = 4;
+    public static final int FULL_WATERED = 3;
     public static final int WATER_BUCKET_FUEL_STRENGTH = 5000;
     private final RecipeManager.CachedCheck<DyeingMachineRecipeInput, DyeingMachineRecipe> matchGetter;
     protected final SimpleContainerData propertyDelegate;
@@ -114,10 +113,6 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
         return entity.fuelTime < entity.maxFuelTime / 2;
     }
 
-    private static boolean isFuelLessHalfUp(DyeingMachineBlockEntity entity) {
-        return entity.fuelTime < entity.maxFuelTime / 1.4;
-    }
-
     private static boolean isFuelLessHalfDown(DyeingMachineBlockEntity entity) {
         return entity.fuelTime < entity.maxFuelTime / 3.4;
     }
@@ -159,10 +154,7 @@ public class DyeingMachineBlockEntity extends BlockEntity implements ExtendedMen
             entity.setLitState(world, true);
             entity.progress++;
             entity.fuelTime--;
-            if (isFuelLessHalfUp(entity) && state.getValue(WATERED) == FULL_WATERED) {
-                entity.setWateredState(world, HALF_UP_WATERED);
-            }
-            if (isFuelLessHalf(entity) && state.getValue(WATERED) == HALF_UP_WATERED) {
+            if (isFuelLessHalf(entity) && state.getValue(WATERED) == FULL_WATERED) {
                 entity.setWateredState(world, HALF_WATERED);
             }
             if (isFuelLessHalfDown(entity) && state.getValue(WATERED) == HALF_WATERED) {
