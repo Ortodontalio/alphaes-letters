@@ -18,6 +18,7 @@ import com.ortodontalio.alphaesletters.letters.MiscLetters;
 import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -446,6 +447,25 @@ public class AlphaesUtils {
                 Blocks.RED_CONCRETE,
                 Blocks.BLACK_CONCRETE
         );
+    }
+
+    public static DyeColor getConcreteColor(ItemStack stack) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof BlockItem blockItem)) return null;
+        List<Block> concretes = getAllConcreteBlocks();
+        for (int i = 0; i < concretes.size(); i++) {
+            if (blockItem.getBlock() == concretes.get(i)) {
+                return DyeColor.values()[i];
+            }
+        }
+        return null;
+    }
+
+    public static boolean isLetterBlock(Item item) {
+        if (!(item instanceof BlockItem blockItem)) return false;
+        for (Block letterBlock : getAllLetterBlocks()) {
+            if (blockItem.getBlock() == letterBlock) return true;
+        }
+        return false;
     }
 
     public static Optional<ItemStack> getResultWithoutDye(ItemStack resource) {

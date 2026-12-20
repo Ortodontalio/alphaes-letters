@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "MinecraftServerMixin",
-    "ResourcePackManagerMixin"
+    "ResourcePackManagerMixin",
+    "StonecutterMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

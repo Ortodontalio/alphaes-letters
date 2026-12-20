@@ -71,9 +71,11 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
                             .unlockedBy(getHasName(inputConcrete), has(inputConcrete))
                             .save(exporter);
                 }
-                // Recipes for letters blocks
+                // Recipes for letters blocks from any concrete color
                 for (BlockItem letterBlock : AlphaesUtils.getAllLetterBlockItems()) {
-                    stonecutterResultFromBase(RecipeCategory.DECORATIONS, letterBlock, Items.WHITE_CONCRETE);
+                    for (Item concrete : AlphaesUtils.getAllConcrete()) {
+                        stonecutterResultFromBase(RecipeCategory.DECORATIONS, letterBlock, concrete);
+                    }
                 }
                 // Recipe for iron fence
                 shaped(RecipeCategory.DECORATIONS, TechBlockItems.IRON_FENCE, 2)

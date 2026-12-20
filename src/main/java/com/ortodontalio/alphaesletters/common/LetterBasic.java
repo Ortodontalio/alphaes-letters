@@ -198,9 +198,15 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return this.defaultBlockState()
+        BlockState state = this.defaultBlockState()
                 .setValue(FACING, ctx.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER);
+        BlockItemStateProperties props = ctx.getItemInHand().getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+        DyeColor color = props.get(COLOR);
+        if (color != null) {
+            state = state.setValue(COLOR, color);
+        }
+        return state;
     }
 
     @Override
