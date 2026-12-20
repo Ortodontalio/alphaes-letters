@@ -210,5 +210,7 @@
   "block.alphaesletters.letter_a_circumflex": "Litera A cu accent circumflex",
   "block.alphaesletters.letter_c_caron": "Litera C cu caron",
   "block.alphaesletters.letter_s_cedilla": "Litera S cu sedilă",
-  "block.alphaesletters.letter_u_umlaut": "Litera U cu umlaut"
+  "block.alphaesletters.letter_u_umlaut": "Litera U cu umlaut",
+  "advancement.alphaesletters.all_letters.title": "Alfabetul complet",
+  "advancement.alphaesletters.all_letters.description": "Colectează toate literele din tăietorul de piatră"
 }

@@ -210,5 +210,7 @@
   "blockProperty.alphaesletters.version": "Version: %s",
   "tooltip.alphaesletters.color": "Color: %s",
   "title.alphaesletters.addons_counter": "Loaded %s OpenLetters addons",
-  "gamerule.alphaesletters.exfoliation_enabled": "Ferroconcrete Exfoliation"
+  "gamerule.alphaesletters.exfoliation_enabled": "Ferroconcrete Exfoliation",
+  "advancement.alphaesletters.all_letters.title": "The Complete Alphabet",
+  "advancement.alphaesletters.all_letters.description": "Collect every letter block from the stonecutter"
 }

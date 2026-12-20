@@ -210,5 +210,7 @@
   "block.alphaesletters.letter_a_circumflex": "Letra A con circunflejo",
   "block.alphaesletters.letter_c_caron": "Letra C con carón",
   "block.alphaesletters.letter_s_cedilla": "Letra S con cedilla",
-  "block.alphaesletters.letter_u_umlaut": "Letra U con diéresis"
+  "block.alphaesletters.letter_u_umlaut": "Letra U con diéresis",
+  "advancement.alphaesletters.all_letters.title": "El alfabeto completo",
+  "advancement.alphaesletters.all_letters.description": "Consigue todas las letras en el cortapiedras"
 }

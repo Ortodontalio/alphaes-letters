@@ -210,5 +210,7 @@
   "block.alphaesletters.letter_a_circumflex": "带扬抑符的字母 A",
   "block.alphaesletters.letter_c_caron": "带倒v的字母 C",
   "block.alphaesletters.letter_s_cedilla": "带软音符号的字母 S",
-  "block.alphaesletters.letter_u_umlaut": "带分音符的字母 U"
+  "block.alphaesletters.letter_u_umlaut": "带分音符的字母 U",
+  "advancement.alphaesletters.all_letters.title": "完整字母表",
+  "advancement.alphaesletters.all_letters.description": "通过切石机收集所有字母方块"
 }

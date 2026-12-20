@@ -210,5 +210,7 @@
   "block.alphaesletters.letter_a_circumflex": "Буква A с циркумфлексом",
   "block.alphaesletters.letter_c_caron": "Буква C с гачеком",
   "block.alphaesletters.letter_s_cedilla": "Буква S с седилью",
-  "block.alphaesletters.letter_u_umlaut": "Буква U с умлаутом"
+  "block.alphaesletters.letter_u_umlaut": "Буква U с умлаутом",
+  "advancement.alphaesletters.all_letters.title": "Полный алфавит",
+  "advancement.alphaesletters.all_letters.description": "Соберите все буквы на камнерезе"
 }

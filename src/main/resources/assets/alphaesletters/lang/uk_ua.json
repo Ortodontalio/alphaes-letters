@@ -210,5 +210,7 @@
   "block.alphaesletters.letter_a_circumflex": "Літера A з циркумфлексом",
   "block.alphaesletters.letter_c_caron": "Літера C з гачеком",
   "block.alphaesletters.letter_s_cedilla": "Літера S з седиллю",
-  "block.alphaesletters.letter_u_umlaut": "Літера U з умлаутом"
+  "block.alphaesletters.letter_u_umlaut": "Літера U з умлаутом",
+  "advancement.alphaesletters.all_letters.title": "Повний алфавіт",
+  "advancement.alphaesletters.all_letters.description": "Зберіть усі букви на каменерізі"
 }
