@@ -126,19 +126,20 @@ public class CustomRecipeGenerator extends FabricRecipeProvider {
                         .save(exporter, "dye_strikethrough_block");
                 // Recipe for dyeing machine
                 shaped(RecipeCategory.DECORATIONS, TechBlockItems.DYEING_MACHINE)
-                        .pattern("IRI")
-                        .pattern("GWB")
-                        .pattern("IRI")
+                        .pattern("ILI")
+                        .pattern("PWR")
+                        .pattern("IBI")
                         .define('W', Items.BUCKET)
+                        .define('L', ItemTags.LOGS)
                         .define('I', Items.IRON_INGOT)
-                        .define('R', Items.REDSTONE_BLOCK)
+                        .define('R', Items.REDSTONE)
                         .define('B', Items.BARREL)
-                        .define('G', Items.GLASS)
+                        .define('P', Items.GLASS_PANE)
                         .unlockedBy(getHasName(Items.BUCKET), has(Items.BUCKET))
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                        .unlockedBy(getHasName(Items.REDSTONE_BLOCK), has(Items.REDSTONE_BLOCK))
+                        .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
                         .unlockedBy(getHasName(Items.BARREL), has(Items.BARREL))
-                        .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+                        .unlockedBy(getHasName(Items.GLASS_PANE), has(Items.GLASS_PANE))
                         .save(exporter);
             }
         };
