@@ -18,10 +18,10 @@ public record MultiColorTint() implements ItemTintSource {
     @Override
     public int calculate(ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity user) {
         var component = stack.get(DataComponents.BLOCK_STATE);
-        if (component == null) return DyeColor.WHITE.getTextColor();
+        if (component == null) return DyeColor.WHITE.getTextureDiffuseColor();
 
         var color = component.get(COLOR);
-        return color != null ? color.getTextColor() : DyeColor.WHITE.getTextColor();
+        return color != null ? color.getTextureDiffuseColor() : DyeColor.WHITE.getTextureDiffuseColor();
     }
 
     @Override

@@ -82,7 +82,7 @@ peel off your blocks, otherwise you will have to re-paint them in the workbench!
 > /gamerule exfoliationEnabled false
 > ``
 
-##### 🖼️ Frames            
+##### 🖼️ Frames
 
 Colourful frames, repainted in the workbench, can become a frame for your letters!
 
@@ -91,7 +91,46 @@ Colourful frames, repainted in the workbench, can become a frame for your letter
 3. The letter will get a colored cover!
 4. To remove the frame, use a **hoe** on the letter (sticks will fall out).
 
-##### 🚧 Iron fence        
+##### 🧪 Dyeing Machine
+
+A special machine for mass production of colored concrete powder and letter blocks. Works on water and produces 1 item
+per cycle.
+
+**Crafting recipe:** See the "Recipes" section.
+
+**How it works:**
+
+1. **Place the Dyeing Machine** and right-click to open the GUI.
+2. **Add water**: place a bucket of water in the top-left slot (slot 0). The machine will fill with water and show
+   the water level on the front panel.
+3. **Add resources**: place any colored concrete powder or letter powder in the bottom-left slot (slot 1).
+4. **Add dye** (optional): place any dye in the central slot (slot 2). If you skip the dye, you'll get regular concrete
+   from input concrete powder.
+5. **Wait for crafting**: the machine will automatically start working. The progress arrow shows the crafting progress.
+6. **Take the result**: the finished colored powder appears in the right slot (slot 3).
+
+One water bucket = 5000 ticks of fuel (~4 minutes of continuous operation). When the water runs out, the machine stops
+working. Add a new bucket to continue.
+
+**Recipes:**
+
+| Input (slot 1)        | Input (slot 2) | Output (slot 3)         |
+|-----------------------|----------------|-------------------------|
+| White concrete powder | Any dye        | Colored concrete powder |
+| White concrete powder | No dye         | White concrete powder   |
+| White letter powder   | Any dye        | Colored letter powder   |
+| White letter powder   | No dye         | White letter powder     |
+
+**Tips:**
+
+- The machine stops if there's no water, no resource, or the output slot is full.
+- Please note that the machine contains redstone. Therefore, redstone signal disables the machine (it won't consume
+  fuel).
+- The machine makes underwater ambient sounds when filling/emptying water.
+- Use hoppers to automate: input water buckets into slot 0, resources into slot 1, dyes into slot 2, and extract results
+  from slot 3.
+
+##### 🚧 Iron fence
 
 Unique custom models of fences and gates.
 

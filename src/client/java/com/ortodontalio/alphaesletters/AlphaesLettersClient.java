@@ -42,7 +42,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 new BlockTintSource() {
                     @Override
                     public int color(net.minecraft.world.level.block.state.BlockState state) {
-                        return state.getValue(COLOR).getTextColor();
+                        return state.getValue(COLOR).getTextureDiffuseColor();
                     }
 
                     @Override
@@ -52,7 +52,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                         BlockEntity be = view.getBlockEntity(pos);
                         if (be instanceof LetterBasicEntity letterBE) {
                             if (state.getValue(LetterBasic.HAS_COVER)) {
-                                return letterBE.getCoverColor().getTextColor();
+                                return letterBE.getCoverColor().getTextureDiffuseColor();
                             }
                         }
                         return color(state);
@@ -71,7 +71,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                         BlockEntity be = view.getBlockEntity(pos);
                         if (be instanceof LetterBasicEntity letterBE) {
                             if (state.getValue(LetterBasic.HAS_COVER)) {
-                                return letterBE.getCoverColor().getTextColor();
+                                return letterBE.getCoverColor().getTextureDiffuseColor();
                             }
                         }
                         return -1;
@@ -82,7 +82,7 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 new BlockTintSource() {
                     @Override
                     public int color(BlockState state) {
-                        return state.getValue(COLOR).getTextColor();
+                        return state.getValue(COLOR).getTextureDiffuseColor();
                     }
 
                     @Override

@@ -8,6 +8,6 @@ public interface HasColor {
     EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class, DyeColor.values());
 
     default int getColor(BlockState state) {
-        return state.getValue(COLOR).getMapColor().col;
+        return state.getValue(COLOR).getTextureDiffuseColor();
     }
 }
