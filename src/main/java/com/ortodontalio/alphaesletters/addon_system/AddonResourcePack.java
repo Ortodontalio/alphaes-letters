@@ -3,15 +3,16 @@ package com.ortodontalio.alphaesletters.addon_system;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import net.minecraft.resource.InputSupplier;
-import net.minecraft.resource.ResourcePack;
-import net.minecraft.resource.ResourcePackInfo;
-import net.minecraft.resource.ResourcePackSource;
-import net.minecraft.resource.ResourceType;
-import net.minecraft.resource.metadata.ResourceMetadataSerializer;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.metadata.MetadataSectionType;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.resources.IoSupplier;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -23,7 +24,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class AddonResourcePack implements ResourcePack {
+public class AddonResourcePack implements PackResources {
+    private static final String PACK_ICON_NAME = "pack.png";
     private final Map<String, String> generatedResources = new HashMap<>();
     private final String packName;
 
@@ -39,17 +41,18 @@ public class AddonResourcePack implements ResourcePack {
     }
 
     @Override
-    public void close() {}
+    public void close() {
+    }
 
     @Override
-    public @Nullable InputSupplier<InputStream> openRoot(String... segments) {
+    public @Nullable IoSupplier<InputStream> getRootResource(String @NonNull ... segments) {
         String fileName = String.join("/", segments);
         if ("pack.mcmeta".equals(fileName)) {
             String json = "{\"pack\":{\"pack_format\":69,\"description\":\"Discover your world of letters!\"}}";
             return () -> new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8));
         }
 
-        if ("pack.png".equals(fileName)) {
+        if (PACK_ICON_NAME.equals(fileName)) {
             return () -> {
                 InputStream is = AddonResourcePack.class.getResourceAsStream("/assets/alphaesletters/pack.png");
                 if (is == null) {
@@ -62,7 +65,7 @@ public class AddonResourcePack implements ResourcePack {
     }
 
     @Override
-    public @Nullable InputSupplier<InputStream> open(ResourceType type, Identifier id) {
+    public @Nullable IoSupplier<InputStream> getResource(PackType type, Identifier id) {
         String dir = type.getDirectory();
         String path = dir + "/" + id.getNamespace() + "/" + id.getPath();
         String json = generatedResources.get(path);
@@ -70,22 +73,22 @@ public class AddonResourcePack implements ResourcePack {
     }
 
     @Override
-    public void findResources(ResourceType type, String namespace, String prefix, ResultConsumer consumer) {
+    public void listResources(PackType type, @NonNull String namespace, @NonNull String prefix, @NonNull ResourceOutput consumer) {
         String dir = type.getDirectory();
         String basePath = dir + "/" + namespace + "/";
         for (Map.Entry<String, String> entry : generatedResources.entrySet()) {
             String fullPath = entry.getKey();
             if (!fullPath.startsWith(basePath)) continue;
             String relative = fullPath.substring(basePath.length());
-            if (prefix != null && !relative.startsWith(prefix)) continue;
+            if (!relative.startsWith(prefix)) continue;
 
-            Identifier id = Identifier.of(namespace, relative);
+            Identifier id = Identifier.fromNamespaceAndPath(namespace, relative);
             consumer.accept(id, () -> new ByteArrayInputStream(entry.getValue().getBytes(StandardCharsets.UTF_8)));
         }
     }
 
     @Override
-    public Set<String> getNamespaces(ResourceType type) {
+    public @NonNull Set<String> getNamespaces(PackType type) {
         String dir = type.getDirectory();
         return generatedResources.keySet().stream()
                 .filter(path -> path.startsWith(dir + "/"))
@@ -94,8 +97,8 @@ public class AddonResourcePack implements ResourcePack {
     }
 
     @Override
-    public @Nullable <T> T parseMetadata(ResourceMetadataSerializer<T> metadataSerializer) {
-        InputSupplier<InputStream> supplier = openRoot("pack.mcmeta");
+    public @Nullable <T> T getMetadataSection(@NonNull MetadataSectionType<T> metadataSerializer) {
+        IoSupplier<InputStream> supplier = getRootResource("pack.mcmeta");
         if (supplier == null) return null;
         try (InputStream is = supplier.get()) {
             JsonObject json = JsonParser.parseString(new String(is.readAllBytes(), StandardCharsets.UTF_8))
@@ -111,11 +114,11 @@ public class AddonResourcePack implements ResourcePack {
     }
 
     @Override
-    public ResourcePackInfo getInfo() {
-        return new ResourcePackInfo(
+    public @NonNull PackLocationInfo location() {
+        return new PackLocationInfo(
                 packName.trim(),
-                Text.literal("OpenLetters Addons Resources"),
-                ResourcePackSource.BUILTIN,
+                Component.literal("OpenLetters Addons Resources"),
+                PackSource.BUILT_IN,
                 Optional.empty()
         );
     }

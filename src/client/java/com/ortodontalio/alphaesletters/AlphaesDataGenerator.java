@@ -1,8 +1,9 @@
 package com.ortodontalio.alphaesletters;
 
+import com.ortodontalio.alphaesletters.generation.AdvancementGenerator;
 import com.ortodontalio.alphaesletters.generation.BlockTagGenerator;
-import com.ortodontalio.alphaesletters.generation.ItemTagGenerator;
 import com.ortodontalio.alphaesletters.generation.CustomRecipeGenerator;
+import com.ortodontalio.alphaesletters.generation.ItemTagGenerator;
 import com.ortodontalio.alphaesletters.generation.LetterItemDefinitionProvider;
 import com.ortodontalio.alphaesletters.generation.LootTableGenerator;
 import com.ortodontalio.alphaesletters.generation.ModelGenerator;
@@ -17,6 +18,7 @@ public class AlphaesDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ItemTagGenerator::new);
         pack.addProvider(CustomRecipeGenerator::new);
         pack.addProvider(LootTableGenerator::new);
+        pack.addProvider(AdvancementGenerator::new);
         pack.addProvider(ModelGenerator::new);
         pack.addProvider(LetterItemDefinitionProvider::new);
     }

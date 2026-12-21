@@ -2,51 +2,67 @@ package com.ortodontalio.alphaesletters.mixin;
 
 import com.ortodontalio.alphaesletters.addon_system.AddonResourceLoader;
 import com.ortodontalio.alphaesletters.addon_system.AddonResourcePack;
-import net.minecraft.resource.PackVersion;
-import net.minecraft.resource.ResourcePack;
-import net.minecraft.resource.ResourcePackInfo;
-import net.minecraft.resource.ResourcePackPosition;
-import net.minecraft.resource.ResourcePackProfile;
-import net.minecraft.resource.ResourcePackProvider;
-import net.minecraft.resource.ResourceType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackCompatibility;
+import net.minecraft.server.packs.repository.PackRepository;
+import net.minecraft.server.packs.repository.RepositorySource;
+import net.minecraft.world.flag.FeatureFlagSet;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.Arrays;
+import java.util.List;
 
-@Mixin(net.minecraft.resource.ResourcePackManager.class)
+@Mixin(PackRepository.class)
 public abstract class ResourcePackManagerMixin {
 
-    @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true)
-    private static ResourcePackProvider[] addOpenLettersProvider(ResourcePackProvider[] original) {
-        ResourcePackProvider[] newProviders = Arrays.copyOf(original, original.length + 1);
-        newProviders[original.length] = profileAdder -> {
-            AddonResourcePack pack = AddonResourceLoader.GENERATED_PACK;
+    @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true, name = "sources")
+    private static RepositorySource[] addOpenLettersProvider(RepositorySource[] sources) {
+        RepositorySource[] newProviders = Arrays.copyOf(sources, sources.length + 1);
+        newProviders[sources.length] = consumer -> {
+            AddonResourcePack addonPack = AddonResourceLoader.GENERATED_PACK;
+            PackLocationInfo locationInfo = addonPack.location();
 
-            ResourcePackInfo info = pack.getInfo();
-            ResourcePackProfile.PackFactory packFactory = new ResourcePackProfile.PackFactory() {
+            Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
                 @Override
-                public ResourcePack open(ResourcePackInfo info) {
-                    return pack;
+                public @NonNull PackResources openPrimary(@NonNull PackLocationInfo info) {
+                    return addonPack;
                 }
 
                 @Override
-                public ResourcePack openWithOverlays(ResourcePackInfo info, ResourcePackProfile.Metadata metadata) {
-                    return pack;
+                public @NonNull PackResources openFull(@NonNull PackLocationInfo info, Pack.@NonNull Metadata metadata) {
+                    return addonPack;
                 }
             };
-            ResourcePackProfile.Metadata metadata = ResourcePackProfile.loadMetadata(info, packFactory, PackVersion.of(69), ResourceType.CLIENT_RESOURCES);
-            if (metadata == null) {
-                return;
-            }
 
-            ResourcePackPosition position = new ResourcePackPosition(true, ResourcePackProfile.InsertionPosition.TOP,
-                    true);
-            ResourcePackProfile profile = new ResourcePackProfile(info, packFactory, metadata, position);
-
-            profileAdder.accept(profile);
+            Pack pack = getPack(locationInfo, supplier);
+            consumer.accept(pack);
         };
         return newProviders;
+    }
+
+    @Unique
+    private static @NonNull Pack getPack(PackLocationInfo locationInfo, Pack.ResourcesSupplier supplier) {
+        Pack.Metadata metadata = new Pack.Metadata(
+                Component.literal("OpenLetters Addons Resources"),
+                PackCompatibility.COMPATIBLE,
+                FeatureFlagSet.of(),
+                List.of()
+        );
+
+        PackSelectionConfig selectionConfig = new PackSelectionConfig(
+                true,
+                Pack.Position.TOP,
+                true
+        );
+
+        return new Pack(locationInfo, supplier, metadata, selectionConfig);
     }
 }

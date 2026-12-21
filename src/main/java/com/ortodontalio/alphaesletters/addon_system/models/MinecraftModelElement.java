@@ -1,6 +1,6 @@
 package com.ortodontalio.alphaesletters.addon_system.models;
 
-import net.minecraft.util.math.Direction;
+import net.minecraft.core.Direction;
 
 import java.util.Map;
 

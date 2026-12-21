@@ -22,12 +22,16 @@
     "fabric-datagen": ["com.ortodontalio.alphaesletters.AlphaesDataGenerator"]
   },
   "mixins": [
-    "alphaesletters.mixins.json"
+    "alphaesletters.mixins.json",
+    {
+      "config": "alphaesletters.client.mixins.json",
+      "environment": "client"
+    }
   ],
 
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=1.21.11",
+    "minecraft": ">=26.1 <=26.1.2",
     "java": ">=25",
     "fabric-api": "*"
   },

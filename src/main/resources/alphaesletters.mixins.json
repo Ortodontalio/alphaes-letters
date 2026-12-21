@@ -3,12 +3,9 @@
   "package": "com.ortodontalio.alphaesletters.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "TitleScreenMixin",
-    "SerializedChunkMixin",
     "MinecraftServerMixin",
-    "ResourcePackManagerMixin"
-  ],
-  "client": [
+    "ResourcePackManagerMixin",
+    "StonecutterMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1

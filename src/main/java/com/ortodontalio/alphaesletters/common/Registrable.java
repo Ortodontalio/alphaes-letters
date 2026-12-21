@@ -1,7 +1,7 @@
 package com.ortodontalio.alphaesletters.common;
 
-import net.minecraft.registry.RegistryKey;
+import net.minecraft.resources.ResourceKey;
 
 public interface Registrable<T> {
-    RegistryKey<T> getRegistryKey();
+    ResourceKey<T> getRegistryKey();
 }

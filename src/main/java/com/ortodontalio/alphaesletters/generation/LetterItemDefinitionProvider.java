@@ -3,15 +3,15 @@ package com.ortodontalio.alphaesletters.generation;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.ortodontalio.alphaesletters.common.LetterBasic;
-import com.ortodontalio.alphaesletters.tech.StrikethroughBlock;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.block.Block;
-import net.minecraft.data.DataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.DataWriter;
-import net.minecraft.registry.Registries;
-import net.minecraft.util.Identifier;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -19,23 +19,24 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public final class LetterItemDefinitionProvider implements DataProvider {
-    private final FabricDataOutput output;
+    private final FabricPackOutput output;
 
-    public LetterItemDefinitionProvider(FabricDataOutput output) {
+    public LetterItemDefinitionProvider(FabricPackOutput output) {
         this.output = output;
     }
 
     @Override
-    public CompletableFuture<?> run(DataWriter writer) {
+    public @NonNull CompletableFuture<?> run(@NonNull CachedOutput writer) {
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
-        for (Block block : Registries.BLOCK) {
+        for (Block block : BuiltInRegistries.BLOCK) {
             if (!(block instanceof LetterBasic)) continue;
-            Identifier id = Registries.BLOCK.getId(block);
+            Identifier id = BuiltInRegistries.BLOCK.getKey(block);
             JsonObject json = getItemsJson(id);
-            Path path = output.getResolver(DataOutput.OutputType.RESOURCE_PACK, "items")
-                    .resolveJson(id);
-            futures.add(DataProvider.writeToPath(writer, json, path));
+            Path path = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+                    .resolve(id.getNamespace()).resolve("items")
+                    .resolve(id.getPath() + ".json");
+            futures.add(DataProvider.saveStable(writer, json, path));
         }
 
         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
@@ -59,7 +60,7 @@ public final class LetterItemDefinitionProvider implements DataProvider {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "Letter Item Definitions";
     }
 }

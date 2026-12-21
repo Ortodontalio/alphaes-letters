@@ -11,24 +11,26 @@ import com.ortodontalio.alphaesletters.addon_system.models.MinecraftModel;
 import com.ortodontalio.alphaesletters.addon_system.models.TagModel;
 import com.ortodontalio.alphaesletters.codegen.GroupRegistrator;
 import com.ortodontalio.alphaesletters.common.LetterBasic;
-import net.minecraft.block.Block;
-import net.minecraft.component.type.TooltipDisplayComponent;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.tooltip.TooltipType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Direction;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.block.Block;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -58,24 +60,24 @@ public class AddonResourceLoader {
             .registerTypeAdapter(Direction.class, new TypeAdapter<Direction>() {
                 @Override
                 public void write(JsonWriter out, Direction value) throws IOException {
-                    out.value(value.asString());
+                    out.value(value.getSerializedName());
                 }
 
                 @Override
                 public Direction read(JsonReader in) throws IOException {
                     String name = in.nextString();
-                    return Direction.byId(name);
+                    return Direction.byName(name);
                 }
             })
             .create();
 
     public static void checkAddonFolder() {
-        var addonsPath = new java.io.File("./mods/openletters");
+        var addonsPath = new File("./mods/openletters");
         addonsPath.mkdir();
         try (Stream<Path> addons = Files.walk(Paths.get(addonsPath.getPath()))) {
             var addonsBlocks = addons
                     .filter(addon -> addon.getFileName().toString().endsWith(".json"))
-                    .map(addon -> extractModelFromJson(addon))
+                    .map(AddonResourceLoader::extractModelFromJson)
                     .filter(Objects::nonNull)
                     .map(addon -> {
                         String addonName = getAddonNameWithoutExtension(addon);
@@ -92,7 +94,7 @@ public class AddonResourceLoader {
                     .filter(Objects::nonNull)
                     .toList();
             GroupRegistrator.registerGroup("letters_addon", addonsBlocks.stream()
-                    .map(ItemStack::new)
+                    .map(Block::asItem)
                     .toList());
             ADDONS.clear();
             ADDONS.addAll(addonsBlocks);
@@ -104,16 +106,14 @@ public class AddonResourceLoader {
         }
     }
 
-    private static boolean appendBlocksToTagFromJson(String path) {
+    private static void appendBlocksToTagFromJson(String path) {
         try {
             TagModel tagModel = new TagModel();
             tagModel.setValues(ADDONS.stream()
-                    .map(ad -> Registries.BLOCK.getId(ad).toString())
+                    .map(ad -> BuiltInRegistries.BLOCK.getKey(ad).toString())
                     .collect(Collectors.toSet()));
             registerJson(path, GSON.toJson(tagModel));
-            return true;
         } catch (Exception ignored) {
-            return false;
         }
     }
 
@@ -209,32 +209,33 @@ public class AddonResourceLoader {
         String letterId = getAddonNameWithoutExtension(addon);
         var newBlock = new LetterBasic(letterId) {
             @Override
-            public MutableText getName() {
-                return Text.literal(addon.model().getName());
+            public @NonNull MutableComponent getName() {
+                return Component.literal(addon.model().getName());
             }
 
         };
-        Registry.register(Registries.BLOCK, RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID,
+        Registry.register(BuiltInRegistries.BLOCK, ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID,
                 letterId)), newBlock);
-        var newItem = new BlockItem(newBlock, new Item.Settings()
-                .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID, letterId)))) {
+        var newItem = new BlockItem(newBlock, new Item.Properties()
+                .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, letterId)))) {
             @Override
-            public Text getName(ItemStack stack) {
-                return Text.of(addon.model().getName());
+            public @NonNull Component getName(@NonNull ItemStack stack) {
+                return Component.literal(addon.model().getName());
             }
 
+            @SuppressWarnings("deprecation")
             @Override
-            public void appendTooltip(ItemStack stack, Item.TooltipContext context,
-                                      TooltipDisplayComponent tooltipDisplayComponent,
-                                      Consumer<Text> tooltip, TooltipType options) {
-                tooltip.accept(Text.literal(String.format(Text.translatable(AUTHOR_TOOLTIP).getString(),
-                        addon.model().getAuthor())).formatted(Formatting.ITALIC));
-                tooltip.accept(Text.literal(String.format(Text.translatable(VERSION_TOOLTIP).getString(),
+            public void appendHoverText(@NonNull ItemStack stack, Item.@NonNull TooltipContext context,
+                                        @NonNull TooltipDisplay tooltipDisplay,
+                                        Consumer<Component> tooltip, @NonNull TooltipFlag options) {
+                tooltip.accept(Component.literal(String.format(Component.translatable(AUTHOR_TOOLTIP).getString(),
+                        addon.model().getAuthor())).withStyle(ChatFormatting.ITALIC));
+                tooltip.accept(Component.literal(String.format(Component.translatable(VERSION_TOOLTIP).getString(),
                                 addon.model().getVersion()))
-                        .formatted(Formatting.ITALIC));
+                        .withStyle(ChatFormatting.ITALIC));
             }
         };
-        Registry.register(Registries.ITEM, RegistryKey.of(RegistryKeys.ITEM, Identifier.of(AlphaesLetters.MOD_ID,
+        Registry.register(BuiltInRegistries.ITEM, ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID,
                         letterId)),
                 newItem);
         return newBlock;

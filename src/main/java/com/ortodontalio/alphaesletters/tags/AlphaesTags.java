@@ -1,9 +1,9 @@
 package com.ortodontalio.alphaesletters.tags;
 
-import net.minecraft.item.Item;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 
 import static com.ortodontalio.alphaesletters.AlphaesLetters.MOD_ID;
 
@@ -27,7 +27,7 @@ public class AlphaesTags {
         }
 
         private static TagKey<Item> createTag(String name) {
-            return TagKey.of(RegistryKeys.ITEM, Identifier.of(MOD_ID, name));
+            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name));
         }
     }
 

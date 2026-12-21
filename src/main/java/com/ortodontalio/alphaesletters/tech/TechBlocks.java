@@ -2,59 +2,59 @@ package com.ortodontalio.alphaesletters.tech;
 
 import com.ortodontalio.alphaesletters.AlphaesLetters;
 import com.ortodontalio.alphaesletters.common.Exfoliatable;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.FenceBlock;
-import net.minecraft.block.FenceGateBlock;
-import net.minecraft.block.MapColor;
-import net.minecraft.block.WoodType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 
 import static com.ortodontalio.alphaesletters.tech.LetterFerroconcrete.LIT;
 
 public class TechBlocks {
 
     public static final Block CONCRETE_WITH_BARS = registerConcreteWithBars("concrete_with_bars",
-            MapColor.WHITE_GRAY);
+            MapColor.TERRACOTTA_WHITE);
     public static final Block ORANGE_CONCRETE_WITH_BARS = registerConcreteWithBars("orange_concrete_with_bars",
-            MapColor.ORANGE);
+            MapColor.COLOR_ORANGE);
     public static final Block MAGENTA_CONCRETE_WITH_BARS = registerConcreteWithBars("magenta_concrete_with_bars",
-            MapColor.MAGENTA);
+            MapColor.COLOR_MAGENTA);
     public static final Block BLUE_CONCRETE_WITH_BARS = registerConcreteWithBars("blue_concrete_with_bars",
-            MapColor.BLUE);
+            MapColor.COLOR_BLUE);
     public static final Block LIGHT_BLUE_CONCRETE_WITH_BARS = registerConcreteWithBars("light_blue_concrete_with_bars",
-            MapColor.LIGHT_BLUE);
+            MapColor.COLOR_LIGHT_BLUE);
     public static final Block YELLOW_CONCRETE_WITH_BARS = registerConcreteWithBars("yellow_concrete_with_bars",
-            MapColor.YELLOW);
+            MapColor.COLOR_YELLOW);
     public static final Block LIME_CONCRETE_WITH_BARS = registerConcreteWithBars("lime_concrete_with_bars",
-            MapColor.LIME);
+            MapColor.COLOR_LIGHT_GREEN);
     public static final Block PINK_CONCRETE_WITH_BARS = registerConcreteWithBars("pink_concrete_with_bars",
-            MapColor.PINK);
+            MapColor.COLOR_PINK);
     public static final Block GRAY_CONCRETE_WITH_BARS = registerConcreteWithBars("gray_concrete_with_bars",
-            MapColor.GRAY);
+            MapColor.COLOR_GRAY);
     public static final Block LIGHT_GRAY_CONCRETE_WITH_BARS = registerConcreteWithBars("light_gray_concrete_with_bars",
-            MapColor.LIGHT_GRAY);
+            MapColor.COLOR_LIGHT_GRAY);
     public static final Block CYAN_CONCRETE_WITH_BARS = registerConcreteWithBars("cyan_concrete_with_bars",
-            MapColor.CYAN);
+            MapColor.COLOR_CYAN);
     public static final Block PURPLE_CONCRETE_WITH_BARS = registerConcreteWithBars("purple_concrete_with_bars",
-            MapColor.PURPLE);
+            MapColor.COLOR_PURPLE);
     public static final Block BROWN_CONCRETE_WITH_BARS = registerConcreteWithBars("brown_concrete_with_bars",
-            MapColor.BROWN);
+            MapColor.COLOR_BROWN);
     public static final Block GREEN_CONCRETE_WITH_BARS = registerConcreteWithBars("green_concrete_with_bars",
-            MapColor.GREEN);
+            MapColor.COLOR_GREEN);
     public static final Block RED_CONCRETE_WITH_BARS = registerConcreteWithBars("red_concrete_with_bars",
-            MapColor.RED);
+            MapColor.COLOR_RED);
     public static final Block BLACK_CONCRETE_WITH_BARS = registerConcreteWithBars("black_concrete_with_bars",
-            MapColor.BLACK);
+            MapColor.COLOR_BLACK);
 
     public static final Block LETTER_POWDER = registerLetterPowder("letter_powder",
-            MapColor.WHITE_GRAY,
+            MapColor.TERRACOTTA_WHITE,
             CONCRETE_WITH_BARS,
             Blocks.WHITE_CONCRETE_POWDER);
     public static final Block ORANGE_LETTER_POWDER = registerLetterPowder("orange_letter_powder",
@@ -78,7 +78,7 @@ public class TechBlocks {
             YELLOW_CONCRETE_WITH_BARS,
             Blocks.YELLOW_CONCRETE_POWDER);
     public static final Block LIME_LETTER_POWDER = registerLetterPowder("lime_letter_powder",
-            MapColor.TERRACOTTA_LIME,
+            MapColor.TERRACOTTA_LIGHT_GREEN,
             LIME_CONCRETE_WITH_BARS,
             Blocks.LIME_CONCRETE_POWDER);
     public static final Block PINK_LETTER_POWDER = registerLetterPowder("pink_letter_powder",
@@ -118,70 +118,70 @@ public class TechBlocks {
             BLACK_CONCRETE_WITH_BARS,
             Blocks.BLACK_CONCRETE_POWDER);
 
-    public static final Block LETTER_CONCRETE = getFullyPaintedFerroconcrete("letter_concrete", MapColor.BLUE);
+    public static final Block LETTER_CONCRETE = getFullyPaintedFerroconcrete("letter_concrete", MapColor.COLOR_BLUE);
     public static final Block WHITE_LETTER_CONCRETE = getFullyPaintedFerroconcrete("white_letter_concrete",
-            MapColor.WHITE);
+            MapColor.SNOW);
     public static final Block ORANGE_LETTER_CONCRETE = getFullyPaintedFerroconcrete("orange_letter_concrete",
-            MapColor.ORANGE);
+            MapColor.COLOR_ORANGE);
     public static final Block MAGENTA_LETTER_CONCRETE = getFullyPaintedFerroconcrete("magenta_letter_concrete",
-            MapColor.MAGENTA);
+            MapColor.COLOR_MAGENTA);
     public static final Block LIGHT_BLUE_LETTER_CONCRETE = getFullyPaintedFerroconcrete("light_blue_letter_concrete",
-            MapColor.LIGHT_BLUE);
+            MapColor.COLOR_LIGHT_BLUE);
     public static final Block YELLOW_LETTER_CONCRETE = getFullyPaintedFerroconcrete("yellow_letter_concrete",
-            MapColor.YELLOW);
+            MapColor.COLOR_YELLOW);
     public static final Block LIME_LETTER_CONCRETE = getFullyPaintedFerroconcrete("lime_letter_concrete",
-            MapColor.LIME);
+            MapColor.COLOR_LIGHT_GREEN);
     public static final Block PINK_LETTER_CONCRETE = getFullyPaintedFerroconcrete("pink_letter_concrete",
-            MapColor.PINK);
+            MapColor.COLOR_PINK);
     public static final Block GRAY_LETTER_CONCRETE = getFullyPaintedFerroconcrete("gray_letter_concrete",
-            MapColor.GRAY);
+            MapColor.COLOR_GRAY);
     public static final Block LIGHT_GRAY_LETTER_CONCRETE = getFullyPaintedFerroconcrete("light_gray_letter_concrete",
-            MapColor.LIGHT_GRAY);
+            MapColor.COLOR_LIGHT_GRAY);
     public static final Block CYAN_LETTER_CONCRETE = getFullyPaintedFerroconcrete("cyan_letter_concrete",
-            MapColor.CYAN);
+            MapColor.COLOR_CYAN);
     public static final Block PURPLE_LETTER_CONCRETE = getFullyPaintedFerroconcrete("purple_letter_concrete",
-            MapColor.PURPLE);
+            MapColor.COLOR_PURPLE);
     public static final Block BROWN_LETTER_CONCRETE = getFullyPaintedFerroconcrete("brown_letter_concrete",
-            MapColor.BROWN);
+            MapColor.COLOR_BROWN);
     public static final Block GREEN_LETTER_CONCRETE = getFullyPaintedFerroconcrete("green_letter_concrete",
-            MapColor.GREEN);
+            MapColor.COLOR_GREEN);
     public static final Block RED_LETTER_CONCRETE = getFullyPaintedFerroconcrete("red_letter_concrete",
-            MapColor.RED);
+            MapColor.COLOR_RED);
     public static final Block BLACK_LETTER_CONCRETE = getFullyPaintedFerroconcrete("black_letter_concrete",
-            MapColor.BLACK);
+            MapColor.COLOR_BLACK);
 
     public static final Block LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete("letter_exfoliated_concrete",
-            MapColor.BLUE);
+            MapColor.COLOR_BLUE);
     public static final Block WHITE_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "white_letter_exfoliated_concrete", MapColor.WHITE);
+            "white_letter_exfoliated_concrete", MapColor.SNOW);
     public static final Block ORANGE_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "orange_letter_exfoliated_concrete", MapColor.ORANGE);
+            "orange_letter_exfoliated_concrete", MapColor.COLOR_ORANGE);
     public static final Block MAGENTA_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "magenta_letter_exfoliated_concrete", MapColor.MAGENTA);
+            "magenta_letter_exfoliated_concrete", MapColor.COLOR_MAGENTA);
     public static final Block LIGHT_BLUE_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "light_blue_letter_exfoliated_concrete", MapColor.LIGHT_BLUE);
+            "light_blue_letter_exfoliated_concrete", MapColor.COLOR_LIGHT_BLUE);
     public static final Block YELLOW_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "yellow_letter_exfoliated_concrete", MapColor.YELLOW);
+            "yellow_letter_exfoliated_concrete", MapColor.COLOR_YELLOW);
     public static final Block LIME_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "lime_letter_exfoliated_concrete", MapColor.LIME);
+            "lime_letter_exfoliated_concrete", MapColor.COLOR_LIGHT_GREEN);
     public static final Block PINK_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "pink_letter_exfoliated_concrete", MapColor.PINK);
+            "pink_letter_exfoliated_concrete", MapColor.COLOR_PINK);
     public static final Block GRAY_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "gray_letter_exfoliated_concrete", MapColor.GRAY);
+            "gray_letter_exfoliated_concrete", MapColor.COLOR_GRAY);
     public static final Block LIGHT_GRAY_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "light_gray_letter_exfoliated_concrete", MapColor.LIGHT_GRAY);
+            "light_gray_letter_exfoliated_concrete", MapColor.COLOR_LIGHT_GRAY);
     public static final Block CYAN_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "cyan_letter_exfoliated_concrete", MapColor.CYAN);
+            "cyan_letter_exfoliated_concrete", MapColor.COLOR_CYAN);
     public static final Block PURPLE_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "purple_letter_exfoliated_concrete", MapColor.PURPLE);
+            "purple_letter_exfoliated_concrete", MapColor.COLOR_PURPLE);
     public static final Block BROWN_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "brown_letter_exfoliated_concrete", MapColor.BROWN);
+            "brown_letter_exfoliated_concrete", MapColor.COLOR_BROWN);
     public static final Block GREEN_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "green_letter_exfoliated_concrete", MapColor.GREEN);
+            "green_letter_exfoliated_concrete", MapColor.COLOR_GREEN);
     public static final Block RED_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "red_letter_exfoliated_concrete", MapColor.RED);
+            "red_letter_exfoliated_concrete", MapColor.COLOR_RED);
     public static final Block BLACK_LETTER_EXFOLIATED_CONCRETE = getExfoliatedFerroconcrete(
-            "black_letter_exfoliated_concrete", MapColor.BLACK);
+            "black_letter_exfoliated_concrete", MapColor.COLOR_BLACK);
 
     public static final Block DYEING_MACHINE = registerDyeingMachine();
 
@@ -192,7 +192,7 @@ public class TechBlocks {
     //Temporal registration for migration
     @Deprecated
     public static final Block CROPPED_FERROCONCRETE = Registry.register(
-            Registries.BLOCK, Identifier.of(AlphaesLetters.MOD_ID, CroppedFerroconcrete.ID), new CroppedFerroconcrete());
+            BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, CroppedFerroconcrete.ID), new CroppedFerroconcrete());
 
     private static Block getFullyPaintedFerroconcrete(String id, MapColor mapColor) {
         return registerFerroconcrete(id, Exfoliatable.ExfoliatedLevel.UNAFFECTED, mapColor);
@@ -203,66 +203,66 @@ public class TechBlocks {
     }
 
     private static Block registerFerroconcrete(String id, Exfoliatable.ExfoliatedLevel level, MapColor mapColor) {
-        return Blocks.register(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID, id)),
-                settings -> new LetterFerroconcrete(level, settings), AbstractBlock.Settings
-                        .create()
+        return Blocks.register(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, id)),
+                settings -> new LetterFerroconcrete(level, settings), BlockBehaviour.Properties
+                        .of()
                         .mapColor(mapColor)
                         .strength(5.0f, 10.0f)
-                        .sounds(BlockSoundGroup.STONE)
-                        .luminance(state -> Boolean.TRUE.equals(state.get(LIT)) ? 10 : 0)
-                        .ticksRandomly()
-                        .requiresTool());
+                        .sound(SoundType.STONE)
+                        .lightLevel(state -> state.getValue(LIT) ? 10 : 0)
+                        .randomTicks()
+                        .requiresCorrectToolForDrops());
     }
 
     private static Block registerDyeingMachine() {
-        return Registry.register(Registries.BLOCK, RegistryKey.of(RegistryKeys.BLOCK,
-                Identifier.of(AlphaesLetters.MOD_ID, DyeingMachine.ID)), new DyeingMachine());
+        return Registry.register(BuiltInRegistries.BLOCK, ResourceKey.create(Registries.BLOCK,
+                Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, DyeingMachine.ID)), new DyeingMachine());
     }
 
     private static Block registerConcreteWithBars(String id, MapColor mapColor) {
-        return Blocks.register(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID, id)),
-                ConcreteWithBars::new, AbstractBlock.Settings
-                        .create()
+        return Blocks.register(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, id)),
+                ConcreteWithBars::new, BlockBehaviour.Properties
+                        .of()
                         .mapColor(mapColor)
                         .strength(7.0f, 8.0f)
-                        .sounds(BlockSoundGroup.STONE)
-                        .requiresTool());
+                        .sound(SoundType.STONE)
+                        .requiresCorrectToolForDrops());
     }
 
     private static Block registerLetterPowder(String id, MapColor mapColor, Block relatedConcrete,
                                               Block relatedVanillaPowder) {
-        return Blocks.register(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID, id)),
+        return Blocks.register(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, id)),
                 settings -> new LetterPowder(settings, relatedConcrete, relatedVanillaPowder),
-                AbstractBlock.Settings
-                        .create()
+                BlockBehaviour.Properties
+                        .of()
                         .mapColor(mapColor)
                         .strength(2.0f, 1.0f)
-                        .sounds(BlockSoundGroup.SAND));
+                        .sound(SoundType.SAND));
     }
 
     private static Block registerStrikethroughBlock() {
-        return Registry.register(Registries.BLOCK, Identifier.of(AlphaesLetters.MOD_ID,
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID,
                 "strikethrough_block"), new StrikethroughBlock());
     }
 
     private static Block registerIronFenceBlock() {
-        return Blocks.register(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID,
+        return Blocks.register(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID,
                         "iron_fence")),
-                FenceBlock::new, AbstractBlock.Settings.create()
-                        .mapColor(MapColor.IRON_GRAY)
-                        .sounds(BlockSoundGroup.METAL)
+                FenceBlock::new, BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.METAL)
+                        .sound(SoundType.METAL)
                         .strength(5.0f, 6.0f)
-                        .requiresTool());
+                        .requiresCorrectToolForDrops());
     }
 
     private static Block registerIronFenceGate() {
-        return Blocks.register(RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(AlphaesLetters.MOD_ID,
+        return Blocks.register(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID,
                         "iron_fence_gate")),
-                settings -> new FenceGateBlock(WoodType.WARPED, settings), AbstractBlock.Settings.create()
-                        .mapColor(MapColor.IRON_GRAY)
+                settings -> new FenceGateBlock(WoodType.WARPED, settings), BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.METAL)
                         .strength(5.0f, 6.0f)
-                        .sounds(BlockSoundGroup.METAL)
-                        .requiresTool());
+                        .sound(SoundType.METAL)
+                        .requiresCorrectToolForDrops());
     }
 
     public static void registerAll() {

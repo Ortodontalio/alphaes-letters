@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.20.2'
+	id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -18,6 +18,15 @@ allprojects {
 }
 
 loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"alphaesletters" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
 	runs {
 		datagen {
 			inherit client
@@ -51,9 +60,8 @@ tasks.withType(Jar).configureEach {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	compileOnly project(':alphaes-annotations')
 	compileOnly project(':alphaes-processors')
 	annotationProcessor project(':alphaes-processors')

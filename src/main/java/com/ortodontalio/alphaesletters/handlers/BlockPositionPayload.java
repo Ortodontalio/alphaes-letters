@@ -1,19 +1,22 @@
 package com.ortodontalio.alphaesletters.handlers;
 
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 import static com.ortodontalio.alphaesletters.AlphaesLetters.MOD_ID;
 
-public record BlockPositionPayload(BlockPos pos) implements CustomPayload {
-    public static final PacketCodec<RegistryByteBuf, BlockPositionPayload> PACKET_CODEC =
-            PacketCodec.tuple(BlockPos.PACKET_CODEC, BlockPositionPayload::pos, BlockPositionPayload::new);
+public record BlockPositionPayload(BlockPos pos) implements CustomPacketPayload {
+    public static final StreamCodec<RegistryFriendlyByteBuf, BlockPositionPayload> STREAM_CODEC =
+            StreamCodec.composite(BlockPos.STREAM_CODEC, BlockPositionPayload::pos, BlockPositionPayload::new);
+
+    public static final Type<BlockPositionPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MOD_ID, "block_pos"));
 
     @Override
-    public Id<? extends CustomPayload> getId() {
-        return new Id<>(Identifier.of(MOD_ID, "block_pos"));
+    public @NonNull Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 }
