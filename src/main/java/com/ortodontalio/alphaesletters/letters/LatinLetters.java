@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 @LettersDefinition
 public enum LatinLetters implements LetterSpec {
     LETTER_A(LatinLettersRegistrator.LETTER_A),
+    LETTER_A_BREVE(LatinLettersRegistrator.LETTER_A_BREVE),
     LETTER_A_CIRCUMFLEX(LatinLettersRegistrator.LETTER_A_CIRCUMFLEX),
     LETTER_B(LatinLettersRegistrator.LETTER_B),
     LETTER_C(LatinLettersRegistrator.LETTER_C),
@@ -20,6 +21,7 @@ public enum LatinLetters implements LetterSpec {
     LETTER_G(LatinLettersRegistrator.LETTER_G),
     LETTER_H(LatinLettersRegistrator.LETTER_H),
     LETTER_I(LatinLettersRegistrator.LETTER_I),
+    LETTER_I_CIRCUMFLEX(LatinLettersRegistrator.LETTER_I_CIRCUMFLEX),
     LETTER_J(LatinLettersRegistrator.LETTER_J),
     LETTER_K(LatinLettersRegistrator.LETTER_K),
     LETTER_L(LatinLettersRegistrator.LETTER_L),
@@ -33,6 +35,7 @@ public enum LatinLetters implements LetterSpec {
     LETTER_S_CEDILLA(LatinLettersRegistrator.LETTER_S_CEDILLA),
     LETTER_SZ(LatinLettersRegistrator.LETTER_SZ),
     LETTER_T(LatinLettersRegistrator.LETTER_T),
+    LETTER_T_CEDILLA(LatinLettersRegistrator.LETTER_T_CEDILLA),
     LETTER_U(LatinLettersRegistrator.LETTER_U),
     LETTER_U_UMLAUT(LatinLettersRegistrator.LETTER_U_UMLAUT),
     LETTER_V(LatinLettersRegistrator.LETTER_V),

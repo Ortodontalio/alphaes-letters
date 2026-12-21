@@ -207,9 +207,12 @@
   "tooltip.alphaesletters.color": "Couleur: %s",
   "title.alphaesletters.addons_counter": "Chargé %s extensions OpenLetters",
   "gamerule.alphaesletters.exfoliation_enabled": "Exfoliation en Béton Armé",
+  "block.alphaesletters.letter_a_breve": "Lettre A avec bréve",
   "block.alphaesletters.letter_a_circumflex": "Lettre A avec circonflexe",
   "block.alphaesletters.letter_c_caron": "Lettre C avec caron",
+  "block.alphaesletters.letter_i_circumflex": "Lettre I avec circonflexe",
   "block.alphaesletters.letter_s_cedilla": "Lettre S avec cédille",
+  "block.alphaesletters.letter_t_cedilla": "Lettre T avec cédille",
   "block.alphaesletters.letter_u_umlaut": "Lettre U avec tréma",
   "advancement.alphaesletters.all_letters.title": "L'alphabet complet",
   "advancement.alphaesletters.all_letters.description": "Récupérez toutes les lettres au tailleur de pierre"

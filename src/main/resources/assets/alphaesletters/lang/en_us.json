@@ -1,5 +1,6 @@
 {
   "block.alphaesletters.letter_a": "Letter A",
+  "block.alphaesletters.letter_a_breve": "Letter A with breve",
   "block.alphaesletters.letter_a_circumflex": "Letter A with circumflex",
   "block.alphaesletters.letter_b": "Letter B",
   "block.alphaesletters.letter_c": "Letter C",
@@ -10,6 +11,7 @@
   "block.alphaesletters.letter_g": "Letter G",
   "block.alphaesletters.letter_h": "Letter H",
   "block.alphaesletters.letter_i": "Letter I",
+  "block.alphaesletters.letter_i_circumflex": "Letter I with circumflex",
   "block.alphaesletters.letter_j": "Letter J",
   "block.alphaesletters.letter_k": "Letter K",
   "block.alphaesletters.letter_l": "Letter L",
@@ -22,6 +24,7 @@
   "block.alphaesletters.letter_s": "Letter S",
   "block.alphaesletters.letter_s_cedilla": "Letter S with cedilla",
   "block.alphaesletters.letter_t": "Letter T",
+  "block.alphaesletters.letter_t_cedilla": "Letter T with cedilla",
   "block.alphaesletters.letter_u": "Letter U",
   "block.alphaesletters.letter_u_umlaut": "Letter U with umlaut",
   "block.alphaesletters.letter_v": "Letter V",

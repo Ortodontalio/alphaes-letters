@@ -207,9 +207,12 @@
   "tooltip.alphaesletters.color": "Колер: %s",
   "title.alphaesletters.addons_counter": "Загружана %s дапаўненняў OpenLetters",
   "gamerule.alphaesletters.exfoliation_enabled": "Аблупленне жалезабетону",
+  "block.alphaesletters.letter_a_breve": "Літара A з бревісам",
   "block.alphaesletters.letter_a_circumflex": "Літара A з цыркумфлексам",
   "block.alphaesletters.letter_c_caron": "Літара C з гачкам",
+  "block.alphaesletters.letter_i_circumflex": "Літара I з цыркумфлексам",
   "block.alphaesletters.letter_s_cedilla": "Літара S з седзілляй",
+  "block.alphaesletters.letter_t_cedilla": "Літара T з седзілляй",
   "block.alphaesletters.letter_u_umlaut": "Літара U з умлаўтам",
   "advancement.alphaesletters.all_letters.title": "Поўны алфавіт",
   "advancement.alphaesletters.all_letters.description": "Збярыце ўсе літары на каменерэзе"

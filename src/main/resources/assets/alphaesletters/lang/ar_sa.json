@@ -207,9 +207,12 @@
   "tooltip.alphaesletters.color": "اللون: %s",
   "title.alphaesletters.addons_counter": "تم تحميل %s إضافات OpenLetters",
   "gamerule.alphaesletters.exfoliation_enabled": "تقشر الخرسانة المسلحة",
+  "block.alphaesletters.letter_a_breve": "حرف A مع علامة تنوين قصير",
   "block.alphaesletters.letter_a_circumflex": "حرف A مع علامة قبعة",
   "block.alphaesletters.letter_c_caron": "حرف C مع كارون",
+  "block.alphaesletters.letter_i_circumflex": "حرف I مع علامة قبعة",
   "block.alphaesletters.letter_s_cedilla": "حرف S مع سديلا",
+  "block.alphaesletters.letter_t_cedilla": "حرف T مع سديلا",
   "block.alphaesletters.letter_u_umlaut": "حرف U مع أوملاوت",
   "advancement.alphaesletters.all_letters.title": "الأبجدية الكاملة",
   "advancement.alphaesletters.all_letters.description": "اجمع كل الحروف من قاطع الحجارة"

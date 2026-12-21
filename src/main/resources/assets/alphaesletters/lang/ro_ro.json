@@ -207,9 +207,12 @@
   "tooltip.alphaesletters.color": "Culoare: %s",
   "title.alphaesletters.addons_counter": "%s suplimente OpenLetters încărcate",
   "gamerule.alphaesletters.exfoliation_enabled": "Exfoliere beton armat",
+  "block.alphaesletters.letter_a_breve": "Litera A cu brevis",
   "block.alphaesletters.letter_a_circumflex": "Litera A cu accent circumflex",
   "block.alphaesletters.letter_c_caron": "Litera C cu caron",
+  "block.alphaesletters.letter_i_circumflex": "Litera I cu accent circumflex",
   "block.alphaesletters.letter_s_cedilla": "Litera S cu sedilă",
+  "block.alphaesletters.letter_t_cedilla": "Litera T cu sedilă",
   "block.alphaesletters.letter_u_umlaut": "Litera U cu umlaut",
   "advancement.alphaesletters.all_letters.title": "Alfabetul complet",
   "advancement.alphaesletters.all_letters.description": "Colectează toate literele din tăietorul de piatră"
