@@ -134,10 +134,18 @@ working. Add a new bucket to continue.
 
 Unique custom models of fences and gates.
 
-##### 🔄 Migration of worlds    
+##### 🏆 Achievement: The Complete Alphabet
 
-Old buildings are converted automatically. Since there is no cropped ferroconcrete, this block is automatically 
-converted to rich ferroconcrete + letter. However, despite the simplicity of migration, this mechanism may not be ideal, 
+Collect every letter block from the stonecutter to earn the "The Complete Alphabet" achievement! This goal-type
+advancement tracks your progress cumulatively - you don't need to hold all letters at once, just collect each one
+at least once over time.
+
+<img src="src/main/resources/readme/new_achievement.png" alt="The Complete Alphabet Achievement">
+
+##### 🔄 Migration of worlds
+
+Old buildings are converted automatically. Since there is no cropped ferroconcrete, this block is automatically
+converted to rich ferroconcrete + letter. However, despite the simplicity of migration, this mechanism may not be ideal,
 so **please make backups of your worlds** if you do not want to accidentally lose your aesthetics✨.
 
 <img src="src/main/resources/readme/headers/alphabet.png" alt="Mod's Alphabet" width="50%" height="auto">
