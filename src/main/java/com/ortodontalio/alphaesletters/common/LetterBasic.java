@@ -50,6 +50,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NonNull;
 
+import java.util.Map;
+
 import static net.minecraft.tags.ItemTags.DYES;
 
 public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlock, HasColor {
@@ -58,6 +60,24 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_COVER = BooleanProperty.create("has_cover");
     public final String name;
+    private static final Map<Item, DyeColor> DYE_COLORS = Map.ofEntries(
+            Map.entry(Items.WHITE_DYE, DyeColor.WHITE),
+            Map.entry(Items.ORANGE_DYE, DyeColor.ORANGE),
+            Map.entry(Items.MAGENTA_DYE, DyeColor.MAGENTA),
+            Map.entry(Items.LIGHT_BLUE_DYE, DyeColor.LIGHT_BLUE),
+            Map.entry(Items.YELLOW_DYE, DyeColor.YELLOW),
+            Map.entry(Items.LIME_DYE, DyeColor.LIME),
+            Map.entry(Items.PINK_DYE, DyeColor.PINK),
+            Map.entry(Items.GRAY_DYE, DyeColor.GRAY),
+            Map.entry(Items.LIGHT_GRAY_DYE, DyeColor.LIGHT_GRAY),
+            Map.entry(Items.CYAN_DYE, DyeColor.CYAN),
+            Map.entry(Items.PURPLE_DYE, DyeColor.PURPLE),
+            Map.entry(Items.BLUE_DYE, DyeColor.BLUE),
+            Map.entry(Items.BROWN_DYE, DyeColor.BROWN),
+            Map.entry(Items.GREEN_DYE, DyeColor.GREEN),
+            Map.entry(Items.RED_DYE, DyeColor.RED),
+            Map.entry(Items.BLACK_DYE, DyeColor.BLACK)
+    );
 
     public LetterBasic(String name) {
         super(Properties
@@ -228,23 +248,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     }
 
     public static DyeColor getDyeColorFromItem(Item item) {
-        if (item == Items.WHITE_DYE) return DyeColor.WHITE;
-        if (item == Items.ORANGE_DYE) return DyeColor.ORANGE;
-        if (item == Items.MAGENTA_DYE) return DyeColor.MAGENTA;
-        if (item == Items.LIGHT_BLUE_DYE) return DyeColor.LIGHT_BLUE;
-        if (item == Items.YELLOW_DYE) return DyeColor.YELLOW;
-        if (item == Items.LIME_DYE) return DyeColor.LIME;
-        if (item == Items.PINK_DYE) return DyeColor.PINK;
-        if (item == Items.GRAY_DYE) return DyeColor.GRAY;
-        if (item == Items.LIGHT_GRAY_DYE) return DyeColor.LIGHT_GRAY;
-        if (item == Items.CYAN_DYE) return DyeColor.CYAN;
-        if (item == Items.PURPLE_DYE) return DyeColor.PURPLE;
-        if (item == Items.BLUE_DYE) return DyeColor.BLUE;
-        if (item == Items.BROWN_DYE) return DyeColor.BROWN;
-        if (item == Items.GREEN_DYE) return DyeColor.GREEN;
-        if (item == Items.RED_DYE) return DyeColor.RED;
-        if (item == Items.BLACK_DYE) return DyeColor.BLACK;
-        return DyeColor.WHITE;
+        return DYE_COLORS.getOrDefault(item, DyeColor.WHITE);
     }
 
     @Override
