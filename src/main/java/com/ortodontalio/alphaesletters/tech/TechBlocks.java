@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceBlock;
@@ -56,67 +57,67 @@ public class TechBlocks {
     public static final Block LETTER_POWDER = registerLetterPowder("letter_powder",
             MapColor.TERRACOTTA_WHITE,
             CONCRETE_WITH_BARS,
-            Blocks.WHITE_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE));
     public static final Block ORANGE_LETTER_POWDER = registerLetterPowder("orange_letter_powder",
             MapColor.TERRACOTTA_ORANGE,
             ORANGE_CONCRETE_WITH_BARS,
-            Blocks.ORANGE_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.ORANGE));
     public static final Block MAGENTA_LETTER_POWDER = registerLetterPowder("magenta_letter_powder",
             MapColor.TERRACOTTA_MAGENTA,
             MAGENTA_CONCRETE_WITH_BARS,
-            Blocks.MAGENTA_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.MAGENTA));
     public static final Block BLUE_LETTER_POWDER = registerLetterPowder("blue_letter_powder",
             MapColor.TERRACOTTA_BLUE,
             BLUE_CONCRETE_WITH_BARS,
-            Blocks.BLUE_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.BLUE));
     public static final Block LIGHT_BLUE_LETTER_POWDER = registerLetterPowder("light_blue_letter_powder",
             MapColor.TERRACOTTA_LIGHT_BLUE,
             LIGHT_BLUE_CONCRETE_WITH_BARS,
-            Blocks.LIGHT_BLUE_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.LIGHT_BLUE));
     public static final Block YELLOW_LETTER_POWDER = registerLetterPowder("yellow_letter_powder",
             MapColor.TERRACOTTA_YELLOW,
             YELLOW_CONCRETE_WITH_BARS,
-            Blocks.YELLOW_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.YELLOW));
     public static final Block LIME_LETTER_POWDER = registerLetterPowder("lime_letter_powder",
             MapColor.TERRACOTTA_LIGHT_GREEN,
             LIME_CONCRETE_WITH_BARS,
-            Blocks.LIME_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.LIME));
     public static final Block PINK_LETTER_POWDER = registerLetterPowder("pink_letter_powder",
             MapColor.TERRACOTTA_PINK,
             PINK_CONCRETE_WITH_BARS,
-            Blocks.PINK_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.PINK));
     public static final Block GRAY_LETTER_POWDER = registerLetterPowder("gray_letter_powder",
             MapColor.TERRACOTTA_GRAY,
             GRAY_CONCRETE_WITH_BARS,
-            Blocks.GRAY_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.GRAY));
     public static final Block LIGHT_GRAY_LETTER_POWDER = registerLetterPowder("light_gray_letter_powder",
             MapColor.TERRACOTTA_LIGHT_GRAY,
             LIGHT_GRAY_CONCRETE_WITH_BARS,
-            Blocks.LIGHT_GRAY_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.LIGHT_GRAY));
     public static final Block CYAN_LETTER_POWDER = registerLetterPowder("cyan_letter_powder",
             MapColor.TERRACOTTA_CYAN,
             CYAN_CONCRETE_WITH_BARS,
-            Blocks.CYAN_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.CYAN));
     public static final Block PURPLE_LETTER_POWDER = registerLetterPowder("purple_letter_powder",
             MapColor.TERRACOTTA_PURPLE,
             PURPLE_CONCRETE_WITH_BARS,
-            Blocks.PURPLE_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.PURPLE));
     public static final Block BROWN_LETTER_POWDER = registerLetterPowder("brown_letter_powder",
             MapColor.TERRACOTTA_BROWN,
             BROWN_CONCRETE_WITH_BARS,
-            Blocks.BROWN_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.BROWN));
     public static final Block GREEN_LETTER_POWDER = registerLetterPowder("green_letter_powder",
             MapColor.TERRACOTTA_GREEN,
             GREEN_CONCRETE_WITH_BARS,
-            Blocks.GREEN_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.GREEN));
     public static final Block RED_LETTER_POWDER = registerLetterPowder("red_letter_powder",
             MapColor.TERRACOTTA_RED,
             RED_CONCRETE_WITH_BARS,
-            Blocks.RED_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.RED));
     public static final Block BLACK_LETTER_POWDER = registerLetterPowder("black_letter_powder",
             MapColor.TERRACOTTA_BLACK,
             BLACK_CONCRETE_WITH_BARS,
-            Blocks.BLACK_CONCRETE_POWDER);
+            Blocks.CONCRETE_POWDER.pick(DyeColor.BLACK));
 
     public static final Block LETTER_CONCRETE = getFullyPaintedFerroconcrete("letter_concrete", MapColor.COLOR_BLUE);
     public static final Block WHITE_LETTER_CONCRETE = getFullyPaintedFerroconcrete("white_letter_concrete",

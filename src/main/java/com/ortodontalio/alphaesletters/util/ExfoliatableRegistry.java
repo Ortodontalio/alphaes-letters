@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -54,22 +55,22 @@ public final class ExfoliatableRegistry {
                         .build());
         farbas = Suppliers.memoize(() ->
                 ImmutableBiMap.<Block, Item>builder()
-                        .put(TechBlocks.LETTER_EXFOLIATED_CONCRETE, Items.BLUE_DYE)
-                        .put(TechBlocks.WHITE_LETTER_EXFOLIATED_CONCRETE, Items.WHITE_DYE)
-                        .put(TechBlocks.ORANGE_LETTER_EXFOLIATED_CONCRETE, Items.ORANGE_DYE)
-                        .put(TechBlocks.MAGENTA_LETTER_EXFOLIATED_CONCRETE, Items.MAGENTA_DYE)
-                        .put(TechBlocks.LIGHT_BLUE_LETTER_EXFOLIATED_CONCRETE, Items.LIGHT_BLUE_DYE)
-                        .put(TechBlocks.YELLOW_LETTER_EXFOLIATED_CONCRETE, Items.YELLOW_DYE)
-                        .put(TechBlocks.LIME_LETTER_EXFOLIATED_CONCRETE, Items.LIME_DYE)
-                        .put(TechBlocks.PINK_LETTER_EXFOLIATED_CONCRETE, Items.PINK_DYE)
-                        .put(TechBlocks.GRAY_LETTER_EXFOLIATED_CONCRETE, Items.GRAY_DYE)
-                        .put(TechBlocks.LIGHT_GRAY_LETTER_EXFOLIATED_CONCRETE, Items.LIGHT_GRAY_DYE)
-                        .put(TechBlocks.CYAN_LETTER_EXFOLIATED_CONCRETE, Items.CYAN_DYE)
-                        .put(TechBlocks.PURPLE_LETTER_EXFOLIATED_CONCRETE, Items.PURPLE_DYE)
-                        .put(TechBlocks.BROWN_LETTER_EXFOLIATED_CONCRETE, Items.BROWN_DYE)
-                        .put(TechBlocks.GREEN_LETTER_EXFOLIATED_CONCRETE, Items.GREEN_DYE)
-                        .put(TechBlocks.RED_LETTER_EXFOLIATED_CONCRETE, Items.RED_DYE)
-                        .put(TechBlocks.BLACK_LETTER_EXFOLIATED_CONCRETE, Items.BLACK_DYE)
+                        .put(TechBlocks.LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.BLUE))
+                        .put(TechBlocks.WHITE_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.WHITE))
+                        .put(TechBlocks.ORANGE_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.ORANGE))
+                        .put(TechBlocks.MAGENTA_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.MAGENTA))
+                        .put(TechBlocks.LIGHT_BLUE_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.LIGHT_BLUE))
+                        .put(TechBlocks.YELLOW_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.YELLOW))
+                        .put(TechBlocks.LIME_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.LIME))
+                        .put(TechBlocks.PINK_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.PINK))
+                        .put(TechBlocks.GRAY_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.GRAY))
+                        .put(TechBlocks.LIGHT_GRAY_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.LIGHT_GRAY))
+                        .put(TechBlocks.CYAN_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.CYAN))
+                        .put(TechBlocks.PURPLE_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.PURPLE))
+                        .put(TechBlocks.BROWN_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.BROWN))
+                        .put(TechBlocks.GREEN_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.GREEN))
+                        .put(TechBlocks.RED_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.RED))
+                        .put(TechBlocks.BLACK_LETTER_EXFOLIATED_CONCRETE, Items.DYE.pick(DyeColor.BLACK))
                         .build());
         decreases = Suppliers.memoize(() -> increases.get().inverse());
     }

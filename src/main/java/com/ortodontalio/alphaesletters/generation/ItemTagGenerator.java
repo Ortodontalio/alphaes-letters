@@ -18,33 +18,47 @@ public class ItemTagGenerator extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider arg) {
-        valueLookupBuilder(AlphaesTags.Items.CONCRETE_POWDER_BLOCKS)
-                .add(AlphaesUtils.getAllConcretePowders());
-        valueLookupBuilder(AlphaesTags.Items.LETTER_POWDER_BLOCKS)
-                .add(AlphaesUtils.getAllLetterPowdersBlockItems());
-        valueLookupBuilder(AlphaesTags.Items.LETTER_CONCRETE_BLOCKS)
-                .add(AlphaesUtils.getAllLetterConcretesBlockItems());
-        valueLookupBuilder(AlphaesTags.Items.LETTER_EXFOLIATED_CONCRETE_BLOCKS)
-                .add(AlphaesUtils.getAllLetterExfoliatedConcretesBlockItems());
-        valueLookupBuilder(AlphaesTags.Items.CONCRETE_WITH_BARS_BLOCKS)
-                .add(AlphaesUtils.getAllConcretesWithBarsBlockItems());
-        valueLookupBuilder(AlphaesTags.Items.AXES)
-                .add(Items.WOODEN_AXE)
-                .add(Items.STONE_AXE)
-                .add(Items.IRON_AXE)
-                .add(Items.GOLDEN_AXE)
-                .add(Items.DIAMOND_AXE)
-                .add(Items.NETHERITE_AXE);
-        valueLookupBuilder(AlphaesTags.Items.FARBA_ITEMS)
-                .add(AlphaesUtils.getAllDyes());
-        valueLookupBuilder(AlphaesTags.Items.HOES)
-                .add(Items.WOODEN_HOE)
-                .add(Items.STONE_HOE)
-                .add(Items.IRON_HOE)
-                .add(Items.GOLDEN_HOE)
-                .add(Items.DIAMOND_HOE)
-                .add(Items.NETHERITE_HOE);
-        valueLookupBuilder(AlphaesTags.Items.LETTERS)
-                .add(AlphaesUtils.getAllLetterBlockItems());
+        var concretePowderBlocks = builder(AlphaesTags.Items.CONCRETE_POWDER_BLOCKS);
+        for (var item : AlphaesUtils.getAllConcretePowders()) {
+            concretePowderBlocks.add(AlphaesUtils.keyOf(item));
+        }
+        var letterPowderBlocks = builder(AlphaesTags.Items.LETTER_POWDER_BLOCKS);
+        for (var item : AlphaesUtils.getAllLetterPowdersBlockItems()) {
+            letterPowderBlocks.add(AlphaesUtils.keyOf(item));
+        }
+        var letterConcreteBlocks = builder(AlphaesTags.Items.LETTER_CONCRETE_BLOCKS);
+        for (var item : AlphaesUtils.getAllLetterConcretesBlockItems()) {
+            letterConcreteBlocks.add(AlphaesUtils.keyOf(item));
+        }
+        var letterExfoliatedConcreteBlocks = builder(AlphaesTags.Items.LETTER_EXFOLIATED_CONCRETE_BLOCKS);
+        for (var item : AlphaesUtils.getAllLetterExfoliatedConcretesBlockItems()) {
+            letterExfoliatedConcreteBlocks.add(AlphaesUtils.keyOf(item));
+        }
+        var concreteWithBarsBlocks = builder(AlphaesTags.Items.CONCRETE_WITH_BARS_BLOCKS);
+        for (var item : AlphaesUtils.getAllConcretesWithBarsBlockItems()) {
+            concreteWithBarsBlocks.add(AlphaesUtils.keyOf(item));
+        }
+        builder(AlphaesTags.Items.AXES)
+                .add(AlphaesUtils.keyOf(Items.WOODEN_AXE))
+                .add(AlphaesUtils.keyOf(Items.STONE_AXE))
+                .add(AlphaesUtils.keyOf(Items.IRON_AXE))
+                .add(AlphaesUtils.keyOf(Items.GOLDEN_AXE))
+                .add(AlphaesUtils.keyOf(Items.DIAMOND_AXE))
+                .add(AlphaesUtils.keyOf(Items.NETHERITE_AXE));
+        var farbaItems = builder(AlphaesTags.Items.FARBA_ITEMS);
+        for (var item : AlphaesUtils.getAllDyes()) {
+            farbaItems.add(AlphaesUtils.keyOf(item));
+        }
+        builder(AlphaesTags.Items.HOES)
+                .add(AlphaesUtils.keyOf(Items.WOODEN_HOE))
+                .add(AlphaesUtils.keyOf(Items.STONE_HOE))
+                .add(AlphaesUtils.keyOf(Items.IRON_HOE))
+                .add(AlphaesUtils.keyOf(Items.GOLDEN_HOE))
+                .add(AlphaesUtils.keyOf(Items.DIAMOND_HOE))
+                .add(AlphaesUtils.keyOf(Items.NETHERITE_HOE));
+        var letters = builder(AlphaesTags.Items.LETTERS);
+        for (var item : AlphaesUtils.getAllLetterBlockItems()) {
+            letters.add(AlphaesUtils.keyOf(item));
+        }
     }
 }
