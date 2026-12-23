@@ -17,6 +17,8 @@ import com.ortodontalio.alphaesletters.letters.MinecraftLetters;
 import com.ortodontalio.alphaesletters.letters.MiscLetters;
 import com.ortodontalio.alphaesletters.tech.TechBlockItems;
 import com.ortodontalio.alphaesletters.tech.TechBlocks;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -25,7 +27,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -345,108 +346,27 @@ public class AlphaesUtils {
     }
 
     public static Item[] getAllDyes() {
-        List<Item> dyes = new ArrayList<>(16);
-        dyes.add(Items.WHITE_DYE);
-        dyes.add(Items.ORANGE_DYE);
-        dyes.add(Items.MAGENTA_DYE);
-        dyes.add(Items.LIGHT_BLUE_DYE);
-        dyes.add(Items.YELLOW_DYE);
-        dyes.add(Items.LIME_DYE);
-        dyes.add(Items.PINK_DYE);
-        dyes.add(Items.GRAY_DYE);
-        dyes.add(Items.LIGHT_GRAY_DYE);
-        dyes.add(Items.CYAN_DYE);
-        dyes.add(Items.PURPLE_DYE);
-        dyes.add(Items.BLUE_DYE);
-        dyes.add(Items.BROWN_DYE);
-        dyes.add(Items.GREEN_DYE);
-        dyes.add(Items.RED_DYE);
-        dyes.add(Items.BLACK_DYE);
-        return dyes.toArray(Item[]::new);
+        return Items.DYE.asList().toArray(Item[]::new);
+    }
+
+    public static ResourceKey<Item> keyOf(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
     }
 
     public static Item[] getAllConcretePowders() {
-        List<Item> dyes = new ArrayList<>(16);
-        dyes.add(Items.WHITE_CONCRETE_POWDER);
-        dyes.add(Items.ORANGE_CONCRETE_POWDER);
-        dyes.add(Items.MAGENTA_CONCRETE_POWDER);
-        dyes.add(Items.LIGHT_BLUE_CONCRETE_POWDER);
-        dyes.add(Items.YELLOW_CONCRETE_POWDER);
-        dyes.add(Items.LIME_CONCRETE_POWDER);
-        dyes.add(Items.PINK_CONCRETE_POWDER);
-        dyes.add(Items.GRAY_CONCRETE_POWDER);
-        dyes.add(Items.LIGHT_GRAY_CONCRETE_POWDER);
-        dyes.add(Items.CYAN_CONCRETE_POWDER);
-        dyes.add(Items.PURPLE_CONCRETE_POWDER);
-        dyes.add(Items.BLUE_CONCRETE_POWDER);
-        dyes.add(Items.BROWN_CONCRETE_POWDER);
-        dyes.add(Items.GREEN_CONCRETE_POWDER);
-        dyes.add(Items.RED_CONCRETE_POWDER);
-        dyes.add(Items.BLACK_CONCRETE_POWDER);
-        return dyes.toArray(Item[]::new);
+        return Items.CONCRETE_POWDER.asList().toArray(Item[]::new);
     }
 
     public static Item[] getAllConcrete() {
-        List<Item> dyes = new ArrayList<>(16);
-        dyes.add(Items.WHITE_CONCRETE);
-        dyes.add(Items.ORANGE_CONCRETE);
-        dyes.add(Items.MAGENTA_CONCRETE);
-        dyes.add(Items.LIGHT_BLUE_CONCRETE);
-        dyes.add(Items.YELLOW_CONCRETE);
-        dyes.add(Items.LIME_CONCRETE);
-        dyes.add(Items.PINK_CONCRETE);
-        dyes.add(Items.GRAY_CONCRETE);
-        dyes.add(Items.LIGHT_GRAY_CONCRETE);
-        dyes.add(Items.CYAN_CONCRETE);
-        dyes.add(Items.PURPLE_CONCRETE);
-        dyes.add(Items.BLUE_CONCRETE);
-        dyes.add(Items.BROWN_CONCRETE);
-        dyes.add(Items.GREEN_CONCRETE);
-        dyes.add(Items.RED_CONCRETE);
-        dyes.add(Items.BLACK_CONCRETE);
-        return dyes.toArray(Item[]::new);
+        return Items.CONCRETE.asList().toArray(Item[]::new);
     }
 
     public static List<Block> getAllConcretePowdersBlocks() {
-        return List.of(
-                Blocks.WHITE_CONCRETE_POWDER,
-                Blocks.ORANGE_CONCRETE_POWDER,
-                Blocks.MAGENTA_CONCRETE_POWDER,
-                Blocks.LIGHT_BLUE_CONCRETE_POWDER,
-                Blocks.YELLOW_CONCRETE_POWDER,
-                Blocks.LIME_CONCRETE_POWDER,
-                Blocks.PINK_CONCRETE_POWDER,
-                Blocks.GRAY_CONCRETE_POWDER,
-                Blocks.LIGHT_GRAY_CONCRETE_POWDER,
-                Blocks.CYAN_CONCRETE_POWDER,
-                Blocks.PURPLE_CONCRETE_POWDER,
-                Blocks.BLUE_CONCRETE_POWDER,
-                Blocks.BROWN_CONCRETE_POWDER,
-                Blocks.GREEN_CONCRETE_POWDER,
-                Blocks.RED_CONCRETE_POWDER,
-                Blocks.BLACK_CONCRETE_POWDER
-        );
+        return Blocks.CONCRETE_POWDER.asList();
     }
 
     public static List<Block> getAllConcreteBlocks() {
-        return List.of(
-                Blocks.WHITE_CONCRETE,
-                Blocks.ORANGE_CONCRETE,
-                Blocks.MAGENTA_CONCRETE,
-                Blocks.LIGHT_BLUE_CONCRETE,
-                Blocks.YELLOW_CONCRETE,
-                Blocks.LIME_CONCRETE,
-                Blocks.PINK_CONCRETE,
-                Blocks.GRAY_CONCRETE,
-                Blocks.LIGHT_GRAY_CONCRETE,
-                Blocks.CYAN_CONCRETE,
-                Blocks.PURPLE_CONCRETE,
-                Blocks.BLUE_CONCRETE,
-                Blocks.BROWN_CONCRETE,
-                Blocks.GREEN_CONCRETE,
-                Blocks.RED_CONCRETE,
-                Blocks.BLACK_CONCRETE
-        );
+        return Blocks.CONCRETE.asList();
     }
 
     public static DyeColor getConcreteColor(ItemStack stack) {

@@ -61,22 +61,22 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     public static final BooleanProperty HAS_COVER = BooleanProperty.create("has_cover");
     public final String name;
     private static final Map<Item, DyeColor> DYE_COLORS = Map.ofEntries(
-            Map.entry(Items.WHITE_DYE, DyeColor.WHITE),
-            Map.entry(Items.ORANGE_DYE, DyeColor.ORANGE),
-            Map.entry(Items.MAGENTA_DYE, DyeColor.MAGENTA),
-            Map.entry(Items.LIGHT_BLUE_DYE, DyeColor.LIGHT_BLUE),
-            Map.entry(Items.YELLOW_DYE, DyeColor.YELLOW),
-            Map.entry(Items.LIME_DYE, DyeColor.LIME),
-            Map.entry(Items.PINK_DYE, DyeColor.PINK),
-            Map.entry(Items.GRAY_DYE, DyeColor.GRAY),
-            Map.entry(Items.LIGHT_GRAY_DYE, DyeColor.LIGHT_GRAY),
-            Map.entry(Items.CYAN_DYE, DyeColor.CYAN),
-            Map.entry(Items.PURPLE_DYE, DyeColor.PURPLE),
-            Map.entry(Items.BLUE_DYE, DyeColor.BLUE),
-            Map.entry(Items.BROWN_DYE, DyeColor.BROWN),
-            Map.entry(Items.GREEN_DYE, DyeColor.GREEN),
-            Map.entry(Items.RED_DYE, DyeColor.RED),
-            Map.entry(Items.BLACK_DYE, DyeColor.BLACK)
+            Map.entry(Items.DYE.pick(DyeColor.WHITE), DyeColor.WHITE),
+            Map.entry(Items.DYE.pick(DyeColor.ORANGE), DyeColor.ORANGE),
+            Map.entry(Items.DYE.pick(DyeColor.MAGENTA), DyeColor.MAGENTA),
+            Map.entry(Items.DYE.pick(DyeColor.LIGHT_BLUE), DyeColor.LIGHT_BLUE),
+            Map.entry(Items.DYE.pick(DyeColor.YELLOW), DyeColor.YELLOW),
+            Map.entry(Items.DYE.pick(DyeColor.LIME), DyeColor.LIME),
+            Map.entry(Items.DYE.pick(DyeColor.PINK), DyeColor.PINK),
+            Map.entry(Items.DYE.pick(DyeColor.GRAY), DyeColor.GRAY),
+            Map.entry(Items.DYE.pick(DyeColor.LIGHT_GRAY), DyeColor.LIGHT_GRAY),
+            Map.entry(Items.DYE.pick(DyeColor.CYAN), DyeColor.CYAN),
+            Map.entry(Items.DYE.pick(DyeColor.PURPLE), DyeColor.PURPLE),
+            Map.entry(Items.DYE.pick(DyeColor.BLUE), DyeColor.BLUE),
+            Map.entry(Items.DYE.pick(DyeColor.BROWN), DyeColor.BROWN),
+            Map.entry(Items.DYE.pick(DyeColor.GREEN), DyeColor.GREEN),
+            Map.entry(Items.DYE.pick(DyeColor.RED), DyeColor.RED),
+            Map.entry(Items.DYE.pick(DyeColor.BLACK), DyeColor.BLACK)
     );
 
     public LetterBasic(String name) {
