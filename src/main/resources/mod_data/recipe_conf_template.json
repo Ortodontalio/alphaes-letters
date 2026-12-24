@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:%1$s"
+        "recipes": "alphaesletters:%1$s"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_white_concrete": {
+    "has_concrete": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:white_concrete"
+            "items": "minecraft:%2$s"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_white_concrete"
+      "has_concrete"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:%1$s"
+      "alphaesletters:%1$s"
     ]
   }
 }

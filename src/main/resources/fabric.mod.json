@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "alphaesletters",
-  "version": "2.4",
+  "version": "2.6",
   "name": "OpenLetters",
   "description": "This mod adds nothing more than letter blocks! Use them not only to name your buildings, but also to create road signs, as this modification also adds arrows, lines, corners and everything else that will allow you to create your own road sign.",
   "authors": [
@@ -31,7 +31,7 @@
 
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": ">=26.2 <26.3",
+    "minecraft": ">=26.3 <26.4",
     "java": ">=25",
     "fabric-api": "*"
   },

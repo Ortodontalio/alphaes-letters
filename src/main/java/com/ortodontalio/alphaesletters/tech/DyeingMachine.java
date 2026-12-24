@@ -1,6 +1,5 @@
 package com.ortodontalio.alphaesletters.tech;
 
-import com.mojang.serialization.MapCodec;
 import com.ortodontalio.alphaesletters.AlphaesLetters;
 import com.ortodontalio.alphaesletters.entity.AlphaesBlockEntities;
 import com.ortodontalio.alphaesletters.entity.DyeingMachineBlockEntity;
@@ -45,7 +44,6 @@ import org.jspecify.annotations.NonNull;
 public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
 
     public static final IntegerProperty WATERED = IntegerProperty.create("watered", 0, 3);
-    public static final MapCodec<DyeingMachine> CODEC = simpleCodec(sets -> new DyeingMachine());
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final String ID = "dyeing_machine";
@@ -63,11 +61,6 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERED, FACING, LIT);
-    }
-
-    @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

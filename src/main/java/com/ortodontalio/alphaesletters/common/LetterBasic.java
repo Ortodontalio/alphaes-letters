@@ -1,6 +1,5 @@
 package com.ortodontalio.alphaesletters.common;
 
-import com.mojang.serialization.MapCodec;
 import com.ortodontalio.alphaesletters.AlphaesLetters;
 import com.ortodontalio.alphaesletters.entity.LetterBasicEntity;
 import com.ortodontalio.alphaesletters.tags.AlphaesTags;
@@ -140,7 +139,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
             return InteractionResult.SUCCESS;
         }
         if (inHand.is(AlphaesTags.Items.AXES) && state.getValue(LIT)) {
-            world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            world.playSound(player, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
                 inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND
                         ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
@@ -151,7 +150,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
             return InteractionResult.SUCCESS;
         }
         if (inHand.is(AlphaesTags.Items.HOES) && state.getValue(HAS_COVER)) {
-            world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            world.playSound(player, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
                 inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
@@ -251,8 +250,4 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
         return DYE_COLORS.getOrDefault(item, DyeColor.WHITE);
     }
 
-    @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(sets -> new LetterBasic(name));
-    }
 }

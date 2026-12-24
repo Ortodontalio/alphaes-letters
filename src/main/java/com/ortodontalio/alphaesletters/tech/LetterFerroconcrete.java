@@ -1,7 +1,5 @@
 package com.ortodontalio.alphaesletters.tech;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.ortodontalio.alphaesletters.common.Exfoliatable;
 import com.ortodontalio.alphaesletters.tags.AlphaesTags;
 import com.ortodontalio.alphaesletters.util.ExfoliatableRegistry;
@@ -39,12 +37,6 @@ import org.jspecify.annotations.NonNull;
 import static com.ortodontalio.alphaesletters.AlphaesGameRules.EXFOLIATION_GR;
 
 public class LetterFerroconcrete extends Block implements Exfoliatable {
-    public static final MapCodec<LetterFerroconcrete> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(
-                            Exfoliatable.ExfoliatedLevel.CODEC.fieldOf("exfoliation_state")
-                                    .forGetter(LetterFerroconcrete::getDegradationLevel))
-                    .apply(instance, exfoliatedLevel -> new LetterFerroconcrete(exfoliatedLevel, BlockBehaviour.Properties.of()))
-    );
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private final Exfoliatable.ExfoliatedLevel exfoliatedLevel;
 
@@ -61,11 +53,6 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     }
 
     @Override
-    public @NonNull MapCodec<LetterFerroconcrete> codec() {
-        return CODEC;
-    }
-
-    @Override
     protected @NonNull InteractionResult useItemOn(ItemStack inHand, @NonNull BlockState state, @NonNull Level world,
                                                    @NonNull BlockPos pos, @NonNull Player player,
                                                    @NonNull InteractionHand hand, @NonNull BlockHitResult hit) {
@@ -79,7 +66,7 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
             return InteractionResult.SUCCESS;
         }
         if (inHand.is(AlphaesTags.Items.AXES) && state.getValue(LIT)) {
-            world.playSound(player, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            world.playSound(player, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.isCreative()) {
                 inHand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
