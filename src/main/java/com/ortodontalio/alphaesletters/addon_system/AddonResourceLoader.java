@@ -21,6 +21,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -55,6 +56,9 @@ public class AddonResourceLoader {
     private static final String AUTHOR_TOOLTIP = "blockProperty.alphaesletters.author";
     private static final String VERSION_TOOLTIP = "blockProperty.alphaesletters.version";
     private static final List<Block> ADDONS = new ArrayList<>();
+    private static final String CONCRETE_POSTFIX = "_concrete";
+    private static final String FROM_APPENDIX = "_from_";
+    private static final String STONECUTTING_POSTFIX = "_stonecutting";
 
     private static final Gson GSON = new GsonBuilder()
             .registerTypeAdapter(Direction.class, new TypeAdapter<Direction>() {
@@ -119,18 +123,29 @@ public class AddonResourceLoader {
 
     private static boolean generateRecipeConfJson(String addonName) {
         readTemplateFromJar(RECIPE_CONF_TEMPLATE)
-                .map(str -> String.format(str, addonName))
-                .ifPresent(formatted ->
-                        registerJson(formatPath("/data/alphaesletters/advancement/recipes/decorations", addonName),
-                                formatted));
+                .ifPresent(template -> {
+                    for (DyeColor color : DyeColor.values()) {
+                        String concreteId = color.getName() + CONCRETE_POSTFIX;
+                        String recipeName = addonName + FROM_APPENDIX + concreteId + STONECUTTING_POSTFIX;
+                        String formatted = String.format(template, recipeName, concreteId);
+                        registerJson(formatPath("/data/alphaesletters/advancement/recipes/decorations", recipeName),
+                                formatted);
+                    }
+                });
         return true;
     }
 
     private static boolean generateRecipeDefJson(String addonName) {
         readTemplateFromJar(RECIPE_DEF_TEMPLATE)
-                .map(str -> String.format(str, addonName))
-                .ifPresent(formatted ->
-                        registerJson(formatPath("/data/alphaesletters/recipe", addonName), formatted));
+                .ifPresent(template -> {
+                    for (DyeColor color : DyeColor.values()) {
+                        String concreteId = color.getName() + CONCRETE_POSTFIX;
+                        String formatted = String.format(template, addonName)
+                                .replace("minecraft:white_concrete", "minecraft:" + concreteId);
+                        String recipeName = addonName + FROM_APPENDIX + concreteId + STONECUTTING_POSTFIX;
+                        registerJson(formatPath("/data/alphaesletters/recipe", recipeName), formatted);
+                    }
+                });
         return true;
     }
 

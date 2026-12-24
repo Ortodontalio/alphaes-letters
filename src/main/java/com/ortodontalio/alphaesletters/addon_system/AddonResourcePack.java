@@ -48,7 +48,7 @@ public class AddonResourcePack implements PackResources {
     public @Nullable IoSupplier<InputStream> getRootResource(String @NonNull ... segments) {
         String fileName = String.join("/", segments);
         if ("pack.mcmeta".equals(fileName)) {
-            String json = "{\"pack\":{\"pack_format\":69,\"description\":\"Discover your world of letters!\"}}";
+            String json = "{\"pack\":{\"min_format\":121,\"max_format\":121,\"description\":\"Discover your world of letters!\"}}";
             return () -> new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8));
         }
 
