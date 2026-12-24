@@ -37,7 +37,6 @@ public class AdvancementGenerator extends FabricAdvancementProvider {
                         letterBlocks[0],
                         Component.translatable("advancement.alphaesletters.all_letters.title"),
                         Component.translatable("advancement.alphaesletters.all_letters.description"),
-                        null,
                         AdvancementType.GOAL,
                         true, true, false
                 );
