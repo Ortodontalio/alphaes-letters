@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import static com.ortodontalio.alphaesletters.AlphaesGameRules.EXFOLIATION_GR;
 
@@ -137,8 +139,8 @@ public class LetterFerroconcrete extends Block implements Exfoliatable {
     @Override
     protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel world,
                                    @NonNull BlockPos pos, @NonNull ItemStack tool,
-                                   boolean dropExperience) {
-        super.spawnAfterBreak(state, world, pos, tool, dropExperience);
+                                   boolean dropExperience, @Nullable Entity entity) {
+        super.spawnAfterBreak(state, world, pos, tool, dropExperience, entity);
         HolderLookup.Provider lookup = world.registryAccess();
 
         Holder<Enchantment> silkTouch = lookup

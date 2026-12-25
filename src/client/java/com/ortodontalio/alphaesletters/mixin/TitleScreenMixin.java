@@ -19,7 +19,7 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         var text = Component.translatable("title.alphaesletters.addons_counter",
                 AddonResourceLoader.getAddonsBlocks().size());

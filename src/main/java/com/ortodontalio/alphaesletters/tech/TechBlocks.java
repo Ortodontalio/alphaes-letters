@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -209,7 +209,7 @@ public class TechBlocks {
                         .of()
                         .mapColor(mapColor)
                         .strength(5.0f, 10.0f)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .lightLevel(state -> state.getValue(LIT) ? 10 : 0)
                         .randomTicks()
                         .requiresCorrectToolForDrops());
@@ -226,7 +226,7 @@ public class TechBlocks {
                         .of()
                         .mapColor(mapColor)
                         .strength(7.0f, 8.0f)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .requiresCorrectToolForDrops());
     }
 
@@ -238,7 +238,7 @@ public class TechBlocks {
                         .of()
                         .mapColor(mapColor)
                         .strength(2.0f, 1.0f)
-                        .sound(SoundType.SAND));
+                        .sound(BlockSoundSets.SAND));
     }
 
     private static Block registerStrikethroughBlock() {
@@ -251,7 +251,7 @@ public class TechBlocks {
                         "iron_fence")),
                 FenceBlock::new, BlockBehaviour.Properties.of()
                         .mapColor(MapColor.METAL)
-                        .sound(SoundType.METAL)
+                        .sound(BlockSoundSets.METAL)
                         .strength(5.0f, 6.0f)
                         .requiresCorrectToolForDrops());
     }
@@ -262,7 +262,7 @@ public class TechBlocks {
                 settings -> new FenceGateBlock(WoodType.WARPED, settings), BlockBehaviour.Properties.of()
                         .mapColor(MapColor.METAL)
                         .strength(5.0f, 6.0f)
-                        .sound(SoundType.METAL)
+                        .sound(BlockSoundSets.METAL)
                         .requiresCorrectToolForDrops());
     }
 

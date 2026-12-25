@@ -3,8 +3,8 @@ package com.ortodontalio.alphaesletters;
 import com.ortodontalio.alphaesletters.client.TintRegistries;
 import com.ortodontalio.alphaesletters.common.LetterBasic;
 import com.ortodontalio.alphaesletters.entity.LetterBasicEntity;
-import com.ortodontalio.alphaesletters.handlers.AlphaesScreenHandlers;
 import com.ortodontalio.alphaesletters.handlers.DyeingMachineScreen;
+import com.ortodontalio.alphaesletters.handlers.DyeingMachineScreenHandler;
 import com.ortodontalio.alphaesletters.util.AlphaesUtils;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
@@ -15,13 +15,16 @@ import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
@@ -32,17 +35,22 @@ import static com.ortodontalio.alphaesletters.tech.TechBlocks.STRIKETHROUGH_BLOC
 @Environment(EnvType.CLIENT)
 public class AlphaesLettersClient implements ClientModInitializer {
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({"deprecation", "unchecked"})
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(AlphaesScreenHandlers.DYEING_MACHINE_SCREEN_HANDLER, DyeingMachineScreen::new);
+        MenuScreens.ScreenConstructor<?, ?> constructor =
+                (MenuScreens.ScreenConstructor<DyeingMachineScreenHandler, DyeingMachineScreen>) DyeingMachineScreen::new;
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN,
+                Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, "dyeing_machine"),
+                constructor);
 
         var coloredBlocks = AlphaesUtils.getAllLetterBlocks();
         BlockColorRegistry.register(List.of(
                 new BlockTintSource() {
                     @Override
-                    public int color(net.minecraft.world.level.block.state.BlockState state) {
-                        return state.getValue(COLOR).getTextureDiffuseColor();
+                    public int color(BlockState state) {
+                        return MapColor.DYE_TO_DEFAULT_COLOR.pick(state.getValue(COLOR))
+                                .calculateARGBColor(MapColor.Brightness.HIGH);
                     }
 
                     @Override
@@ -52,7 +60,8 @@ public class AlphaesLettersClient implements ClientModInitializer {
                         BlockEntity be = view.getBlockEntity(pos);
                         if (be instanceof LetterBasicEntity letterBE) {
                             if (state.getValue(LetterBasic.HAS_COVER)) {
-                                return letterBE.getCoverColor().getTextureDiffuseColor();
+                                return MapColor.DYE_TO_DEFAULT_COLOR.pick(letterBE.getCoverColor())
+                                        .calculateARGBColor(MapColor.Brightness.HIGH);
                             }
                         }
                         return color(state);
@@ -71,7 +80,8 @@ public class AlphaesLettersClient implements ClientModInitializer {
                         BlockEntity be = view.getBlockEntity(pos);
                         if (be instanceof LetterBasicEntity letterBE) {
                             if (state.getValue(LetterBasic.HAS_COVER)) {
-                                return letterBE.getCoverColor().getTextureDiffuseColor();
+                                return MapColor.DYE_TO_DEFAULT_COLOR.pick(letterBE.getCoverColor())
+                                        .calculateARGBColor(MapColor.Brightness.HIGH);
                             }
                         }
                         return -1;
@@ -82,7 +92,8 @@ public class AlphaesLettersClient implements ClientModInitializer {
                 new BlockTintSource() {
                     @Override
                     public int color(BlockState state) {
-                        return state.getValue(COLOR).getTextureDiffuseColor();
+                        return MapColor.DYE_TO_DEFAULT_COLOR.pick(state.getValue(COLOR))
+                                .calculateARGBColor(MapColor.Brightness.HIGH);
                     }
 
                     @Override

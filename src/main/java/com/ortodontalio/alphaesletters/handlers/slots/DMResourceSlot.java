@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class DMResourceSlot extends Slot {
     public DMResourceSlot(Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Section.INPUT);
     }
 
     @Override

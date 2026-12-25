@@ -8,7 +8,7 @@ import org.jspecify.annotations.NonNull;
 public class DMResultSlot extends Slot {
 
     public DMResultSlot(Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Section.RESULT);
     }
 
     @Override

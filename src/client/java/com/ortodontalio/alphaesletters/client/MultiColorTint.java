@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
@@ -18,10 +19,14 @@ public record MultiColorTint() implements ItemTintSource {
     @Override
     public int calculate(ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity user) {
         var component = stack.get(DataComponents.BLOCK_STATE);
-        if (component == null) return DyeColor.WHITE.getTextureDiffuseColor();
+        if (component == null) {
+            return MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.WHITE).calculateARGBColor(MapColor.Brightness.HIGH);
+        }
 
         var color = component.get(COLOR);
-        return color != null ? color.getTextureDiffuseColor() : DyeColor.WHITE.getTextureDiffuseColor();
+        return color != null
+                ? MapColor.DYE_TO_DEFAULT_COLOR.pick(color).calculateARGBColor(MapColor.Brightness.HIGH)
+                : MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.WHITE).calculateARGBColor(MapColor.Brightness.HIGH);
     }
 
     @Override
