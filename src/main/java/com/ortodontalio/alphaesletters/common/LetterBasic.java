@@ -33,8 +33,8 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -83,7 +83,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
                 .of()
                 .mapColor(MapColor.SNOW)
                 .strength(4.0f, 10.0f)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .lightLevel(state -> state.getValue(LIT) ? 10 : 0)
                 .noOcclusion()
                 .requiresCorrectToolForDrops()
@@ -169,7 +169,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
             return InteractionResult.SUCCESS;
         }
         if (inHand.is(TechBlockItems.STRIKETHROUGH_BLOCK) && !state.getValue(HAS_COVER)) {
-            world.playSound(player, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1F, 1F);
+            world.playSound(player, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, SoundSource.BLOCKS, 1F, 1F);
             BlockItemStateProperties component = inHand.get(DataComponents.BLOCK_STATE);
             DyeColor coverColor = DyeColor.WHITE;
             if (component != null) {
@@ -231,7 +231,7 @@ public class LetterBasic extends BaseEntityBlock implements SimpleWaterloggedBlo
     @Override
     public @NonNull FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED)
-                ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+                ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

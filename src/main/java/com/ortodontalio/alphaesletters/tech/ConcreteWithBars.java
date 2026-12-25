@@ -5,6 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public class ConcreteWithBars extends RotatedPillarBlock {
     public ConcreteWithBars(BlockBehaviour.Properties settings) {
@@ -23,8 +25,8 @@ public class ConcreteWithBars extends RotatedPillarBlock {
     @Override
     protected void spawnAfterBreak(@NonNull BlockState state, @NonNull ServerLevel world,
                                    @NonNull BlockPos pos, @NonNull ItemStack tool,
-                                   boolean dropExperience) {
-        super.spawnAfterBreak(state, world, pos, tool, dropExperience);
+                                   boolean dropExperience, @Nullable Entity entity) {
+        super.spawnAfterBreak(state, world, pos, tool, dropExperience, entity);
         HolderLookup.Provider wrapperLookup = world.registryAccess();
 
         Holder<Enchantment> silkTouch = wrapperLookup

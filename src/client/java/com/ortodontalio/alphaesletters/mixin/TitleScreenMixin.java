@@ -1,7 +1,6 @@
 package com.ortodontalio.alphaesletters.mixin;
 
 import com.ortodontalio.alphaesletters.addon_system.AddonResourceLoader;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -18,14 +17,14 @@ public abstract class TitleScreenMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        Minecraft client = Minecraft.getInstance();
-        var text = Component.translatable("title.alphaesletters.addons_counter",
-                AddonResourceLoader.getAddonsBlocks().size());
+    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
+    private void render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        int addonCount = AddonResourceLoader.getAddonsBlocks().size();
+        if (addonCount == 0) return;
+        var text = Component.translatable("title.alphaesletters.addons_counter", addonCount);
         int textWidth = font.width(text);
         int xPos = width - textWidth - 2;
-        int yPos = height - 22;
-        graphics.text(font, text, xPos, yPos, 0xFFFFFF);
+        int yPos = 2;
+        graphics.textRenderer().accept(xPos, yPos, text);
     }
 }

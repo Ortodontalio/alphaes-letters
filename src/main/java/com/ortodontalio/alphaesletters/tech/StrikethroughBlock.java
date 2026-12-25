@@ -26,7 +26,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -53,7 +53,7 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
                 .of()
                 .mapColor(MapColor.COLOR_RED)
                 .strength(1.0f, 1.0f)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .noOcclusion()
                 .setId(ResourceKey.create(Registries.BLOCK,
                         Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, ID))));
@@ -115,7 +115,7 @@ public class StrikethroughBlock extends Block implements SimpleWaterloggedBlock,
     @Override
     public @NonNull FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED)
-                ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+                ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

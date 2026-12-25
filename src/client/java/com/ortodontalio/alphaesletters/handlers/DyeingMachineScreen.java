@@ -1,8 +1,8 @@
 package com.ortodontalio.alphaesletters.handlers;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,23 +27,23 @@ public class DyeingMachineScreen extends AbstractContainerScreen<DyeingMachineSc
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor matrices, int mouseX, int mouseY, float delta) {
-        super.extractBackground(matrices, mouseX, mouseY, delta);
+    public void extractBackground(@NonNull GuiGraphicsExtractor matrices) {
+        super.extractBackground(matrices);
         int x = leftPos;
         int y = topPos;
-        matrices.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        matrices.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         if (menu.isCrafting()) {
-            matrices.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 103, y + 44, 176, 14, menu.getScaledProgress(), 10, 256, 256);
+            matrices.blit(GuiPipeline.TEXTURED, TEXTURE, x + 103, y + 44, 176, 14, menu.getScaledProgress(), 10, 256, 256);
         }
 
         if (menu.hasFuel()) {
-            matrices.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + 41, y + 42 + 14 - menu.getScaledFuelProgress(), 176,
+            matrices.blit(GuiPipeline.TEXTURED, TEXTURE, x + 41, y + 42 + 14 - menu.getScaledFuelProgress(), 176,
                     14 - menu.getScaledFuelProgress(), 18, menu.getScaledFuelProgress(), 256, 256);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor matrices, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor matrices) {
         matrices.text(font, title, titleLabelX, titleLabelY, FONT_COLOR, false);
         matrices.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, FONT_COLOR, false);
     }

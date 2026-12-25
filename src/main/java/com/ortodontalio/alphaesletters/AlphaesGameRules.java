@@ -1,6 +1,6 @@
 package com.ortodontalio.alphaesletters;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -14,7 +14,7 @@ public final class AlphaesGameRules {
     public static final GameRule<Boolean> EXFOLIATION_GR = new GameRule<>(
             GameRuleCategory.UPDATES,
             GameRuleType.BOOL,
-            BoolArgumentType.bool(),
+            BooleanArgument.INSTANCE,
             GameRuleTypeVisitor::visitBoolean,
             com.mojang.serialization.Codec.BOOL,
             b -> b ? 1 : 0,

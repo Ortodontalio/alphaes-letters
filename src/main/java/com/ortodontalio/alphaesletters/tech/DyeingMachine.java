@@ -27,10 +27,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -52,7 +52,7 @@ public class DyeingMachine extends BaseEntityBlock implements EntityBlock {
         super(BlockBehaviour.Properties
                 .of()
                 .strength(4.0f, 6.0f)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .requiresCorrectToolForDrops()
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(AlphaesLetters.MOD_ID, ID))));
         this.registerDefaultState(this.defaultBlockState().setValue(WATERED, 0).setValue(LIT, false));
